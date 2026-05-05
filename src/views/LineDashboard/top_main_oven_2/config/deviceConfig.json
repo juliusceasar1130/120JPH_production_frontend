@@ -1,0 +1,1084 @@
+{
+  "description": "设备参数配置文件 - 7区域数据显示测试版本",
+  "version": "2.3.0",
+  "lastModified": "2025年9月12日14点05分",
+  "factor": {
+    "norm": "1",
+    "e5": "1"
+  },
+  "config": {
+    "L3FCC2": [
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1A_1A010RB_1A010RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1A_1A010RB_1A010RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1A010RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 1
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1A_1A015RB_1A015RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1A_1A015RB_1A015RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1A015RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 2
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1B_1B020RB_1B020RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1B_1B020RB_1B020RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1B020RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 3
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1B_1B025RB_1B025RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1B_1B025RB_1B025RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1B025RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 4
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1B_1B030RB_1B030RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1B_1B030RB_1B030RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1B030RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 5
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1B_1B035RB_1B035RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1B_1B035RB_1B035RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1B035RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 6
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1C_1C040RB_1C040RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1C_1C040RB_1C040RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1C040RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 7
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1C_1C045RB_1C045RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1C_1C045RB_1C045RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1C045RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 8
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1C_1C050RB_1C050RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1C_1C050RB_1C050RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1C050RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 9
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1D_1D055RB_1D055RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1D_1D055RB_1D055RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1D055RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 10
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1D_1D060RB_1D060RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1D_1D060RB_1D060RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1D060RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 11
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1D_1D065RB_1D065RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1D_1D065RB_1D065RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1D065RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 12
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1D_1D080RB_1D080RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1D_1D080RB_1D080RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1D080RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 13
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1D_1D085RB_1D085RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1D_1D085RB_1D085RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1D085RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 14
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1E_1E090RB_1E090RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1E_1E090RB_1E090RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1E090RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 15
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1E_1E095RB_1E095RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1E_1E095RB_1E095RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1E095RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 16
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1E_1E100RB_1E100RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1E_1E100RB_1E100RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1E100RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 17
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1E_1E105RB_1E105RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1E_1E105RB_1E105RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1E105RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 18
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1E_15AS_1E110TT_1E110RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1E_15AS_1E110TT_1E110RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1E110RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 19
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1E_1E115RB_1E115RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1E_1E115RB_1E115RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1E115RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 20
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1F_16AS_1F120TT_1F120RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1F_16AS_1F120TT_1F120RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1F120RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 21
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1F_1F125RB_1F125RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1F_1F125RB_1F125RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1F125RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 22
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1F_1F130RB_1F130RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1F_1F130RB_1F130RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1F130RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 23
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1F_1F135RB_1F135RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1F_1F135RB_1F135RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1F135RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 24
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1F_1F140RB_1F140RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1F_1F140RB_1F140RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1F140RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 25
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1G_1G145RB_1G145RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1G_1G145RB_1G145RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1G145RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 26
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1G_1G150RB_1G150RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1G_1G150RB_1G150RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1G150RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 27
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1G_1G155RB_1G155RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1G_1G155RB_1G155RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1G155RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 28
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1G_1G170RB_1G170RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1G_1G170RB_1G170RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1G170RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 29
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1H_1H175RB_1H175RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1H_1H175RB_1H175RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1H175RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 30
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1H_1H180RB_1H180RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1H_1H180RB_1H180RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1H180RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 31
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1H_1H185RB_1H185RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1H_1H185RB_1H185RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1H185RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 32
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1H_1H190RB_1H190RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1H_1H190RB_1H190RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1H190RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 33
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1I_1I195RB_1I195RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1I_1I195RB_1I195RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1I195RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 34
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1I_1I200RB_1I200RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1I_1I200RB_1I200RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1I200RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 35
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1I_1I205RB_1I205RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1I_1I205RB_1I205RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1I205RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 36
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1I_1I210RB_1I210RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1I_1I210RB_1I210RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1I210RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 37
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1I_1I215RB_1I215RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1I_1I215RB_1I215RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1I215RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 38
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1I_1I220RB_1I220RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1I_1I220RB_1I220RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1I220RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 39
+      },
+    {
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[1].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[1].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位1",
+        "weight": 1,
+        "area": 0,
+        "sequence": 40
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[2].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[2].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位2",
+        "weight": 1,
+        "area": 0,
+        "sequence": 41
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[3].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[3].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位3",
+        "weight": 1,
+        "area": 0,
+        "sequence": 42
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[4].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[4].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位4",
+        "weight": 1,
+        "area": 0,
+        "sequence": 43
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[5].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[5].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位5",
+        "weight": 1,
+        "area": 0,
+        "sequence": 44
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[6].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[6].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位6",
+        "weight": 1,
+        "area": 0,
+        "sequence": 45
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[7].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[7].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位7",
+        "weight": 1,
+        "area": 0,
+        "sequence": 46
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[8].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[8].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位8",
+        "weight": 1,
+        "area": 0,
+        "sequence": 47
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[9].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[9].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位9",
+        "weight": 1,
+        "area": 0,
+        "sequence": 48
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[10].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[10].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位10",
+        "weight": 1,
+        "area": 0,
+        "sequence": 49
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[11].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[11].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位11",
+        "weight": 1,
+        "area": 0,
+        "sequence": 50
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[12].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[12].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位12",
+        "weight": 1,
+        "area": 0,
+        "sequence": 51
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[13].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[13].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位13",
+        "weight": 1,
+        "area": 0,
+        "sequence": 52
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[14].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[14].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位14",
+        "weight": 1,
+        "area": 0,
+        "sequence": 53
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[15].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[15].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位15",
+        "weight": 1,
+        "area": 0,
+        "sequence": 54
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[16].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[16].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位16",
+        "weight": 1,
+        "area": 0,
+        "sequence": 55
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[17].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[17].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位17",
+        "weight": 1,
+        "area": 0,
+        "sequence": 56
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[18].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[18].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位18",
+        "weight": 1,
+        "area": 0,
+        "sequence": 57
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[19].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[19].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位19",
+        "weight": 1,
+        "area": 0,
+        "sequence": 58
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[20].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[20].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位20",
+        "weight": 1,
+        "area": 0,
+        "sequence": 59
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[21].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[21].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位21",
+        "weight": 1,
+        "area": 0,
+        "sequence": 60
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[22].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[22].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位22",
+        "weight": 1,
+        "area": 0,
+        "sequence": 61
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[23].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[23].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位23",
+        "weight": 1,
+        "area": 0,
+        "sequence": 62
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[24].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[24].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位24",
+        "weight": 1,
+        "area": 0,
+        "sequence": 63
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[25].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[25].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位25",
+        "weight": 1,
+        "area": 0,
+        "sequence": 64
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[26].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[26].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位26",
+        "weight": 1,
+        "area": 0,
+        "sequence": 65
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[27].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[27].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位27",
+        "weight": 1,
+        "area": 0,
+        "sequence": 66
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[28].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[28].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位28",
+        "weight": 1,
+        "area": 0,
+        "sequence": 67
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[29].IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K225OC_1K225OCFF1.ST[29].IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "链条储存位29",
+        "weight": 1,
+        "area": 0,
+        "sequence": 68
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1K_1K230RB_1K230RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1K_1K230RB_1K230RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1K230RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 69
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1L_1L235RB_1L235RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1L_1L235RB_1L235RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1L235RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 70
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1L_1L240RB_1L240RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1L_1L240RB_1L240RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1L240RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 71
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1L_1L245RB_1L245RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1L_1L245RB_1L245RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1L245RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 72
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1L_1L250RB_1L250RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1L_1L250RB_1L250RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1L250RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 73
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3FCC2",
+        "tag": ".L3FCC2_1L_1L255RB_1L255RB.ILO.SD.M1003_BodyID",
+        "DataSkidNo": ".L3FCC2_1L_1L255RB_1L255RB.ILO.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1L255RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 74
+      }
+    ]
+  },
+  "metadata": {
+    "totalDevices": 74,
+    "deviceTypes": [ "L3FCC2"],
+    "areas": [1, 2, 3, 4, 5, 6, 7],
+    "configSchema": {
+      "id": "设备唯一标识符",
+      "type": "消息通信类型",
+      "plc": "PLC控制器标识",
+      "tag": "数据点位路径",
+      "DataSkidNo": "滑撬号码"
+    },
+    "dataFields": {
+      "factor": "雪橇数量计算系数",
+      "RBindex": "滚床编号，提取自tag路径",
+      "weight": "权重值，用于特殊计算逻辑",
+      "area": "区域标识，用于标识设备所属区域(1-7)",
+      "sequence": "区域内序号，表示在特定区域内的位置序号"
+    }
+  }
+}
