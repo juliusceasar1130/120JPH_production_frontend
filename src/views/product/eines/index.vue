@@ -368,6 +368,8 @@ const modelMap = (row: any) => {
     '21': 'A5 Sensor',
     '22': 'A5 Blackroof',
     '23': 'E5',
+    '27': 'E7',
+    '28': 'TiguanL PHEV',
   }
   return model[row.model]
 }
@@ -428,6 +430,10 @@ const modelOptions = [
       {
         value: '19',
         label: 'TiguanLNF',
+      },
+      {
+        value: '28',
+        label: 'TiguanLPHEV',
       },
     ],
   },
@@ -501,12 +507,16 @@ const modelOptions = [
   },
   {
     value: 'guide',
-    label: 'E5',
+    label: 'Audi',
     children: [
       {
         value: '23',
         label: 'E5',
-      },        
+      },
+      {
+        value: '27',
+        label: 'E7',
+      },
     ],
   },
 ]

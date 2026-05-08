@@ -1479,14 +1479,216 @@
         "weight": 1,
         "area": 0,
         "sequence": 98
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3F14",
+        "tag": ".L3F14_1E_1E580TT_1E580RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F14_1E_1E580TT_1E580RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1E580RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 99
+      },
+      {
+        "id": "",
+        "type": "advise",
+        "plc": "L3F14",
+        "tag": ".L3F14_1E_1E585RB_1E585RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F14_1E_1E585RB_1E585RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1E585RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 100
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F14",
+        "tag": ".L3F14_1E_1E590RB_1E590RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F14_1E_1E590RB_1E590RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1E590RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 101
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F14",
+        "tag": ".L3F14_1E_1E595RB_1E595RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F14_1E_1E595RB_1E595RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1E595RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 102
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F14",
+        "tag": ".L3F14_1E_1E600RB_1E600RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F14_1E_1E600RB_1E600RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1E600RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 103
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F14",
+        "tag": ".L3F14_1E_1E605RB_1E605RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F14_1E_1E605RB_1E605RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1E605RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 104
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F15",
+        "tag": ".L3F15_1J_1J600RB_1J600RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F15_1J_1J600RB_1J600RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1J600RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 105
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F15",
+        "tag": ".L3F15_1J_1J605TT_1J605RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F15_1J_1J605TT_1J605RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1J605RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 106
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F15",
+        "tag": ".L3F15_1J_1J610RB_1J610RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F15_1J_1J610RB_1J610RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1J610RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 107
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F15",
+        "tag": ".L3F15_1J_1J615RB_1J615RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F15_1J_1J615RB_1J615RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1J615RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 108
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F15",
+        "tag": ".L3F15_1J_1J620RB_1J620RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F15_1J_1J620RB_1J620RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1J620RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 109
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F15",
+        "tag": ".L3F15_1J_1J625TT_1J625RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F15_1J_1J625TT_1J625RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1J625RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 110
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F16",
+        "tag": ".L3F16_1H_15AS_1H600RB_1H600RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F16_1H_15AS_1H600RB_1H600RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1H600RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 111
+      },{
+        "id": "",
+        "type": "advise",
+        "plc": "L3F16",
+        "tag": ".L3F16_1A_15AS_1A005EL_1A005RB.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F16_1A_15AS_1A005EL_1A005RB.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "14米连接线1A005RB",
+        "weight": 1,
+        "area": 0,
+        "sequence": 112
+
       }
     ]
   },
   "metadata": {
-    "totalDevices": 98,
+    "totalDevices": 112,
     "deviceTypes": [
       "L3F13",
-      "L3FCC2"
+      "L3FCC2",
+      "L3F14",
+      "L3F15",
+      "L3F16"
     ],
     "areas": [1, 2, 3, 4, 5, 6, 7],
     "configSchema": {

@@ -463,6 +463,12 @@ const modelMap = (num: any) => {
     '77': 'A7L blackroof',
     '13': 'Tiguan Coupe Blackroof',
     '19': 'TiguanL NF',
+    '20': 'A5',
+    '21': 'A5 Sensor',
+    '22': 'A5 Blackroof',
+    '23': 'E5',
+    '27': 'E7',
+    '28': 'TiguanL PHEV',
   }
   return model[num]
 }
