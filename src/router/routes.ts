@@ -438,6 +438,46 @@ export const constantRoute = [
                     icon: "HomeFilled"
                 }
             },
+            {
+                path: '/linedashboard/topcolor1',
+                component: () => import('@/views/LineDashboard/top_color_1/home/index.vue'),
+                name: 'top_color_1',
+                meta: {
+                    title: '1线面漆分色线',
+                    hidden: false,
+                    icon: "HomeFilled"
+                }
+            },
+            {
+                path: '/linedashboard/topcolor2',
+                component: () => import('@/views/LineDashboard/top_color_2/home/index.vue'),
+                name: 'top_color_2',
+                meta: {
+                    title: '2线面漆分色线',
+                    hidden: false,
+                    icon: "HomeFilled"
+                }
+            },
+            {
+                path: '/linedashboard/topcolor3',
+                component: () => import('@/views/LineDashboard/top_color_3/home/index.vue'),
+                name: 'top_color_3',
+                meta: {
+                    title: '3线面漆分色线',
+                    hidden: false,
+                    icon: "HomeFilled"
+                }
+            },
+            {
+                path: '/linedashboard/wax',
+                component: () => import('@/views/LineDashboard/wax/home/index.vue'),
+                name: 'wax',
+                meta: {
+                    title: '注蜡黑车顶',
+                    hidden: false,
+                    icon: "HomeFilled"
+                }
+            }
         ]
     },
 

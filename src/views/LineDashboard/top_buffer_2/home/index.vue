@@ -537,9 +537,7 @@ const setDefaultFactory3Models = () => {
 const setDefaultFactory2Models = () => {
   factory2ModelsList.value = [
     { key: 'E5', displayName: 'E5', codes: ['XV'] },
-    { key: 'E6', displayName: 'E6', codes: [] },
-    { key: 'E7', displayName: 'E7', codes: [] },
-    { key: 'E8', displayName: 'E8', codes: [] }
+    { key: 'E7', displayName: 'E7', codes: ['YM'] },
   ]
 }
 
@@ -548,7 +546,6 @@ const setDefaultMebModels = () => {
     { key: 'ID3', displayName: 'ID3', codes: ['HM', 'HC'] },
     { key: 'ID4', displayName: 'ID4', codes: ['3M'] },
     { key: 'MP21', displayName: 'MP21', codes: ['DM'] },
-    { key: 'ID6', displayName: 'ID6', codes: [] }
   ]
 }
 
