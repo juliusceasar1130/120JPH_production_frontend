@@ -29,7 +29,7 @@
               滚床详细数据
             </el-button>
           </div>
-          <div class="total-stat-label">（烘房出口1L270RB~14米连接线）112个位置</div>
+          <div class="total-stat-label">（烘房出口1L270RB~14米连接线）113个位置</div>
           <div class="total-stat-label">现有：</div>
           <div class="total-stat-value">{{ skidBasedTotalCount }}台</div>
 

@@ -477,7 +477,17 @@ export const constantRoute = [
                     hidden: false,
                     icon: "HomeFilled"
                 }
-            }
+            },
+            {
+                path: '/linedashboard/pvcIn_sandingOut',
+                component: () => import('@/views/LineDashboard/pvcIn_sandingOut/home/index.vue'),
+                name: 'pvcIn_sandingOut',
+                meta: {
+                    title: 'PVC入口-打磨出口',
+                    hidden: false,
+                    icon: "HomeFilled"
+                }
+            },
         ]
     },
 

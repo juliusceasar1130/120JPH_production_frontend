@@ -623,6 +623,21 @@
         "area": 0,
         "sequence": 41
       },
+       {
+        "id": "",
+        "type": "advise",
+        "plc": "L3F13",
+        "tag": ".L3F13_1D_1D235LT_1D235LT.IL.SD.M1003_BodyID",
+        "DataSkidNo": ".L3F13_1D_1D235LT_1D235LT.IL.SD.I1030_RBDataSkidNo",
+        "factor": {
+          "norm": "1",
+          "e5": "1"
+        },
+        "RBindex": "1D235LT",
+        "weight": 1,
+        "area": 0,
+        "sequence": 42
+      },
       {
         "id": "",
         "type": "advise",
@@ -636,7 +651,7 @@
         "RBindex": "1D240RB",
         "weight": 1,
         "area": 0,
-        "sequence": 42
+        "sequence": 43
       },
       {
         "id": "",
@@ -651,7 +666,7 @@
         "RBindex": "1D260RB",
         "weight": 1,
         "area": 0,
-        "sequence": 43
+        "sequence": 44
       },
       {
         "id": "",
@@ -666,7 +681,7 @@
         "RBindex": "1D261RB",
         "weight": 1,
         "area": 0,
-        "sequence": 44
+        "sequence": 45
       },
       {
         "id": "",
@@ -681,7 +696,7 @@
         "RBindex": "1E285RB",
         "weight": 1,
         "area": 0,
-        "sequence": 45
+        "sequence": 46
       },
       {
         "id": "",
@@ -696,7 +711,7 @@
         "RBindex": "1E290RB",
         "weight": 1,
         "area": 0,
-        "sequence": 46
+        "sequence": 47
       },
       {
         "id": "",
@@ -711,7 +726,7 @@
         "RBindex": "1E295RB",
         "weight": 1,
         "area": 0,
-        "sequence": 47
+        "sequence": 48
       },
       {
         "id": "",
@@ -726,7 +741,7 @@
         "RBindex": "1E300RB",
         "weight": 1,
         "area": 0,
-        "sequence": 48
+        "sequence": 49
       },
       {
         "id": "",
@@ -741,7 +756,7 @@
         "RBindex": "1E305RB",
         "weight": 1,
         "area": 0,
-        "sequence": 49
+        "sequence": 50
       },
       {
         "id": "",
@@ -756,7 +771,7 @@
         "RBindex": "1E310RB",
         "weight": 1,
         "area": 0,
-        "sequence": 50
+        "sequence": 51
       },
       {
         "id": "",
@@ -771,7 +786,7 @@
         "RBindex": "1E315RB",
         "weight": 1,
         "area": 0,
-        "sequence": 51
+        "sequence": 52
       },
       {
         "id": "",
@@ -786,7 +801,7 @@
         "RBindex": "1E375RB",
         "weight": 1,
         "area": 0,
-        "sequence": 52
+        "sequence": 53
       },
       {
         "id": "",
@@ -801,7 +816,7 @@
         "RBindex": "1E380RB",
         "weight": 1,
         "area": 0,
-        "sequence": 53
+        "sequence": 54
       },
       {
         "id": "",
@@ -816,7 +831,7 @@
         "RBindex": "1E385RB",
         "weight": 1,
         "area": 0,
-        "sequence": 54
+        "sequence": 55
       },
       {
         "id": "",
@@ -831,7 +846,7 @@
         "RBindex": "1E390RB",
         "weight": 1,
         "area": 0,
-        "sequence": 55
+        "sequence": 56
       },
       {
         "id": "",
@@ -846,7 +861,7 @@
         "RBindex": "1E395RB",
         "weight": 1,
         "area": 0,
-        "sequence": 56
+        "sequence": 57
       },
       {
         "id": "",
@@ -861,7 +876,7 @@
         "RBindex": "1F320RB",
         "weight": 1,
         "area": 0,
-        "sequence": 57
+        "sequence": 58
       },
       {
         "id": "",
@@ -876,7 +891,7 @@
         "RBindex": "1F330RB",
         "weight": 1,
         "area": 0,
-        "sequence": 58
+        "sequence": 59
       },
       {
         "id": "",
@@ -891,7 +906,7 @@
         "RBindex": "1F335RB",
         "weight": 1,
         "area": 0,
-        "sequence": 59
+        "sequence": 60
       },
       {
         "id": "",
@@ -906,7 +921,7 @@
         "RBindex": "1F340RB",
         "weight": 1,
         "area": 0,
-        "sequence": 60
+        "sequence": 61
       },
       {
         "id": "",
@@ -921,7 +936,7 @@
         "RBindex": "1F355RB",
         "weight": 1,
         "area": 0,
-        "sequence": 61
+        "sequence": 62
       },
       {
         "id": "",
@@ -936,7 +951,7 @@
         "RBindex": "1F360RB",
         "weight": 1,
         "area": 0,
-        "sequence": 62
+        "sequence": 63
       },
       {
         "id": "",
@@ -951,7 +966,7 @@
         "RBindex": "1F370RB",
         "weight": 1,
         "area": 0,
-        "sequence": 63
+        "sequence": 64
       },
       {
         "id": "",
@@ -966,7 +981,7 @@
         "RBindex": "1F405RB",
         "weight": 1,
         "area": 0,
-        "sequence": 64
+        "sequence": 65
       },
       {
         "id": "",
@@ -981,7 +996,7 @@
         "RBindex": "1F450RB",
         "weight": 1,
         "area": 0,
-        "sequence": 65
+        "sequence": 66
       },
       {
         "id": "",
@@ -996,7 +1011,7 @@
         "RBindex": "1F485RB",
         "weight": 1,
         "area": 0,
-        "sequence": 66
+        "sequence": 67
       },
       {
         "id": "",
@@ -1011,7 +1026,7 @@
         "RBindex": "1G410RB",
         "weight": 1,
         "area": 0,
-        "sequence": 67
+        "sequence": 68
       },
       {
         "id": "",
@@ -1026,7 +1041,7 @@
         "RBindex": "1G415RB",
         "weight": 1,
         "area": 0,
-        "sequence": 68
+        "sequence": 69
       },
       {
         "id": "",
@@ -1041,7 +1056,7 @@
         "RBindex": "1G420RB",
         "weight": 1,
         "area": 0,
-        "sequence": 69
+        "sequence": 70
       },
       {
         "id": "",
@@ -1056,7 +1071,7 @@
         "RBindex": "1G425RB",
         "weight": 1,
         "area": 0,
-        "sequence": 70
+        "sequence": 71
       },
       {
         "id": "",
@@ -1071,7 +1086,7 @@
         "RBindex": "1G430RB",
         "weight": 1,
         "area": 0,
-        "sequence": 71
+        "sequence": 72
       },
       {
         "id": "",
@@ -1086,7 +1101,7 @@
         "RBindex": "1G455RB",
         "weight": 1,
         "area": 0,
-        "sequence": 72
+        "sequence": 73
       },
       {
         "id": "",
@@ -1101,7 +1116,7 @@
         "RBindex": "1G460RB",
         "weight": 1,
         "area": 0,
-        "sequence": 73
+        "sequence": 74
       },
       {
         "id": "",
@@ -1116,7 +1131,7 @@
         "RBindex": "1G465RB",
         "weight": 1,
         "area": 0,
-        "sequence": 74
+        "sequence": 75
       },
       {
         "id": "",
@@ -1131,7 +1146,7 @@
         "RBindex": "1G470RB",
         "weight": 1,
         "area": 0,
-        "sequence": 75
+        "sequence": 76
       },
       {
         "id": "",
@@ -1146,7 +1161,7 @@
         "RBindex": "1G475RB",
         "weight": 1,
         "area": 0,
-        "sequence": 76
+        "sequence": 77
       },
       {
         "id": "",
@@ -1161,7 +1176,7 @@
         "RBindex": "1G490RB",
         "weight": 1,
         "area": 0,
-        "sequence": 77
+        "sequence": 78
       },
       {
         "id": "",
@@ -1176,7 +1191,7 @@
         "RBindex": "1G495RB",
         "weight": 1,
         "area": 0,
-        "sequence": 78
+        "sequence": 79
       },
       {
         "id": "",
@@ -1191,7 +1206,7 @@
         "RBindex": "1G500RB",
         "weight": 1,
         "area": 0,
-        "sequence": 79
+        "sequence": 80
       },
       {
         "id": "",
@@ -1206,7 +1221,7 @@
         "RBindex": "1G505RB",
         "weight": 1,
         "area": 0,
-        "sequence": 80
+        "sequence": 81
       },
       {
         "id": "",
@@ -1221,7 +1236,7 @@
         "RBindex": "1G510RB",
         "weight": 1,
         "area": 0,
-        "sequence": 81
+        "sequence": 82
       },
       {
         "id": "",
@@ -1236,7 +1251,7 @@
         "RBindex": "1H400RB",
         "weight": 1,
         "area": 0,
-        "sequence": 82
+        "sequence": 83
       },
       {
         "id": "",
@@ -1251,7 +1266,7 @@
         "RBindex": "1H435RB",
         "weight": 1,
         "area": 0,
-        "sequence": 83
+        "sequence": 84
       },
       {
         "id": "",
@@ -1266,7 +1281,7 @@
         "RBindex": "1H480RB",
         "weight": 1,
         "area": 0,
-        "sequence": 84
+        "sequence": 85
       },
       {
         "id": "",
@@ -1281,7 +1296,7 @@
         "RBindex": "1H515RB",
         "weight": 1,
         "area": 0,
-        "sequence": 85
+        "sequence": 86
       },
       {
         "id": "",
@@ -1296,7 +1311,7 @@
         "RBindex": "1H525RB",
         "weight": 1,
         "area": 0,
-        "sequence": 86
+        "sequence": 87
       },
       {
         "id": "",
@@ -1311,7 +1326,7 @@
         "RBindex": "1H530RB",
         "weight": 1,
         "area": 0,
-        "sequence": 87
+        "sequence": 88
       },
       {
         "id": "",
@@ -1326,7 +1341,7 @@
         "RBindex": "1H545RB",
         "weight": 1,
         "area": 0,
-        "sequence": 88
+        "sequence": 89
       },
       {
         "id": "",
@@ -1341,7 +1356,7 @@
         "RBindex": "1H550RB",
         "weight": 1,
         "area": 0,
-        "sequence": 89
+        "sequence": 90
       }
     ],
     "L3FCC2": [
@@ -1358,7 +1373,7 @@
         "RBindex": "1L270RB",
         "weight": 1,
         "area": 0,
-        "sequence": 90
+        "sequence": 91
       },
       {
         "id": "",
@@ -1373,7 +1388,7 @@
         "RBindex": "1L275RB",
         "weight": 1,
         "area": 0,
-        "sequence": 91
+        "sequence": 92
       },
       {
         "id": "",
@@ -1388,7 +1403,7 @@
         "RBindex": "1M280RB",
         "weight": 1,
         "area": 0,
-        "sequence": 92
+        "sequence": 93
       },
       {
         "id": "",
@@ -1403,7 +1418,7 @@
         "RBindex": "1M285RB",
         "weight": 1,
         "area": 0,
-        "sequence": 93
+        "sequence": 94
       },
       {
         "id": "",
@@ -1418,7 +1433,7 @@
         "RBindex": "1M295RB",
         "weight": 1,
         "area": 0,
-        "sequence": 94
+        "sequence": 95
       },
       {
         "id": "",
@@ -1433,7 +1448,7 @@
         "RBindex": "1M300RB",
         "weight": 1,
         "area": 0,
-        "sequence": 95
+        "sequence": 96
       },
       {
         "id": "",
@@ -1448,7 +1463,7 @@
         "RBindex": "1M305RB",
         "weight": 1,
         "area": 0,
-        "sequence": 96
+        "sequence": 97
       },
       {
         "id": "",
@@ -1463,7 +1478,7 @@
         "RBindex": "1M310RB",
         "weight": 1,
         "area": 0,
-        "sequence": 97
+        "sequence": 98
       },
       {
         "id": "",
@@ -1478,7 +1493,7 @@
         "RBindex": "1M315RB",
         "weight": 1,
         "area": 0,
-        "sequence": 98
+        "sequence": 99
       },
       {
         "id": "",
@@ -1493,7 +1508,7 @@
         "RBindex": "14米连接线1E580RB",
         "weight": 1,
         "area": 0,
-        "sequence": 99
+        "sequence": 100
       },
       {
         "id": "",
@@ -1508,7 +1523,7 @@
         "RBindex": "14米连接线1E585RB",
         "weight": 1,
         "area": 0,
-        "sequence": 100
+        "sequence": 101
       },{
         "id": "",
         "type": "advise",
@@ -1522,7 +1537,7 @@
         "RBindex": "14米连接线1E590RB",
         "weight": 1,
         "area": 0,
-        "sequence": 101
+        "sequence": 102
       },{
         "id": "",
         "type": "advise",
@@ -1536,7 +1551,7 @@
         "RBindex": "14米连接线1E595RB",
         "weight": 1,
         "area": 0,
-        "sequence": 102
+        "sequence": 103
       },{
         "id": "",
         "type": "advise",
@@ -1550,7 +1565,7 @@
         "RBindex": "14米连接线1E600RB",
         "weight": 1,
         "area": 0,
-        "sequence": 103
+        "sequence": 104
       },{
         "id": "",
         "type": "advise",
@@ -1564,7 +1579,7 @@
         "RBindex": "14米连接线1E605RB",
         "weight": 1,
         "area": 0,
-        "sequence": 104
+        "sequence": 105
       },{
         "id": "",
         "type": "advise",
@@ -1578,7 +1593,7 @@
         "RBindex": "14米连接线1J600RB",
         "weight": 1,
         "area": 0,
-        "sequence": 105
+        "sequence": 106
       },{
         "id": "",
         "type": "advise",
@@ -1592,7 +1607,7 @@
         "RBindex": "14米连接线1J605RB",
         "weight": 1,
         "area": 0,
-        "sequence": 106
+        "sequence": 107
       },{
         "id": "",
         "type": "advise",
@@ -1606,7 +1621,7 @@
         "RBindex": "14米连接线1J610RB",
         "weight": 1,
         "area": 0,
-        "sequence": 107
+        "sequence": 108
       },{
         "id": "",
         "type": "advise",
@@ -1620,7 +1635,7 @@
         "RBindex": "14米连接线1J615RB",
         "weight": 1,
         "area": 0,
-        "sequence": 108
+        "sequence": 109
       },{
         "id": "",
         "type": "advise",
@@ -1634,7 +1649,7 @@
         "RBindex": "14米连接线1J620RB",
         "weight": 1,
         "area": 0,
-        "sequence": 109
+        "sequence": 110
       },{
         "id": "",
         "type": "advise",
@@ -1648,7 +1663,7 @@
         "RBindex": "14米连接线1J625RB",
         "weight": 1,
         "area": 0,
-        "sequence": 110
+        "sequence": 111
       },{
         "id": "",
         "type": "advise",
@@ -1662,7 +1677,7 @@
         "RBindex": "14米连接线1H600RB",
         "weight": 1,
         "area": 0,
-        "sequence": 111
+        "sequence": 112
       },{
         "id": "",
         "type": "advise",
@@ -1676,13 +1691,13 @@
         "RBindex": "14米连接线1A005RB",
         "weight": 1,
         "area": 0,
-        "sequence": 112
+        "sequence": 113
 
       }
     ]
   },
   "metadata": {
-    "totalDevices": 112,
+    "totalDevices": 113,
     "deviceTypes": [
       "L3F13",
       "L3FCC2",
