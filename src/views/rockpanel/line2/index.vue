@@ -23,19 +23,36 @@
         <el-form inline>
           <el-form-item style="width: 20%">
             <span class="demonstration"></span>
-            <el-date-picker v-model="dateTimepickUp" type="datetimerange" :shortcuts="shortcuts" range-separator="至"
-              start-placeholder="开始时间" end-placeholder="结束时间" @change="datepickup" value-format="YYYY-MM-DDTHH:mm:ss" />
+            <el-date-picker
+              v-model="dateTimepickUp"
+              type="datetimerange"
+              :shortcuts="shortcuts"
+              range-separator="至"
+              start-placeholder="开始时间"
+              end-placeholder="结束时间"
+              @change="datepickup"
+              value-format="YYYY-MM-DDTHH:mm:ss"
+            />
           </el-form-item>
           <el-form-item label="雪橇号">
-            <el-input v-model="query.skidNumber" placeholder="请输入雪橇号"></el-input>
+            <el-input
+              v-model="query.skidNumber"
+              placeholder="请输入雪橇号"
+            ></el-input>
           </el-form-item>
           <el-form-item label="车型">
-            <el-input v-model="query.carType" placeholder="请输入车型"></el-input>
+            <el-input
+              v-model="query.carType"
+              placeholder="请输入车型"
+            ></el-input>
           </el-form-item>
           <el-form-item label="车号">
-            <el-input v-model="query.carNumber" placeholder="请输入车号"></el-input>
+            <el-input
+              v-model="query.carNumber"
+              placeholder="请输入车号"
+            ></el-input>
           </el-form-item>
-          <br>
+          <br />
           <el-form-item>
             <el-button type="primary" icon="Search" @click="search"></el-button>
             <el-button type="primary" icon="Refresh" @click="reset"></el-button>
@@ -56,33 +73,94 @@
       </el-card>
       <!--图表部分-->
       <el-card style="margin: 5px 0px">
-        <el-table border style="margin: 10px 0px" :data="pageData" :row-class-name="tableRowClassName" height="550"
-          @sort-change="sortChange">
-          <el-table-column label="序号" align="center" width="80px" prop="Nr"></el-table-column>
-          <el-table-column label="Date" align="center" prop="Date" sortable="custom"></el-table-column>
-          <el-table-column label="SkidNumber" align="center" prop="SkidNumber"></el-table-column>
-          <el-table-column label="CarType" align="center" prop="CarType"></el-table-column>
-          <el-table-column label="CarNumber" align="center" prop="CarNumber"></el-table-column>
-          <el-table-column label="Pos" align="center" width="80px" prop="Pos"></el-table-column>
-          <el-table-column label="Avg" align="center" prop="Avg"></el-table-column>
+        <el-table
+          border
+          style="margin: 10px 0px"
+          :data="pageData"
+          :row-class-name="tableRowClassName"
+          height="550"
+          @sort-change="sortChange"
+        >
+          <el-table-column
+            label="序号"
+            align="center"
+            width="80px"
+            prop="Nr"
+          ></el-table-column>
+          <el-table-column
+            label="Date"
+            align="center"
+            prop="Date"
+            sortable="custom"
+          ></el-table-column>
+          <el-table-column
+            label="SkidNumber"
+            align="center"
+            prop="SkidNumber"
+          ></el-table-column>
+          <el-table-column
+            label="CarType"
+            align="center"
+            prop="CarType"
+          ></el-table-column>
+          <el-table-column
+            label="CarNumber"
+            align="center"
+            prop="CarNumber"
+          ></el-table-column>
+          <el-table-column
+            label="Pos"
+            align="center"
+            width="80px"
+            prop="Pos"
+          ></el-table-column>
+          <el-table-column
+            label="Avg"
+            align="center"
+            prop="Avg"
+          ></el-table-column>
           <el-table-column label="Eva" align="center">
             <template #="{ row, index }">
               <div class="imgcontainer">
-                <img src="@/assets/images/OK.png" v-show="row.Eva == 'good'" style="width: 30px; height: 30px" />
-                <img src="@/assets/images/NOK.png" v-show="row.Eva == 'bad'" style="width: 30px; height: 30px" />
-                <img src="@/assets/images/警告.png" v-show="row.Eva == 'warning'" style="width: 30px; height: 30px" />
+                <img
+                  src="@/assets/images/OK.png"
+                  v-show="row.Eva == 'good'"
+                  style="width: 30px; height: 30px"
+                />
+                <img
+                  src="@/assets/images/NOK.png"
+                  v-show="row.Eva == 'bad'"
+                  style="width: 30px; height: 30px"
+                />
+                <img
+                  src="@/assets/images/警告.png"
+                  v-show="row.Eva == 'warning'"
+                  style="width: 30px; height: 30px"
+                />
               </div>
             </template>
           </el-table-column>
-          <el-table-column fixed="right" label="操作" align="center" width="120px">
+          <el-table-column
+            fixed="right"
+            label="操作"
+            align="center"
+            width="120px"
+          >
             <template #="{ row, index }">
               <el-button type="primary" @click="openDia(row)">...</el-button>
             </template>
           </el-table-column>
         </el-table>
-        <el-pagination v-model:current-page="pageNo" v-model:page-size="pageSize" :page-sizes="[10, 20, 30, 50]"
-          :background="true" layout=" prev, pager, next, jumper,->,sizes,total" :total="total"
-          @size-change="getLine1ListByPage(1)" @current-change="getLine1ListByPage" />
+        <el-pagination
+          v-model:current-page="pageNo"
+          v-model:page-size="pageSize"
+          :page-sizes="[10, 20, 30, 50]"
+          :background="true"
+          layout=" prev, pager, next, jumper,->,sizes,total"
+          :total="total"
+          @size-change="getLine1ListByPage(1)"
+          @current-change="getLine1ListByPage"
+        />
       </el-card>
     </el-collapse-item>
     <el-collapse-item name="3">
@@ -98,7 +176,12 @@
   </el-collapse>
 
   <!--弹出图片部分-->
-  <el-dialog v-model="visible" draggable="true" class="dialog-box" style="width: 1300px; height: 700px">
+  <el-dialog
+    v-model="visible"
+    draggable="true"
+    class="dialog-box"
+    style="width: 1300px; height: 700px"
+  >
     <template #header="{ close, titleId, titleClass }" class="dialog-box1">
       <div class="my-header">
         <h4 :id="titleId" :class="titleClass">
@@ -120,14 +203,31 @@
     </template>
 
     <el-div class="dialog-box2" style="width: 1200px; height: 700px">
-      <el-carousel class="dialog-box3" indicator-position="outside" arrow="always" style="width: 1250px; height: 600px">
-        <el-carousel-item v-for="item in dialogInfo.imgList" :key="item.name" style="width: 1290px; height: 600px">
+      <el-carousel
+        class="dialog-box3"
+        indicator-position="outside"
+        arrow="always"
+        style="width: 1250px; height: 600px"
+      >
+        <el-carousel-item
+          v-for="item in dialogInfo.imgList"
+          :key="item.name"
+          style="width: 1290px; height: 600px"
+        >
           <h3 text="2xl" justify="center">{{ item.name }}</h3>
           <hr />
 
           <div class="demo-image__preview">
-            <el-image style="width: 600px; height: 400px" fit="cover" :src="item.url" :preview-src-list="[item.url]"
-              :initial-index="4" :zoom-rate="1.2" :max-scale="7" :min-scale="0.2" />
+            <el-image
+              style="width: 600px; height: 400px"
+              fit="cover"
+              :src="item.url"
+              :preview-src-list="[item.url]"
+              :initial-index="4"
+              :zoom-rate="1.2"
+              :max-scale="7"
+              :min-scale="0.2"
+            />
           </div>
 
           <div>点击图片预览</div>
@@ -140,7 +240,11 @@
   <el-dialog v-model="dialogImportVisible" title="导入" width="30%">
     <el-form label-width="120px">
       <el-form-item label="门槛数据">
-        <el-upload class="upload-demo" :action="setting.RP2_importData_path" :on-success="onUploadSuccess">
+        <el-upload
+          class="upload-demo"
+          :action="setting.RP2_importData_path"
+          :on-success="onUploadSuccess"
+        >
           <el-button type="primary">上传</el-button>
         </el-upload>
       </el-form-item>
@@ -164,7 +268,7 @@ import {
 import { ElMessage } from 'element-plus'
 import carlayout from './component/carlayout.vue'
 import setting from '@/setting'
-//@ts-ignore
+//@ts-expect-error
 import moment from 'moment'
 let pageNo = ref(1)
 let pageSize = ref(10)
@@ -296,7 +400,7 @@ const openDia = async (row: any) => {
     imgList: [],
   })
   //获取该行的数据
-  dialogInfo.value = { ...row }  
+  dialogInfo.value = { ...row }
   //该接口获取图片集（Java已经按[{name:xx,url:xx}]）
   let result: ImageListResponseData = await reqLine1ImageListById(row.Nr)
   if (result.code == 200) {

@@ -6,11 +6,27 @@
         <el-col :span="12">
           <!-- 出口左侧-->
           <el-card v-show="P_out" class="linebackground container">
-            <el-tag  :ref="(vc: any) => (elements[item.sq] = vc)" effect="dark" size="large" round
-              v-for="(item, index) in P_out" :key="index" type="primary" :class="{ firstpointStyle: item.sq==pointFirst,lastpointStyle: item.sq==pointLast}">
+            <el-tag
+              :ref="(vc: any) => (elements[item.sq] = vc)"
+              effect="dark"
+              size="large"
+              round
+              v-for="(item, index) in P_out"
+              :key="index"
+              type="primary"
+              :class="{
+                firstpointStyle: item.sq == pointFirst,
+                lastpointStyle: item.sq == pointLast,
+              }"
+            >
               {{ item.sq }}
             </el-tag>
-            <el-tag effect="dark" v-for="(item, index) in P_out" :key="index" type="success">
+            <el-tag
+              effect="dark"
+              v-for="(item, index) in P_out"
+              :key="index"
+              type="success"
+            >
               {{ item.dateTime }}
             </el-tag>
           </el-card>
@@ -18,11 +34,27 @@
         <el-col :span="12">
           <!-- 入口右侧-->
           <el-card v-show="P_in" class="linebackground container">
-            <el-tag    :ref="(vc: any) => (elements[item.sq] = vc)" effect="dark" size="large" round
-              v-for="(item, index) in P_in" :key="index" type="primary" :class="{ firstpointStyle: item.sq==pointFirst,lastpointStyle: item.sq==pointLast}">
+            <el-tag
+              :ref="(vc: any) => (elements[item.sq] = vc)"
+              effect="dark"
+              size="large"
+              round
+              v-for="(item, index) in P_in"
+              :key="index"
+              type="primary"
+              :class="{
+                firstpointStyle: item.sq == pointFirst,
+                lastpointStyle: item.sq == pointLast,
+              }"
+            >
               {{ item.sq }}
             </el-tag>
-            <el-tag  effect="dark" v-for="(item, index) in P_in" :key="index" type="success">
+            <el-tag
+              effect="dark"
+              v-for="(item, index) in P_in"
+              :key="index"
+              type="success"
+            >
               {{ item.dateTime }}
             </el-tag>
           </el-card>
@@ -33,15 +65,21 @@
 </template>
 
 <script setup lang="ts">
-
-import { defineProps, ref, onMounted, onBeforeUnmount, nextTick,watch } from 'vue'
+import {
+  defineProps,
+  ref,
+  onMounted,
+  onBeforeUnmount,
+  nextTick,
+  watch,
+} from 'vue'
 // 定义 ref 引用
 let elements = ref<any>({})
 
 //父传子参数
 const props = defineProps({
   line: {
-    type: String as () => String,
+    type: String as () => string,
     required: false,
   },
   P_out: {
@@ -53,24 +91,22 @@ const props = defineProps({
     required: false,
   },
   pointFirst: {
-    type: String as () => String,
+    type: String as () => string,
     required: false,
   },
   pointLast: {
-    type: String as () => String,
+    type: String as () => string,
     required: false,
   },
 })
 
 // 定义事件
 const emit = defineEmits<{
-  (e: 'positions', positions:any ): void
- 
+  (e: 'positions', positions: any): void
 }>()
 
-
 // 监听窗口 resize 事件
-onMounted(() => { 
+onMounted(() => {
   //当<el_tag>产生时应该发生定位数据给父组件，为了简化，由父组件调用getPositions()方法
 
   // 监听窗口大小变化
@@ -89,14 +125,14 @@ const getPositions = async () => {
     string,
     { top: number; left: number; width: number; height: number }
   > = {}
-  
+
   // 使用 nextTick 确保 DOM 更新
   await nextTick() // 确保 DOM 更新完成后再获取元素位置
 
   // 使用 Object.entries()
   Object.entries(elements.value).forEach(([key, value]) => {
     //$el: 获取组件的根元素
-       if (value) {      
+    if (value) {
       const rect = value.$el.getBoundingClientRect()
       //模板字符串:`My name is ${name} and I am ${age} years old.`
       positions[key] = {
@@ -106,11 +142,10 @@ const getPositions = async () => {
         height: rect.height,
       }
     }
-  }); 
+  })
 
   // 将位置信息通过事件传递给父组件
-  emit('positions',positions)
-
+  emit('positions', positions)
 }
 // 确保方法被暴露
 defineExpose({
@@ -128,13 +163,13 @@ defineExpose({
   flex-direction: column; /* 按列排列 */
   gap: 8px; /* 标签之间的间距 */
 }
-.lineBackground{
+.lineBackground {
   background-color: rgb(239, 243, 248);
 }
-.firstpointStyle{
+.firstpointStyle {
   background-color: green;
 }
-.lastpointStyle{
+.lastpointStyle {
   background-color: rgb(221, 45, 53);
 }
 </style>

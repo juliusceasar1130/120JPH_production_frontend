@@ -2,37 +2,90 @@
   <el-card>
     <el-form :inline="true" class="form">
       <el-form-item label="用户名：">
-        <el-input placeholder="请输入" v-model="keyword" ></el-input>
+        <el-input placeholder="请输入" v-model="keyword"></el-input>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" :disabled="!keyword" @click="search">搜索</el-button>
-        <el-button type="primary" @click=resetSeach>重置</el-button>
+        <el-button type="primary" :disabled="!keyword" @click="search">
+          搜索
+        </el-button>
+        <el-button type="primary" @click="resetSeach">重置</el-button>
       </el-form-item>
     </el-form>
   </el-card>
   <el-card style="margin: 10px 0px">
-    <el-button type="primary" size="default" @click="addUser">添加用户</el-button>
-    <el-button type="primary" size="default" :disabled="!selectIdArr.length" @click="deleteSelectUser">批量删除</el-button>
+    <el-button type="primary" size="default" @click="addUser">
+      添加用户
+    </el-button>
+    <el-button
+      type="primary"
+      size="default"
+      :disabled="!selectIdArr.length"
+      @click="deleteSelectUser"
+    >
+      批量删除
+    </el-button>
     <!-- table展示用户信息 -->
-    <el-table @selection-change="selectChange" border style="margin: 10px 0px" :data="userArr">
+    <el-table
+      @selection-change="selectChange"
+      border
+      style="margin: 10px 0px"
+      :data="userArr"
+    >
       <el-table-column type="selection"></el-table-column>
       <el-table-column label="#" align="center"></el-table-column>
       <el-table-column label="id" align="center" prop="id"></el-table-column>
-      <el-table-column label="用户名字" align="center" prop="name"></el-table-column>
-      <el-table-column label="用户名称" align="center" prop="username"></el-table-column>
-      <el-table-column label="用户角色" align="center" prop="roleName"></el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime"></el-table-column>
-      <el-table-column label="更新时间" align="center" prop="updateTime"></el-table-column>
+      <el-table-column
+        label="用户名字"
+        align="center"
+        prop="name"
+      ></el-table-column>
+      <el-table-column
+        label="用户名称"
+        align="center"
+        prop="username"
+      ></el-table-column>
+      <el-table-column
+        label="用户角色"
+        align="center"
+        prop="roleName"
+      ></el-table-column>
+      <el-table-column
+        label="创建时间"
+        align="center"
+        prop="createTime"
+      ></el-table-column>
+      <el-table-column
+        label="更新时间"
+        align="center"
+        prop="updateTime"
+      ></el-table-column>
       <el-table-column label="操作" width="280px" align="center">
         <template #="{ row, $index }">
-          <el-button type="primary"icon="User" size="small" @click="setRole(row)">
+          <el-button
+            type="primary"
+            icon="User"
+            size="small"
+            @click="setRole(row)"
+          >
             分配角色
-          </el-button>       
-          <el-button type="primary" icon="Edit" size="small" @click="updateUser(row)">
+          </el-button>
+          <el-button
+            type="primary"
+            icon="Edit"
+            size="small"
+            @click="updateUser(row)"
+          >
             编辑
           </el-button>
-          <el-popconfirm @confirm="deleteUser(row.id)" width="260px" confirm-button-text="OK"
-           cancel-button-text="No" :icon="InfoFilled" icon-color="#626AEF" :title="`确定要删除 ${row.username} 吗`">
+          <el-popconfirm
+            @confirm="deleteUser(row.id)"
+            width="260px"
+            confirm-button-text="OK"
+            cancel-button-text="No"
+            :icon="InfoFilled"
+            icon-color="#626AEF"
+            :title="`确定要删除 ${row.username} 吗`"
+          >
             <template #reference>
               <el-button type="primary" icon="Delete" size="small"></el-button>
             </template>
@@ -152,7 +205,7 @@ import {
 import { ElMessage } from 'element-plus'
 import useLayOutSettingStore from '@/store/modules/setting'
 
-let settingStore=useLayOutSettingStore()
+let settingStore = useLayOutSettingStore()
 
 let pageNo = ref(1)
 let pageSize = ref(10)
@@ -182,11 +235,11 @@ let allRoles = ref<AllRole>([])
 let userRole = ref<AllRole>([])
 let selectIdArr = ref([])
 //收集响应式数据，搜索用户关键字
-let keyword=ref<string>('')
+let keyword = ref<string>('')
 
 const getHasUser = async (pager = 1) => {
   pageNo.value = pager
-  let result = await reqUserInfo(pageNo.value, pageSize.value,keyword.value)
+  let result = await reqUserInfo(pageNo.value, pageSize.value, keyword.value)
   if (result.code == 200) {
     total.value = result.data.total
     userArr.value = result.data.records
@@ -335,9 +388,9 @@ const selectChange = (data: any) => {
   selectIdArr.value = data
 }
 //批量删除
-const deleteSelectUser=async()=>{
+const deleteSelectUser = async () => {
   //整理批量删除参数
-  let idList:any=selectIdArr.value.map((item)=>item.id)
+  let idList: any = selectIdArr.value.map((item) => item.id)
   let result = await reqRemoveBatchUser(idList)
   console.log(idList)
   if (result.code == 200) {
@@ -346,15 +399,15 @@ const deleteSelectUser=async()=>{
       message: '批量删除成功',
     })
     getHasUser()
+  }
 }
-}
-const search=()=>{
+const search = () => {
   getHasUser()
   //清空关键字
-  keyword.value=''
+  keyword.value = ''
 }
-const resetSeach=()=>{
- settingStore.refsh=!settingStore.refsh
+const resetSeach = () => {
+  settingStore.refsh = !settingStore.refsh
 }
 </script>
 

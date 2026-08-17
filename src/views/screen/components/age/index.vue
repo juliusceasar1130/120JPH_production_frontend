@@ -23,14 +23,13 @@ onMounted(() => {
       trigger: 'item',
     },
     legend: {
-      
       right: 30,
       top: 40,
       orient: 'vertical', //图例组件方向的设置
-      textStyle:{
-        color:'white',
-        fontSize:14,
-      }
+      textStyle: {
+        color: 'white',
+        fontSize: 14,
+      },
     },
     series: [
       {
@@ -46,9 +45,9 @@ onMounted(() => {
         label: {
           show: true,
           position: 'inside',
-          color:'white',
+          color: 'white',
         },
-       /* 此为放大的效果
+        /* 此为放大的效果
         emphasis: {
           label: {
             show: true,

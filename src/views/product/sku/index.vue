@@ -2,33 +2,100 @@
   <div>
     <el-card>
       <el-table border style="margin: 10px 0px" :data="skuArr">
-        <el-table-column label="序号" type="index" width="80px" align="center"></el-table-column>
-        <el-table-column label="名称" width="150px" align="center" show-overflow-tooltip prop="skuName"></el-table-column>
-        <el-table-column label="描述" align="center" show-overflow-tooltip prop="skuDesc"></el-table-column>
-        <el-table-column label="图片" width="150px" align="center" show-overflow-tooltip>
+        <el-table-column
+          label="序号"
+          type="index"
+          width="80px"
+          align="center"
+        ></el-table-column>
+        <el-table-column
+          label="名称"
+          width="150px"
+          align="center"
+          show-overflow-tooltip
+          prop="skuName"
+        ></el-table-column>
+        <el-table-column
+          label="描述"
+          align="center"
+          show-overflow-tooltip
+          prop="skuDesc"
+        ></el-table-column>
+        <el-table-column
+          label="图片"
+          width="150px"
+          align="center"
+          show-overflow-tooltip
+        >
           <template #="{ row, $index }">
             <img :src="row.skuDefaultImg" style="width: 50px; height: 50px" />
           </template>
         </el-table-column>
-        <el-table-column label="重量" width="150px" align="center" prop="weight" show-overflow-tooltip></el-table-column>
-        <el-table-column label="价格" width="150px" align="center" prop="price" show-overflow-tooltip></el-table-column>
-        <el-table-column label="操作" width="400px" align="center" show-overflow-tooltip fixed="right">
+        <el-table-column
+          label="重量"
+          width="150px"
+          align="center"
+          prop="weight"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          label="价格"
+          width="150px"
+          align="center"
+          prop="price"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          label="操作"
+          width="400px"
+          align="center"
+          show-overflow-tooltip
+          fixed="right"
+        >
           <template #="{ row, $index }">
-            <el-button type="primary" size="small" :icon="row.isSale == 1 ? 'Bottom' : 'Top'"
-              @click="updateSale(row)"></el-button>
-            <el-button type="primary" size="small" icon="Edit" @click="updateSku"></el-button>
-            <el-button type="primary" size="small" icon="InfoFilled" @click="findSku(row)"></el-button>
-            <el-popconfirm :title='`确定删除${row.skuName}?`' @confirm="removeSku(row.id)">
+            <el-button
+              type="primary"
+              size="small"
+              :icon="row.isSale == 1 ? 'Bottom' : 'Top'"
+              @click="updateSale(row)"
+            ></el-button>
+            <el-button
+              type="primary"
+              size="small"
+              icon="Edit"
+              @click="updateSku"
+            ></el-button>
+            <el-button
+              type="primary"
+              size="small"
+              icon="InfoFilled"
+              @click="findSku(row)"
+            ></el-button>
+            <el-popconfirm
+              :title="`确定删除${row.skuName}?`"
+              @confirm="removeSku(row.id)"
+            >
               <template #reference>
-                <el-button type="primary" size="small" icon="Delete"></el-button>
+                <el-button
+                  type="primary"
+                  size="small"
+                  icon="Delete"
+                ></el-button>
               </template>
             </el-popconfirm>
           </template>
         </el-table-column>
       </el-table>
-      <el-pagination v-model:current-page="pageNo" v-model:page-size="pageSize" :page-sizes="[10, 20, 30, 40]"
-        :background="true" layout=" prev, pager, next, jumper,->,sizes,total" :total="total"
-        @size-change="handleSizeChange" @current-change="handleCurrentChange" />
+      <el-pagination
+        v-model:current-page="pageNo"
+        v-model:page-size="pageSize"
+        :page-sizes="[10, 20, 30, 40]"
+        :background="true"
+        layout=" prev, pager, next, jumper,->,sizes,total"
+        :total="total"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+      />
       <!--抽屉结构展示详情-->
 
       <el-drawer v-model="drawer" :direction="direction">
@@ -51,7 +118,11 @@
           <el-row style="margin:10px;0px">
             <el-col :span="6">平台属性</el-col>
             <el-col :span="18">
-              <el-tag style="margin: 0px 5px" v-for="(item, index) in skuInfo.skuAttrValueList" :key="item.attrId">
+              <el-tag
+                style="margin: 0px 5px"
+                v-for="(item, index) in skuInfo.skuAttrValueList"
+                :key="item.attrId"
+              >
                 {{ item.valueName }}
               </el-tag>
             </el-col>
@@ -59,7 +130,11 @@
           <el-row style="margin:10px;0px">
             <el-col :span="6">销售属性</el-col>
             <el-col :span="18">
-              <el-tag style="margin: 0px 5px" v-for="(item, index) in skuInfo.skuSaleAttrValueList" :key="item.id">
+              <el-tag
+                style="margin: 0px 5px"
+                v-for="(item, index) in skuInfo.skuSaleAttrValueList"
+                :key="item.id"
+              >
                 {{ item.saleAttrValueName }}
               </el-tag>
             </el-col>
@@ -68,7 +143,10 @@
             <el-col :span="6">商品图片</el-col>
             <el-col :span="18">
               <el-carousel :interval="4000" type="card" height="200px">
-                <el-carousel-item v-for="(item, index) in skuInfo.skuImageList" :key="item.id">
+                <el-carousel-item
+                  v-for="(item, index) in skuInfo.skuImageList"
+                  :key="item.id"
+                >
                   <img :src="item.imgUrl" style="width: 100%; height: 100%" />
                 </el-carousel-item>
               </el-carousel>
@@ -87,7 +165,7 @@ import {
   reqCancelSku,
   reqSaleSku,
   reqSkuInfo,
-  reqRemoveSku
+  reqRemoveSku,
 } from '@/api/product/sku'
 import type {
   SkuResponseData,
@@ -162,16 +240,18 @@ const findSku = async (row: SkuData) => {
     skuInfo.value = result.data
   }
 }
-const removeSku = async(id:number)=> {
-  let result= await reqRemoveSku(id)
+const removeSku = async (id: number) => {
+  let result = await reqRemoveSku(id)
   if (result.code == 200) {
-      ElMessage({
-        type: 'success',
-        message: '删除成功',
-      })
-      //重新刷新
-      handleCurrentChange(skuArr.value.length>1?pageNo.value:pageNo.value-1)
-    }
+    ElMessage({
+      type: 'success',
+      message: '删除成功',
+    })
+    //重新刷新
+    handleCurrentChange(
+      skuArr.value.length > 1 ? pageNo.value : pageNo.value - 1,
+    )
+  }
 }
 </script>
 <style>

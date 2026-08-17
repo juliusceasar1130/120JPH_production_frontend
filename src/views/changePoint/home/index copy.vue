@@ -4,8 +4,16 @@
     <el-form class="el-form-inline">
       <el-form-item style="width: 60%">
         <span class="demonstration"></span>
-        <el-date-picker v-model="dateTimepickUp" type="datetimerange" :shortcuts="shortcuts" range-separator="至"
-          start-placeholder="开始时间" end-placeholder="结束时间" @change="datepickup" value-format="YYYY-MM-DDTHH:mm:ss" />
+        <el-date-picker
+          v-model="dateTimepickUp"
+          type="datetimerange"
+          :shortcuts="shortcuts"
+          range-separator="至"
+          start-placeholder="开始时间"
+          end-placeholder="结束时间"
+          @change="datepickup"
+          value-format="YYYY-MM-DDTHH:mm:ss"
+        />
       </el-form-item>
 
       <el-form-item style="margin-right: 22px">
@@ -21,14 +29,21 @@ V:键
 -->
   <el-card style="margin: 5px 0px">
     <!-- 新增优先级选择内容 -->
-    <el-row :gutter="2" style="width: 70%; justify-content: left; align-items: center">
+    <el-row
+      :gutter="2"
+      style="width: 70%; justify-content: left; align-items: center"
+    >
       <span style="font-size: 16px; margin-left: 6px"></span>
       <el-col v-for="(label, index) in priorityLabels" :key="index" :span="2">
-        <el-button class="grid-content col-xs-6 col-sm-6 col-md-6 col-lg-6"
-          :style="{ backgroundColor: priorityColors[index] }" :class="{
+        <el-button
+          class="grid-content col-xs-6 col-sm-6 col-md-6 col-lg-6"
+          :style="{ backgroundColor: priorityColors[index] }"
+          :class="{
             'selected-button': selectedPriority === index,
-            'shadow-effect': selectedPriority === index
-          }" @click="() => selectPriority(index)">
+            'shadow-effect': selectedPriority === index,
+          }"
+          @click="() => selectPriority(index)"
+        >
           {{ label }}
         </el-button>
       </el-col>
@@ -41,14 +56,25 @@ V:键
             <span>{{ V }}</span>
           </div>
         </template>
-        <el-space wrap style="
+        <el-space
+          wrap
+          style="
             display: flex;
             justify-content: flex-start;
             align-items: center;
-          ">
+          "
+        >
           <p v-for="(K2, V2) in K" :key="K2" class="text item">
-            <el-badge :value="K2.length - 1" :hidden="K2.length - 1 === 0" :type="priorityBadge_color">
-              <el-button style="width: 75px; margin-bottom: 5px" size="big" @click="openTrace(V, V2)">
+            <el-badge
+              :value="K2.length - 1"
+              :hidden="K2.length - 1 === 0"
+              :type="priorityBadge_color"
+            >
+              <el-button
+                style="width: 75px; margin-bottom: 5px"
+                size="big"
+                @click="openTrace(V, V2)"
+              >
                 <div class="line-item">line: {{ V2 }}</div>
               </el-button>
             </el-badge>
@@ -59,7 +85,11 @@ V:键
   </el-card>
 </template>
 <script setup lang="ts">
-import type { AreaAndLineListResponseData, query, cpResult } from '@/api/changePoint/type'
+import type {
+  AreaAndLineListResponseData,
+  query,
+  cpResult,
+} from '@/api/changePoint/type'
 import { reqGetAreaAndLine, reqGetDataByQuery } from '@/api/changePoint'
 import { ref, onMounted, reactive, watch } from 'vue'
 import moment from 'moment'
@@ -80,9 +110,9 @@ let query = reactive<query>({
   line: '',
   startTime: '',
   endTime: '',
-  priority: 3 //1级：0；2级：1；3级：2；全部：3
+  priority: 3, //1级：0；2级：1；3级：2；全部：3
 })
-let priorityBadge_color=ref()
+let priorityBadge_color = ref()
 onMounted(() => {
   query.startTime = moment(shortcuts[0].value()[0]).format(
     'YYYY-MM-DDTHH:mm:ss',
@@ -176,7 +206,9 @@ const shortcuts = [
 ]
 //点击时间选择器确定后传送参数至Query
 const datepickup = (value: any) => {
-  ; (query.startTime = value[0]), (query.endTime = value[1]), console.log(query)
+  ;((query.startTime = value[0]),
+    (query.endTime = value[1]),
+    console.log(query))
 }
 const search = () => {
   GetDataByQuery(query)
@@ -228,22 +260,21 @@ const selectedPriority = ref<number>(3) // 已选择、默认选择：‘默认�
 
 const selectPriority = (index: number) => {
   try {
-    selectedPriority.value = index; // 更新选中的优先级
+    selectedPriority.value = index // 更新选中的优先级
     //根据区域和线获取数据
-    query.priority=index
+    query.priority = index
     GetDataByQuery(query)
     //根据优先级获取小圆点的type
     getBadgeType(index)
   } catch (error) {
-    console.error("选择优先级时发生错误:", error);
+    console.error('选择优先级时发生错误:', error)
   }
-};
+}
 
 // 根据优先级获取小圆点的type
 const getBadgeType = (index: number) => {
   priorityBadge_color.value = priorityBadge[index] || 'info' // 默认返回 'info'
 }
-
 </script>
 <style scoped>
 .base-background {

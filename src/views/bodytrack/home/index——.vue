@@ -10,13 +10,24 @@
         <el-card class="search-card">
           <el-row :gutter="15">
             <el-col :span="14">
-              <el-form style="padding: 10px;">
+              <el-form style="padding: 10px">
                 <el-form-item label="颜色" class="custom-form-item">
                   <div class="input-button-group">
-                    <el-input v-model="params.COLOR" placeholder="请输入颜色" class="custom-input"></el-input>
+                    <el-input
+                      v-model="params.COLOR"
+                      placeholder="请输入颜色"
+                      class="custom-input"
+                    ></el-input>
                     <div class="button-group">
-                      <el-button v-for="color in colorOptions" :key="color.value" size="small" :type="color.type"
-                        :plain="color.plain" class="custom-button" @click="selectColor(color.value)">
+                      <el-button
+                        v-for="color in colorOptions"
+                        :key="color.value"
+                        size="small"
+                        :type="color.type"
+                        :plain="color.plain"
+                        class="custom-button"
+                        @click="selectColor(color.value)"
+                      >
                         {{ color.label }}
                       </el-button>
                     </div>
@@ -24,10 +35,21 @@
                 </el-form-item>
                 <el-form-item label="车型" class="custom-form-item">
                   <div class="input-button-group">
-                    <el-input v-model="params.BODY_TYPE" placeholder="请输入车型" class="custom-input"></el-input>
+                    <el-input
+                      v-model="params.BODY_TYPE"
+                      placeholder="请输入车型"
+                      class="custom-input"
+                    ></el-input>
                     <div class="button-group">
-                      <el-button v-for="type in bodyTypeOptions" :key="type.value" size="small" :type="type.type"
-                        :plain="type.plain" class="custom-button" @click="selectBodyType(type.value)">
+                      <el-button
+                        v-for="type in bodyTypeOptions"
+                        :key="type.value"
+                        size="small"
+                        :type="type.type"
+                        :plain="type.plain"
+                        class="custom-button"
+                        @click="selectBodyType(type.value)"
+                      >
                         {{ type.label }}
                       </el-button>
                     </div>
@@ -35,12 +57,34 @@
                 </el-form-item>
                 <el-form-item class="date-picker-item">
                   <div class="action-group">
-                    <el-date-picker v-model="dateTimepickUp" type="datetimerange" :shortcuts="shortcuts"
-                      range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间" @change="datepickup"
-                      value-format="YYYY-MM-DDTHH:mm:ss" class="custom-date-picker" />
+                    <el-date-picker
+                      v-model="dateTimepickUp"
+                      type="datetimerange"
+                      :shortcuts="shortcuts"
+                      range-separator="至"
+                      start-placeholder="开始时间"
+                      end-placeholder="结束时间"
+                      @change="datepickup"
+                      value-format="YYYY-MM-DDTHH:mm:ss"
+                      class="custom-date-picker"
+                    />
                     <div class="action-buttons">
-                      <el-button type="primary" icon="Search" class="action-button" @click="search">搜索</el-button>
-                      <el-button type="info" icon="Refresh" class="action-button" @click="reset">重置</el-button>
+                      <el-button
+                        type="primary"
+                        icon="Search"
+                        class="action-button"
+                        @click="search"
+                      >
+                        搜索
+                      </el-button>
+                      <el-button
+                        type="info"
+                        icon="Refresh"
+                        class="action-button"
+                        @click="reset"
+                      >
+                        重置
+                      </el-button>
                     </div>
                   </div>
                 </el-form-item>
@@ -53,20 +97,29 @@
                     <div class="card-header">
                       <el-icon><DataLine /></el-icon>
                       <span>车身追踪统计</span>
-                      <el-tag v-if="params.BODY_ID" size="small" type="info" class="header-tag">
+                      <el-tag
+                        v-if="params.BODY_ID"
+                        size="small"
+                        type="info"
+                        class="header-tag"
+                      >
                         当前车号: {{ params.BODY_ID }}
                       </el-tag>
                     </div>
                   </template>
                   <el-row :gutter="10">
                     <el-col :span="12">
-                      <el-statistic title="经过节点" :value="points || 0">
-                      </el-statistic>
+                      <el-statistic
+                        title="经过节点"
+                        :value="points || 0"
+                      ></el-statistic>
                     </el-col>
                     <el-col :span="12">
-                      <el-statistic title="用时" :value="timeDetla || '0'" value-style="color: #409EFF">
-
-                      </el-statistic>
+                      <el-statistic
+                        title="用时"
+                        :value="timeDetla || '0'"
+                        value-style="color: #409EFF"
+                      ></el-statistic>
                       <!-- <div v-if="timeDetla" class="time-hint">
                         <el-tooltip content="从首次读取到最后一次读取的总时长" placement="bottom">
                           <el-icon><InfoFilled /></el-icon>
@@ -104,43 +157,61 @@
                   layout="sizes, prev, pager, next"
                   :total="total || 0"
                   @size-change="handleSizeChange"
-                  @current-change="handleCurrentChange" />
+                  @current-change="handleCurrentChange"
+                />
               </div>
-              
-              <div class="total-count-row" v-if="resultData && resultData.length">
-                <el-tag size="large" type="primary" effect="dark" class="total-count-tag">
+
+              <div
+                class="total-count-row"
+                v-if="resultData && resultData.length"
+              >
+                <el-tag
+                  size="large"
+                  type="primary"
+                  effect="dark"
+                  class="total-count-tag"
+                >
                   <el-icon><Document /></el-icon>
-                  <span class="total-text">总记录数: {{ total || resultData.length }}</span>
+                  <span class="total-text">
+                    总记录数: {{ total || resultData.length }}
+                  </span>
                 </el-tag>
               </div>
             </div>
           </template>
-          <el-table 
-            :data="resultData" 
-            border 
-            stripe 
+          <el-table
+            :data="resultData"
+            border
+            stripe
             highlight-current-row
             :max-height="400"
             v-loading="loading2"
             :empty-text="'暂无数据'"
-            style="width: 100%">
-            <el-table-column 
-              type="index" 
-              label="序号" 
-              width="60" 
-              align="center" />
+            style="width: 100%"
+          >
+            <el-table-column
+              type="index"
+              label="序号"
+              width="60"
+              align="center"
+            />
             <el-table-column label="车身信息" align="center">
               <template #default="{ row }">
                 <div class="car-info">
-                  <el-button 
-                    type="primary" 
-                    link 
-                    @click="GetreqtraceSearchByFis(row.BODY_ID)">
+                  <el-button
+                    type="primary"
+                    link
+                    @click="GetreqtraceSearchByFis(row.BODY_ID)"
+                  >
                     {{ row.BODY_ID }}
                   </el-button>
                   <div class="tag-group">
-                    <el-tag size="small" effect="plain">{{ row.BODY_TYPE }}</el-tag>
-                    <el-tag size="small" type="success" effect="plain">{{ row.COLOR }}</el-tag>
+                    <el-tag size="small" effect="plain">
+                      {{ row.BODY_TYPE }}
+                    </el-tag>
+                    <el-tag size="small" type="success" effect="plain">
+                      {{ row.COLOR }}
+                    </el-tag>
                   </div>
                 </div>
               </template>
@@ -148,9 +219,13 @@
             <el-table-column label="上线信息" align="center">
               <template #default="{ row }">
                 <div class="station-info">
-                  <el-tag size="small" effect="light">{{ row.RW_STATION_ID }}</el-tag>
+                  <el-tag size="small" effect="light">
+                    {{ row.RW_STATION_ID }}
+                  </el-tag>
                   <el-tooltip :content="row.DATE_EVT" placement="top">
-                    <span class="time-text">{{ datatimeformat(row.DATE_EVT) }}</span>
+                    <span class="time-text">
+                      {{ datatimeformat(row.DATE_EVT) }}
+                    </span>
                   </el-tooltip>
                 </div>
               </template>
@@ -161,36 +236,68 @@
 
       <!-- 右侧主要区域 -->
       <div class="main-area">
-
         <el-form-item label="车号">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <el-input v-model="params.BODY_ID" placeholder="请输入车号" style="flex: 1; margin-right: 10px;"></el-input>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <el-input
+              v-model="params.BODY_ID"
+              placeholder="请输入车号"
+              style="flex: 1; margin-right: 10px"
+            ></el-input>
             <el-button type="primary" @click="searchbyfis">搜索</el-button>
             <el-button type="info" @click="toTOP">TOP</el-button>
             <el-button type="info" @click="toTOP">PVC</el-button>
             <el-button type="info" @click="toTOP">PT</el-button>
-
           </div>
         </el-form-item>
 
         <!--画面部分-->
         <div v-loading="loading1" class="production-line-container">
-          <div class="background-image" ref="backgroundImageRef" @click="handleBackgroundClick($event)">
+          <div
+            class="background-image"
+            ref="backgroundImageRef"
+            @click="handleBackgroundClick($event)"
+          >
             <div class="background-actual" ref="actualImageRef">
-              <TrackPoints :pointFirst="pointFirst" :pointLast="pointLast" :isDebugMode="isDebugMode"
-                :points="trackPoints" :isEditingIndex="isEditingIndex" :dotSize="12" :dotColor="'#ff0000'"
-                :activeColor="'#ffff00'" @point-click="handlePointClick" />
+              <TrackPoints
+                :pointFirst="pointFirst"
+                :pointLast="pointLast"
+                :isDebugMode="isDebugMode"
+                :points="trackPoints"
+                :isEditingIndex="isEditingIndex"
+                :dotSize="12"
+                :dotColor="'#ff0000'"
+                :activeColor="'#ffff00'"
+                @point-click="handlePointClick"
+              />
 
               <!-- 调试点标记 -->
-              <div v-if="isDebugMode" class="debug-marker"
-                :style="{ left: debugPosition.x + '%', top: debugPosition.y + '%' }" @mousedown.stop="startDragMarker">
-              </div>
+              <div
+                v-if="isDebugMode"
+                class="debug-marker"
+                :style="{
+                  left: debugPosition.x + '%',
+                  top: debugPosition.y + '%',
+                }"
+                @mousedown.stop="startDragMarker"
+              ></div>
             </div>
 
             <!-- 调试工具面板 -->
             <div class="debug-panel" :style="debugPanelStyle" @click.stop>
-              <div :class="isDebugMode ? 'debug-panel-header' : 'debug-panel-header-hidden'"
-                @mousedown.prevent="startDragPanel">
+              <div
+                :class="
+                  isDebugMode
+                    ? 'debug-panel-header'
+                    : 'debug-panel-header-hidden'
+                "
+                @mousedown.prevent="startDragPanel"
+              >
                 <button @click="toggleDebugMode" class="debug-toggle">
                   {{ isDebugMode ? '关闭调试' : '开启调试' }}
                 </button>
@@ -201,26 +308,45 @@
                 <h3>位置调试工具</h3>
                 <div class="debug-controls">
                   <div>
-                    <label>X位置(%):
-                      <input type="number" v-model="xPosition" min="0" max="100" step="0.5" />
+                    <label>
+                      X位置(%):
+                      <input
+                        type="number"
+                        v-model="xPosition"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                      />
                     </label>
                   </div>
                   <div>
-                    <label>Y位置(%):
-                      <input type="number" v-model="yPosition" min="0" max="100" step="0.5" />
+                    <label>
+                      Y位置(%):
+                      <input
+                        type="number"
+                        v-model="yPosition"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                      />
                     </label>
                   </div>
                   <div class="debug-info">
                     提示: 点击背景图任意位置可直接定位调试点
                   </div>
                   <div class="debug-info">
-                    当前调试点坐标: ({{ debugPosition.x }}%, {{ debugPosition.y }}%)
+                    当前调试点坐标: ({{ debugPosition.x }}%,
+                    {{ debugPosition.y }}%)
                   </div>
                   <div>
-                    <button @click="addNewPoint" class="add-point-btn">添加当前位置按钮</button>
+                    <button @click="addNewPoint" class="add-point-btn">
+                      添加当前位置按钮
+                    </button>
                   </div>
                   <div>
-                    <button @click="savePoints" class="save-points-btn">保存点位</button>
+                    <button @click="savePoints" class="save-points-btn">
+                      保存点位
+                    </button>
                   </div>
                 </div>
               </div>
@@ -232,24 +358,44 @@
             <div>
               <h4>当前按钮位置:</h4>
               <ul>
-                <li v-for="(point, index) in trackPoints" :key="'info-' + index">
+                <li
+                  v-for="(point, index) in trackPoints"
+                  :key="'info-' + index"
+                >
                   {{ point.id }}: ({{ point.xPercent }}%, {{ point.yPercent }}%)
                 </li>
               </ul>
               <h4>窗口信息:</h4>
               <div>
                 <p>窗口尺寸: {{ windowSize.width }}x{{ windowSize.height }}</p>
-                <p>图片容器: {{ containerSize.width }}x{{ containerSize.height }}</p>
-                <p>实际图片区: {{ actualImageSize.width }}x{{ actualImageSize.height }}</p>
+                <p>
+                  图片容器: {{ containerSize.width }}x{{ containerSize.height }}
+                </p>
+                <p>
+                  实际图片区: {{ actualImageSize.width }}x{{
+                    actualImageSize.height
+                  }}
+                </p>
               </div>
             </div>
           </div>
 
           <!-- 按钮编辑对话框（调试） -->
-          <div v-if="isEditDialogVisible" class="edit-dialog-overlay" @click.self="cancelEdit">
-            <div class="edit-dialog"
-              :style="{ transform: `translate(${editDialogPosition.x}px, ${editDialogPosition.y}px)` }">
-              <div class="edit-dialog-header" @mousedown.prevent="startDragEditDialog">
+          <div
+            v-if="isEditDialogVisible"
+            class="edit-dialog-overlay"
+            @click.self="cancelEdit"
+          >
+            <div
+              class="edit-dialog"
+              :style="{
+                transform: `translate(${editDialogPosition.x}px, ${editDialogPosition.y}px)`,
+              }"
+            >
+              <div
+                class="edit-dialog-header"
+                @mousedown.prevent="startDragEditDialog"
+              >
                 <h3>编辑按钮</h3>
                 <button class="close-btn" @click="cancelEdit">×</button>
               </div>
@@ -264,17 +410,43 @@
                 </div>
                 <div class="form-group">
                   <label>X位置(%):</label>
-                  <input type="number" v-model.number="editingPoint.xPercent" min="0" max="100" step="0.1"
-                    @input="updatePreview" />
-                  <input type="range" v-model.number="editingPoint.xPercent" min="0" max="100" step="0.1"
-                    class="position-slider" @input="updatePreview" />
+                  <input
+                    type="number"
+                    v-model.number="editingPoint.xPercent"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    @input="updatePreview"
+                  />
+                  <input
+                    type="range"
+                    v-model.number="editingPoint.xPercent"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    class="position-slider"
+                    @input="updatePreview"
+                  />
                 </div>
                 <div class="form-group">
                   <label>Y位置(%):</label>
-                  <input type="number" v-model.number="editingPoint.yPercent" min="0" max="100" step="0.1"
-                    @input="updatePreview" />
-                  <input type="range" v-model.number="editingPoint.yPercent" min="0" max="100" step="0.1"
-                    class="position-slider" @input="updatePreview" />
+                  <input
+                    type="number"
+                    v-model.number="editingPoint.yPercent"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    @input="updatePreview"
+                  />
+                  <input
+                    type="range"
+                    v-model.number="editingPoint.yPercent"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    class="position-slider"
+                    @input="updatePreview"
+                  />
                 </div>
                 <div class="form-group">
                   <label>区域:</label>
@@ -282,18 +454,33 @@
                 </div>
               </div>
               <div class="edit-dialog-footer">
-                <button class="save-btn" @click="savePointChanges">保存修改</button>
-                <button class="delete-btn" @click="confirmDeletePoint">删除按钮</button>
+                <button class="save-btn" @click="savePointChanges">
+                  保存修改
+                </button>
+                <button class="delete-btn" @click="confirmDeletePoint">
+                  删除按钮
+                </button>
                 <button class="cancel-btn" @click="cancelEdit">取消</button>
               </div>
             </div>
           </div>
 
           <!-- 按钮编辑对话框（非调试） -->
-          <div v-if="isEditDialogVisible_norm" class="edit-dialog-overlay" @click.self="cancelEdit">
-            <div class="edit-dialog"
-              :style="{ transform: `translate(${editDialogPosition.x}px, ${editDialogPosition.y}px)` }">
-              <div class="edit-dialog-header" @mousedown.prevent="startDragEditDialog">
+          <div
+            v-if="isEditDialogVisible_norm"
+            class="edit-dialog-overlay"
+            @click.self="cancelEdit"
+          >
+            <div
+              class="edit-dialog"
+              :style="{
+                transform: `translate(${editDialogPosition.x}px, ${editDialogPosition.y}px)`,
+              }"
+            >
+              <div
+                class="edit-dialog-header"
+                @mousedown.prevent="startDragEditDialog"
+              >
                 <h3>读写站详情</h3>
                 <button class="close-btn" @click="cancelEdit">×</button>
               </div>
@@ -317,16 +504,20 @@
             </div>
           </div>
 
-
-
           <!-- 确认删除对话框 -->
-          <div v-if="isDeleteConfirmVisible" class="confirm-dialog-overlay" @click.self="cancelDelete">
+          <div
+            v-if="isDeleteConfirmVisible"
+            class="confirm-dialog-overlay"
+            @click.self="cancelDelete"
+          >
             <div class="confirm-dialog">
               <h3>确认删除</h3>
               <p>您确定要删除"{{ editingPoint.name }}"按钮吗?</p>
               <div class="confirm-dialog-buttons">
                 <button class="cancel-btn" @click="cancelDelete">取消</button>
-                <button class="confirm-btn" @click="deletePoint">确认删除</button>
+                <button class="confirm-btn" @click="deletePoint">
+                  确认删除
+                </button>
               </div>
             </div>
           </div>
@@ -337,19 +528,23 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, reactive, computed, watch, onUnmounted } from 'vue';
-import TrackPoints from './trackPoints/TrackPoints.vue';
-import {
-  reqtraceSearchByFis,
-  reqfirstCarByDateTime,
-} from '@/api/bodyTrack'
+import { ref, onMounted, reactive, computed, watch, onUnmounted } from 'vue'
+import TrackPoints from './trackPoints/TrackPoints.vue'
+import { reqtraceSearchByFis, reqfirstCarByDateTime } from '@/api/bodyTrack'
 import { ElMessage } from 'element-plus'
 import useLayOutSettingStore from '@/store/modules/setting'
 //引入store
 import useBodyTrack from '@/views/bodytrack/store/bodytrack'
 //获取路由对象
 import { useRouter } from 'vue-router'
-import { DataLine, Location, Timer, InfoFilled, DataAnalysis, Document } from '@element-plus/icons-vue'
+import {
+  DataLine,
+  Location,
+  Timer,
+  InfoFilled,
+  DataAnalysis,
+  Document,
+} from '@element-plus/icons-vue'
 let $router = useRouter()
 
 let bodyTrackStore = useBodyTrack()
@@ -371,177 +566,190 @@ let pointFirst = ref('1')
 let pointLast = ref(0)
 
 // 背景图DOM引用
-const backgroundImageRef = ref(null);
-const actualImageRef = ref(null);
+const backgroundImageRef = ref(null)
+const actualImageRef = ref(null)
 
 // 窗口和图片尺寸信息
 const windowSize = reactive({
   width: window.innerWidth,
-  height: window.innerHeight
-});
+  height: window.innerHeight,
+})
 
 const containerSize = reactive({
   width: 0,
-  height: 0
-});
+  height: 0,
+})
 
 const actualImageSize = reactive({
   width: 0,
   height: 0,
   top: 0,
-  left: 0
-});
+  left: 0,
+})
 
 // 调试模式标志
-const isDebugMode = ref(false);
+const isDebugMode = ref(false)
 
 // 调试位置
 const debugPosition = reactive({
   x: 50,
-  y: 50
-});
+  y: 50,
+})
 
 // 输入框绑定值（使用ref而不是reactive）
-const xPosition = ref(debugPosition.x);
-const yPosition = ref(debugPosition.y);
+const xPosition = ref(debugPosition.x)
+const yPosition = ref(debugPosition.y)
 
 // 监听输入框值变化，更新调试点位置
 watch(xPosition, (newValue) => {
-  const value = parseFloat(newValue);
+  const value = parseFloat(newValue)
   if (!isNaN(value)) {
-    debugPosition.x = Math.max(0, Math.min(100, value));
-    console.log(`X位置已更新: ${debugPosition.x}%`);
+    debugPosition.x = Math.max(0, Math.min(100, value))
+    console.log(`X位置已更新: ${debugPosition.x}%`)
   }
-});
+})
 
 watch(yPosition, (newValue) => {
-  const value = parseFloat(newValue);
+  const value = parseFloat(newValue)
   if (!isNaN(value)) {
-    debugPosition.y = Math.max(0, Math.min(100, value));
-    console.log(`Y位置已更新: ${debugPosition.y}%`);
+    debugPosition.y = Math.max(0, Math.min(100, value))
+    console.log(`Y位置已更新: ${debugPosition.y}%`)
   }
-});
+})
 
 // 监听调试点位置变化，更新输入框值
-watch(() => debugPosition.x, (newValue) => {
-  xPosition.value = newValue;
-});
+watch(
+  () => debugPosition.x,
+  (newValue) => {
+    xPosition.value = newValue
+  },
+)
 
-watch(() => debugPosition.y, (newValue) => {
-  yPosition.value = newValue;
-});
+watch(
+  () => debugPosition.y,
+  (newValue) => {
+    yPosition.value = newValue
+  },
+)
 
 // 开关调试模式
 const toggleDebugMode = () => {
-  isDebugMode.value = !isDebugMode.value;
-  console.log('调试模式: ' + (isDebugMode.value ? '开启' : '关闭'));
-};
+  isDebugMode.value = !isDebugMode.value
+  console.log('调试模式: ' + (isDebugMode.value ? '开启' : '关闭'))
+}
 
 // 计算背景图实际显示尺寸和位置
 const updateImageDimensions = () => {
-  if (!backgroundImageRef.value) return;
+  if (!backgroundImageRef.value) return
 
   // 更新窗口尺寸
-  windowSize.width = window.innerWidth;
-  windowSize.height = window.innerHeight;
+  windowSize.width = window.innerWidth
+  windowSize.height = window.innerHeight
 
   // 获取容器尺寸
-  const container = backgroundImageRef.value;
-  containerSize.width = container.offsetWidth;
-  containerSize.height = container.offsetHeight;
+  const container = backgroundImageRef.value
+  containerSize.width = container.offsetWidth
+  containerSize.height = container.offsetHeight
 
   // 计算实际图片显示区域
   // 在contain模式下，获取实际图片的显示尺寸
-  const imageUrl = getComputedStyle(container).backgroundImage.replace(/url\(['"]?(.*?)['"]?\)/i, '$1');
-  const img = new Image();
-  img.src = imageUrl;
+  const imageUrl = getComputedStyle(container).backgroundImage.replace(
+    /url\(['"]?(.*?)['"]?\)/i,
+    '$1',
+  )
+  const img = new Image()
+  img.src = imageUrl
 
   img.onload = () => {
-    const imgRatio = img.width / img.height;
-    const containerRatio = containerSize.width / containerSize.height;
+    const imgRatio = img.width / img.height
+    const containerRatio = containerSize.width / containerSize.height
 
     // 初始化图片实际显示区域
-    actualImageSize.left = 0;
-    actualImageSize.top = 0;
+    actualImageSize.left = 0
+    actualImageSize.top = 0
 
     if (imgRatio > containerRatio) {
       // 图片比容器更宽，上下会有空白
-      actualImageSize.width = containerSize.width;
-      actualImageSize.height = containerSize.width / imgRatio;
-      actualImageSize.top = (containerSize.height - actualImageSize.height) / 2;
+      actualImageSize.width = containerSize.width
+      actualImageSize.height = containerSize.width / imgRatio
+      actualImageSize.top = (containerSize.height - actualImageSize.height) / 2
     } else {
       // 图片比容器更高，左右会有空白
-      actualImageSize.height = containerSize.height;
-      actualImageSize.width = containerSize.height * imgRatio;
-      actualImageSize.left = (containerSize.width - actualImageSize.width) / 2;
+      actualImageSize.height = containerSize.height
+      actualImageSize.width = containerSize.height * imgRatio
+      actualImageSize.left = (containerSize.width - actualImageSize.width) / 2
     }
 
     // 更新虚拟图片容器样式
     if (actualImageRef.value) {
-      actualImageRef.value.style.width = `${actualImageSize.width}px`;
-      actualImageRef.value.style.height = `${actualImageSize.height}px`;
-      actualImageRef.value.style.top = `${actualImageSize.top}px`;
-      actualImageRef.value.style.left = `${actualImageSize.left}px`;
+      actualImageRef.value.style.width = `${actualImageSize.width}px`
+      actualImageRef.value.style.height = `${actualImageSize.height}px`
+      actualImageRef.value.style.top = `${actualImageSize.top}px`
+      actualImageRef.value.style.left = `${actualImageSize.left}px`
     }
 
-    console.log('图片显示尺寸已更新:', actualImageSize);
-  };
-};
+    console.log('图片显示尺寸已更新:', actualImageSize)
+  }
+}
 
 // 处理背景点击
 const handleBackgroundClick = (event) => {
-  if (!isDebugMode.value || !actualImageRef.value) return;
+  if (!isDebugMode.value || !actualImageRef.value) return
 
   // 阻止点击事件冒泡
-  event.stopPropagation();
+  event.stopPropagation()
 
   // 计算点击位置相对于实际图片区域的百分比
-  const imgRect = actualImageRef.value.getBoundingClientRect();
-  const x = ((event.clientX - imgRect.left) / imgRect.width) * 100;
-  const y = ((event.clientY - imgRect.top) / imgRect.height) * 100;
+  const imgRect = actualImageRef.value.getBoundingClientRect()
+  const x = ((event.clientX - imgRect.left) / imgRect.width) * 100
+  const y = ((event.clientY - imgRect.top) / imgRect.height) * 100
 
   // 更新调试点位置
-  debugPosition.x = Math.max(0, Math.min(100, parseFloat(x.toFixed(1))));
-  debugPosition.y = Math.max(0, Math.min(100, parseFloat(y.toFixed(1))));
+  debugPosition.x = Math.max(0, Math.min(100, parseFloat(x.toFixed(1))))
+  debugPosition.y = Math.max(0, Math.min(100, parseFloat(y.toFixed(1))))
 
-  console.log(`点击背景图，调试点移动到: (${debugPosition.x}%, ${debugPosition.y}%)`);
-};
+  console.log(
+    `点击背景图，调试点移动到: (${debugPosition.x}%, ${debugPosition.y}%)`,
+  )
+}
 
 // 拖动标记点
 const startDragMarker = (event: any) => {
-  if (!isDebugMode.value || !actualImageRef.value) return;
+  if (!isDebugMode.value || !actualImageRef.value) return
 
   // 阻止默认行为和事件冒泡
-  event.preventDefault();
-  event.stopPropagation();
+  event.preventDefault()
+  event.stopPropagation()
 
   // 获取实际图片区域
-  const imgRect = actualImageRef.value.getBoundingClientRect();
+  const imgRect = actualImageRef.value.getBoundingClientRect()
 
   const updateMarkerPosition = (e: any) => {
     // 计算新位置（相对于实际图片区域）
-    const x = ((e.clientX - imgRect.left) / imgRect.width) * 100;
-    const y = ((e.clientY - imgRect.top) / imgRect.height) * 100;
+    const x = ((e.clientX - imgRect.left) / imgRect.width) * 100
+    const y = ((e.clientY - imgRect.top) / imgRect.height) * 100
 
     // 限制在0-100范围内并保留一位小数
-    debugPosition.x = Math.max(0, Math.min(100, parseFloat(x.toFixed(1))));
-    debugPosition.y = Math.max(0, Math.min(100, parseFloat(y.toFixed(1))));
-  };
+    debugPosition.x = Math.max(0, Math.min(100, parseFloat(x.toFixed(1))))
+    debugPosition.y = Math.max(0, Math.min(100, parseFloat(y.toFixed(1))))
+  }
 
   const stopDragging = () => {
-    document.removeEventListener('mousemove', updateMarkerPosition);
-    document.removeEventListener('mouseup', stopDragging);
-    console.log(`拖动结束，调试点位置: (${debugPosition.x}%, ${debugPosition.y}%)`);
-  };
+    document.removeEventListener('mousemove', updateMarkerPosition)
+    document.removeEventListener('mouseup', stopDragging)
+    console.log(
+      `拖动结束，调试点位置: (${debugPosition.x}%, ${debugPosition.y}%)`,
+    )
+  }
 
   // 添加全局事件监听
-  document.addEventListener('mousemove', updateMarkerPosition);
-  document.addEventListener('mouseup', stopDragging);
-};
+  document.addEventListener('mousemove', updateMarkerPosition)
+  document.addEventListener('mouseup', stopDragging)
+}
 
 // 添加新的点位
 const addNewPoint = () => {
-  const newId = `new-point-${trackPoints.length + 1}`;
+  const newId = `new-point-${trackPoints.length + 1}`
   trackPoints.push({
     id: newId,
     name: `新增点${trackPoints.length + 1}`,
@@ -549,36 +757,39 @@ const addNewPoint = () => {
     yPercent: debugPosition.y,
     area: '自定义',
     //实时数据
-    av: { 'fis': '', 'sq': '999', 'dateTime': '' }
-  });
+    av: { fis: '', sq: '999', dateTime: '' },
+  })
 
-  console.log(`已添加新点位: ${newId} 在位置 (${debugPosition.x}%, ${debugPosition.y}%)`);
-};
+  console.log(
+    `已添加新点位: ${newId} 在位置 (${debugPosition.x}%, ${debugPosition.y}%)`,
+  )
+}
 
 // 定义红点位置数据（根据原始图片的坐标）
-const trackPoints = reactive<any>([]);  // 清空初始数据，改为从XML加载
+const trackPoints = reactive<any>([]) // 清空初始数据，改为从XML加载
 //--------------------------------------------------------------------------------
-const returnDatabyFis2: any =
-{
-  '1': [{ 'fis': 6666, 'sq': 6, 'dateTime': 20200202 }, { 'fis': 888, 'sq': 66, 'dateTime': 20200202 }, { 'fis': 999, 'sq': 666, 'dateTime': 20200202 }],
-  '2': [{ 'fis': 7777, 'sq': 7, 'dateTime': 20200202 }],
-  '5': [{ 'fis': 8888, 'sq': 9, 'dateTime': 20200202 }],
+const returnDatabyFis2: any = {
+  '1': [
+    { fis: 6666, sq: 6, dateTime: 20200202 },
+    { fis: 888, sq: 66, dateTime: 20200202 },
+    { fis: 999, sq: 666, dateTime: 20200202 },
+  ],
+  '2': [{ fis: 7777, sq: 7, dateTime: 20200202 }],
+  '5': [{ fis: 8888, sq: 9, dateTime: 20200202 }],
 }
 //返回数据
 let returnDatabyFis = reactive<any>({})
 
 // 更新点位数据:在trackPoints中更新av
 const updateData = () => {
-  trackPoints.forEach(item => {
+  trackPoints.forEach((item) => {
     if (returnDatabyFis[item.id]) {
       item['av'] = returnDatabyFis[item.id]
       //计算进过几个节点
       pointLast.value = item['av'].length + pointLast.value
+    } else {
+      item['av'] = { fis: '', sq: '999', dateTime: '' }
     }
-    else {
-      item['av'] = { 'fis': '', 'sq': '999', 'dateTime': '' }
-    }
-
   })
 }
 //--------------------------------------------------------------------------------
@@ -590,13 +801,13 @@ const updateData = () => {
 //     return {
 //       left: `${editingPoint.xPercent}%`,
 //       top: `${editingPoint.yPercent}%`,
-//     }    
+//     }
 //   }
 
 //   // 如果点位没有sq，且不是调试模式，则隐藏点位
 //   if (!isDebugMode.value && (point.av.sq == '999') ) {
 //     return {
-//       visibility: 'hidden',       
+//       visibility: 'hidden',
 //       left: `${point.xPercent}%`,
 //       top: `${point.yPercent}%`,
 //     }
@@ -609,380 +820,416 @@ const updateData = () => {
 // };
 
 // 按钮编辑对话框状态
-const isEditDialogVisible = ref(false);
-const isEditDialogVisible_norm = ref(false);
-const isDeleteConfirmVisible = ref(false);
+const isEditDialogVisible = ref(false)
+const isEditDialogVisible_norm = ref(false)
+const isDeleteConfirmVisible = ref(false)
 const editingPoint = reactive({
   id: '',
   name: '',
   xPercent: 0,
   yPercent: 0,
-  area: ''
-});
-const editingPointIndex = ref(-1);
-const isEditingIndex = ref(-1);
+  area: '',
+})
+const editingPointIndex = ref(-1)
+const isEditingIndex = ref(-1)
 const originalPoint = reactive({
   xPercent: 0,
-  yPercent: 0
-});
+  yPercent: 0,
+})
 
 // 打开编辑对话框（调试）
 const openEditDialog = (point: any, index: any) => {
-  resetEditDialogPosition();
+  resetEditDialogPosition()
   // 保存原始位置，以便取消时恢复
-  originalPoint.xPercent = point.xPercent;
-  originalPoint.yPercent = point.yPercent;
+  originalPoint.xPercent = point.xPercent
+  originalPoint.yPercent = point.yPercent
 
   // 复制点位数据到编辑对象
-  editingPoint.id = point.id;
-  editingPoint.name = point.name;
-  editingPoint.xPercent = point.xPercent;
-  editingPoint.yPercent = point.yPercent;
-  editingPoint.area = point.area;
-  editingPointIndex.value = index;
-  isEditingIndex.value = index;
+  editingPoint.id = point.id
+  editingPoint.name = point.name
+  editingPoint.xPercent = point.xPercent
+  editingPoint.yPercent = point.yPercent
+  editingPoint.area = point.area
+  editingPointIndex.value = index
+  isEditingIndex.value = index
 
   // 显示对话框
-  isEditDialogVisible.value = true;
-};
+  isEditDialogVisible.value = true
+}
 
 // 打开编辑对话框(非调试)
 const openEditDialog_norm = (point: any, index: any) => {
-  resetEditDialogPosition();
+  resetEditDialogPosition()
   // 保存原始位置，以便取消时恢复
-  originalPoint.xPercent = point.xPercent;
-  originalPoint.yPercent = point.yPercent;
+  originalPoint.xPercent = point.xPercent
+  originalPoint.yPercent = point.yPercent
 
   // 复制点位数据到编辑对象
-  editingPoint.id = point.id;
-  editingPoint.name = point.name;
-  editingPoint.xPercent = point.xPercent;
-  editingPoint.yPercent = point.yPercent;
-  editingPoint.area = point.area;
-  editingPointIndex.value = index;
-  isEditingIndex.value = index;
+  editingPoint.id = point.id
+  editingPoint.name = point.name
+  editingPoint.xPercent = point.xPercent
+  editingPoint.yPercent = point.yPercent
+  editingPoint.area = point.area
+  editingPointIndex.value = index
+  isEditingIndex.value = index
 
   // 显示对话框
-  isEditDialogVisible_norm.value = true;
-};
+  isEditDialogVisible_norm.value = true
+}
 
 // 更新预览
 const updatePreview = () => {
   // 验证输入，确保是有效数值
-  let xPercent = parseFloat(editingPoint.xPercent);
-  let yPercent = parseFloat(editingPoint.yPercent);
+  let xPercent = parseFloat(editingPoint.xPercent)
+  let yPercent = parseFloat(editingPoint.yPercent)
 
   if (!isNaN(xPercent) && !isNaN(yPercent)) {
     // 限制在0-100范围内
-    xPercent = Math.max(0, Math.min(100, xPercent));
-    yPercent = Math.max(0, Math.min(100, yPercent));
+    xPercent = Math.max(0, Math.min(100, xPercent))
+    yPercent = Math.max(0, Math.min(100, yPercent))
 
     // 更新编辑对象值
-    editingPoint.xPercent = xPercent;
-    editingPoint.yPercent = yPercent;
+    editingPoint.xPercent = xPercent
+    editingPoint.yPercent = yPercent
   }
-};
+}
 
 // 关闭编辑对话框
 const closeEditDialog = () => {
-  isEditDialogVisible.value = false;
-  isEditDialogVisible_norm.value = false;
-  isEditingIndex.value = -1;
-};
+  isEditDialogVisible.value = false
+  isEditDialogVisible_norm.value = false
+  isEditingIndex.value = -1
+}
 
 // 取消编辑
 const cancelEdit = () => {
   // 如果有正在编辑的点位，恢复其原始位置
   if (isEditingIndex.value >= 0 && isEditingIndex.value < trackPoints.length) {
     // 如果用户更改了位置但取消了编辑，恢复原始位置
-    trackPoints[isEditingIndex.value].xPercent = originalPoint.xPercent;
-    trackPoints[isEditingIndex.value].yPercent = originalPoint.yPercent;
+    trackPoints[isEditingIndex.value].xPercent = originalPoint.xPercent
+    trackPoints[isEditingIndex.value].yPercent = originalPoint.yPercent
   }
 
-  closeEditDialog();
-};
+  closeEditDialog()
+}
 
 // 保存按钮修改
 const savePointChanges = () => {
-  if (editingPointIndex.value >= 0 && editingPointIndex.value < trackPoints.length) {
+  if (
+    editingPointIndex.value >= 0 &&
+    editingPointIndex.value < trackPoints.length
+  ) {
     // 验证输入值
     if (!editingPoint.id || !editingPoint.name) {
-      alert('ID和名称不能为空!');
-      return;
+      alert('ID和名称不能为空!')
+      return
     }
 
     // 验证位置百分比
-    const xPercent = parseFloat(editingPoint.xPercent);
-    const yPercent = parseFloat(editingPoint.yPercent);
+    const xPercent = parseFloat(editingPoint.xPercent)
+    const yPercent = parseFloat(editingPoint.yPercent)
 
-    if (isNaN(xPercent) || isNaN(yPercent) || xPercent < 0 || xPercent > 100 || yPercent < 0 || yPercent > 100) {
-      alert('X和Y位置必须是0-100之间的数值!');
-      return;
+    if (
+      isNaN(xPercent) ||
+      isNaN(yPercent) ||
+      xPercent < 0 ||
+      xPercent > 100 ||
+      yPercent < 0 ||
+      yPercent > 100
+    ) {
+      alert('X和Y位置必须是0-100之间的数值!')
+      return
     }
 
     // 更新点位数据
-    const point = trackPoints[editingPointIndex.value];
-    point.id = editingPoint.id;
-    point.name = editingPoint.name;
-    point.xPercent = xPercent;
-    point.yPercent = yPercent;
-    point.area = editingPoint.area || '自定义';
+    const point = trackPoints[editingPointIndex.value]
+    point.id = editingPoint.id
+    point.name = editingPoint.name
+    point.xPercent = xPercent
+    point.yPercent = yPercent
+    point.area = editingPoint.area || '自定义'
 
-    console.log(`已更新点位 "${point.name}" 的属性`);
-    closeEditDialog();
+    console.log(`已更新点位 "${point.name}" 的属性`)
+    closeEditDialog()
   }
-};
+}
 
 // 确认删除点位
 const confirmDeletePoint = () => {
-  isDeleteConfirmVisible.value = true;
-};
+  isDeleteConfirmVisible.value = true
+}
 
 // 取消删除
 const cancelDelete = () => {
-  isDeleteConfirmVisible.value = false;
-};
+  isDeleteConfirmVisible.value = false
+}
 
 // 删除点位
 const deletePoint = () => {
-  if (editingPointIndex.value >= 0 && editingPointIndex.value < trackPoints.length) {
-    const removedPoint = trackPoints.splice(editingPointIndex.value, 1)[0];
-    console.log(`已删除点位: "${removedPoint.name}"`);
-    isDeleteConfirmVisible.value = false;
-    closeEditDialog();
+  if (
+    editingPointIndex.value >= 0 &&
+    editingPointIndex.value < trackPoints.length
+  ) {
+    const removedPoint = trackPoints.splice(editingPointIndex.value, 1)[0]
+    console.log(`已删除点位: "${removedPoint.name}"`)
+    isDeleteConfirmVisible.value = false
+    closeEditDialog()
   }
-};
+}
 
 // 按钮点击处理函数
 const handlePointClick = (point, index) => {
   if (isDebugMode.value) {
     // 在调试模式下，打开编辑对话框
-    openEditDialog(point, index);
+    openEditDialog(point, index)
   } else {
     // 在非调试模式下，执行正常的点击逻辑
-    console.log(`点击了${point.area}区域的${point.name}，ID: ${point.id}`);
+    console.log(`点击了${point.area}区域的${point.name}，ID: ${point.id}`)
     // 这里可以添加更多的点击逻辑
-    openEditDialog_norm(point, index);
+    openEditDialog_norm(point, index)
   }
-};
+}
 
 // 监听窗口大小变化
 const handleResize = () => {
-  updateImageDimensions();
-};
+  updateImageDimensions()
+}
 
 // 添加键盘事件处理函数
 const handleKeyPress = (event: KeyboardEvent) => {
   // 使用 Ctrl + D 作为快捷键
   if (event.ctrlKey && event.key === 'd') {
-    event.preventDefault(); // 阻止默认行为
-    isDebugMode.value = !isDebugMode.value;
+    event.preventDefault() // 阻止默认行为
+    isDebugMode.value = !isDebugMode.value
     ElMessage({
       type: 'info',
       message: `调试模式已${isDebugMode.value ? '开启' : '关闭'}`,
-      duration: 2000
-    });
+      duration: 2000,
+    })
   }
-};
+}
 
 // 组件挂载时加载数据
 onMounted(async () => {
   // 添加键盘事件监听
-  window.addEventListener('keydown', handleKeyPress);
+  window.addEventListener('keydown', handleKeyPress)
 
   params.datetime_start = moment(shortcuts[0].value()[0]).format(
-    'YYYY-MM-DDTHH:mm:ss')
-  params.datetime_end = moment(shortcuts[0].value()[1]).format('YYYY-MM-DDTHH:mm:ss')
+    'YYYY-MM-DDTHH:mm:ss',
+  )
+  params.datetime_end = moment(shortcuts[0].value()[1]).format(
+    'YYYY-MM-DDTHH:mm:ss',
+  )
   dateTimepickUp.value = [params.datetime_start, params.datetime_end]
   GetfirstCarByDateTime(params)
 
   // 获取背景图容器
-  const bgContainer = backgroundImageRef.value;
-  if (!bgContainer) return;
+  const bgContainer = backgroundImageRef.value
+  if (!bgContainer) return
 
-  console.log('组件已挂载，背景容器:', bgContainer);
+  console.log('组件已挂载，背景容器:', bgContainer)
 
   // 加载XML数据
-  await loadPointsFromXML();
+  await loadPointsFromXML()
 
   // 初始化图片尺寸
-  updateImageDimensions();
+  updateImageDimensions()
 
   // 监听窗口大小变化
-  window.addEventListener('resize', handleResize);
+  window.addEventListener('resize', handleResize)
 
   // 获取实际图片尺寸和容器尺寸比例
   try {
-    const img = new Image();
-    img.src = require('@/assets/Layout.png');
+    const img = new Image()
+    img.src = require('@/assets/Layout.png')
     img.onload = () => {
-      console.log(`图片加载成功，实际尺寸: ${img.width}x${img.height}`);
-      console.log(`容器尺寸: ${bgContainer.offsetWidth}x${bgContainer.offsetHeight}`);
-      updateImageDimensions();
-    };
+      console.log(`图片加载成功，实际尺寸: ${img.width}x${img.height}`)
+      console.log(
+        `容器尺寸: ${bgContainer.offsetWidth}x${bgContainer.offsetHeight}`,
+      )
+      updateImageDimensions()
+    }
     img.onerror = (err) => {
-      console.error('图片加载失败:', err);
-    };
+      console.error('图片加载失败:', err)
+    }
   } catch (error) {
-    console.error('加载图片时出错:', error);
+    console.error('加载图片时出错:', error)
   }
-});
+})
 
 // 组件卸载时移除事件监听
 onUnmounted(() => {
-  window.removeEventListener('resize', handleResize);
+  window.removeEventListener('resize', handleResize)
   // 移除键盘事件监听
-  window.removeEventListener('keydown', handleKeyPress);
-});
+  window.removeEventListener('keydown', handleKeyPress)
+})
 
 // 调试面板位置
 const debugPanelPosition = reactive({
   x: 10,
-  y: 10
-});
+  y: 10,
+})
 
 // 计算调试面板样式
 const debugPanelStyle = computed(() => ({
-  transform: `translate(${debugPanelPosition.x}px, ${debugPanelPosition.y}px)`
-}));
+  transform: `translate(${debugPanelPosition.x}px, ${debugPanelPosition.y}px)`,
+}))
 
 // 拖动调试面板
 const startDragPanel = (event) => {
-  const panel = event.currentTarget.parentElement;
-  const startX = event.clientX - debugPanelPosition.x;
-  const startY = event.clientY - debugPanelPosition.y;
+  const panel = event.currentTarget.parentElement
+  const startX = event.clientX - debugPanelPosition.x
+  const startY = event.clientY - debugPanelPosition.y
 
   const handleDrag = (e) => {
     // 计算新位置
-    let newX = e.clientX - startX;
-    let newY = e.clientY - startY;
+    let newX = e.clientX - startX
+    let newY = e.clientY - startY
 
     // 获取窗口尺寸
-    const maxX = window.innerWidth - panel.offsetWidth;
-    const maxY = window.innerHeight - panel.offsetHeight;
+    const maxX = window.innerWidth - panel.offsetWidth
+    const maxY = window.innerHeight - panel.offsetHeight
 
     // 限制面板在窗口内
-    newX = Math.max(0, Math.min(maxX, newX));
-    newY = Math.max(0, Math.min(maxY, newY));
+    newX = Math.max(0, Math.min(maxX, newX))
+    newY = Math.max(0, Math.min(maxY, newY))
 
     // 更新位置
-    debugPanelPosition.x = newX;
-    debugPanelPosition.y = newY;
-  };
+    debugPanelPosition.x = newX
+    debugPanelPosition.y = newY
+  }
 
   const stopDrag = () => {
-    document.removeEventListener('mousemove', handleDrag);
-    document.removeEventListener('mouseup', stopDrag);
-  };
+    document.removeEventListener('mousemove', handleDrag)
+    document.removeEventListener('mouseup', stopDrag)
+  }
 
-  document.addEventListener('mousemove', handleDrag);
-  document.addEventListener('mouseup', stopDrag);
-};
+  document.addEventListener('mousemove', handleDrag)
+  document.addEventListener('mouseup', stopDrag)
+}
 
 // 从XML字符串解析点位数据
 const parseXMLString = (xmlString) => {
   try {
-    console.log('从字符串解析XML数据');
+    console.log('从字符串解析XML数据')
 
     // 确保XML字符串有效
     if (!xmlString || !xmlString.trim().startsWith('<')) {
-      throw new Error('无效的XML字符串');
+      throw new Error('无效的XML字符串')
     }
 
     // 清理XML字符串中的常见格式问题
-    let cleanXml = xmlString.trim();
+    let cleanXml = xmlString.trim()
 
     // 修复开头重复的 <
     if (cleanXml.startsWith('<<')) {
-      cleanXml = cleanXml.replace('<<', '<');
+      cleanXml = cleanXml.replace('<<', '<')
     }
 
     // 修复结尾多余的 >
     if (cleanXml.endsWith('>>')) {
-      cleanXml = cleanXml.substring(0, cleanXml.length - 1);
+      cleanXml = cleanXml.substring(0, cleanXml.length - 1)
     }
 
     // 处理其他可能的XML格式问题
-    cleanXml = cleanXml.replace(/\s+</g, '<').replace(/>\s+/g, '>');
+    cleanXml = cleanXml.replace(/\s+</g, '<').replace(/>\s+/g, '>')
 
-    console.log('清理后的XML:', cleanXml.substring(0, 100) + '...');
+    console.log('清理后的XML:', cleanXml.substring(0, 100) + '...')
 
-    const parser = new DOMParser();
-    const xmlDoc = parser.parseFromString(cleanXml, 'text/xml');
+    const parser = new DOMParser()
+    const xmlDoc = parser.parseFromString(cleanXml, 'text/xml')
 
     // 检查解析错误
-    const parseError = xmlDoc.getElementsByTagName('parsererror');
+    const parseError = xmlDoc.getElementsByTagName('parsererror')
     if (parseError.length > 0) {
-      console.error('XML解析错误:', parseError[0].textContent);
+      console.error('XML解析错误:', parseError[0].textContent)
 
       // 尝试更强力的修复 - 提取核心内容
-      if (cleanXml.includes('<trackPoints>') && cleanXml.includes('</trackPoints>')) {
-        console.log('尝试提取核心内容进行解析...');
-        const startIdx = cleanXml.indexOf('<trackPoints>');
-        const endIdx = cleanXml.lastIndexOf('</trackPoints>') + '</trackPoints>'.length;
+      if (
+        cleanXml.includes('<trackPoints>') &&
+        cleanXml.includes('</trackPoints>')
+      ) {
+        console.log('尝试提取核心内容进行解析...')
+        const startIdx = cleanXml.indexOf('<trackPoints>')
+        const endIdx =
+          cleanXml.lastIndexOf('</trackPoints>') + '</trackPoints>'.length
         if (startIdx >= 0 && endIdx > startIdx) {
-          const coreXml = cleanXml.substring(startIdx, endIdx);
-          const retryDoc = parser.parseFromString(coreXml, 'text/xml');
+          const coreXml = cleanXml.substring(startIdx, endIdx)
+          const retryDoc = parser.parseFromString(coreXml, 'text/xml')
           if (retryDoc.getElementsByTagName('parsererror').length === 0) {
-            xmlDoc = retryDoc;
-            console.log('成功提取核心内容解析');
+            xmlDoc = retryDoc
+            console.log('成功提取核心内容解析')
           } else {
-            throw new Error('XML解析错误: ' + parseError[0].textContent);
+            throw new Error('XML解析错误: ' + parseError[0].textContent)
           }
         } else {
-          throw new Error('XML解析错误: ' + parseError[0].textContent);
+          throw new Error('XML解析错误: ' + parseError[0].textContent)
         }
       } else {
-        throw new Error('XML解析错误: ' + parseError[0].textContent);
+        throw new Error('XML解析错误: ' + parseError[0].textContent)
       }
     }
 
     // 清空现有数据
-    trackPoints.length = 0;
+    trackPoints.length = 0
 
     // 解析所有点位
-    const points = xmlDoc.getElementsByTagName('point');
-    console.log(`找到 ${points.length} 个点位数据`);
+    const points = xmlDoc.getElementsByTagName('point')
+    console.log(`找到 ${points.length} 个点位数据`)
 
     if (points.length === 0) {
-      throw new Error('XML数据中没有找到点位');
+      throw new Error('XML数据中没有找到点位')
     }
 
     Array.from(points).forEach((point, index) => {
       try {
         const pointData = {
-          id: point.getElementsByTagName('id')[0]?.textContent || `point-${index}`,
-          name: point.getElementsByTagName('name')[0]?.textContent || `点位${index}`,
-          xPercent: parseFloat(point.getElementsByTagName('xPercent')[0]?.textContent || '0'),
-          yPercent: parseFloat(point.getElementsByTagName('yPercent')[0]?.textContent || '0'),
-          area: point.getElementsByTagName('area')[0]?.textContent || '自定义'
-        };
-        trackPoints.push(pointData);
-        console.log(`成功解析点位: ${pointData.id} (${pointData.xPercent}, ${pointData.yPercent})`);
+          id:
+            point.getElementsByTagName('id')[0]?.textContent ||
+            `point-${index}`,
+          name:
+            point.getElementsByTagName('name')[0]?.textContent ||
+            `点位${index}`,
+          xPercent: parseFloat(
+            point.getElementsByTagName('xPercent')[0]?.textContent || '0',
+          ),
+          yPercent: parseFloat(
+            point.getElementsByTagName('yPercent')[0]?.textContent || '0',
+          ),
+          area: point.getElementsByTagName('area')[0]?.textContent || '自定义',
+        }
+        trackPoints.push(pointData)
+        console.log(
+          `成功解析点位: ${pointData.id} (${pointData.xPercent}, ${pointData.yPercent})`,
+        )
       } catch (err) {
-        console.error(`解析第 ${index} 个点位时出错:`, err);
+        console.error(`解析第 ${index} 个点位时出错:`, err)
       }
-    });
+    })
 
-    console.log('成功从XML字符串解析点位数据，共加载', trackPoints.length, '个点位');
+    console.log(
+      '成功从XML字符串解析点位数据，共加载',
+      trackPoints.length,
+      '个点位',
+    )
 
     return {
       success: true,
-      message: `成功加载 ${trackPoints.length} 个点位数据`
-    };
+      message: `成功加载 ${trackPoints.length} 个点位数据`,
+    }
   } catch (error) {
-    console.error('解析XML字符串失败:', error);
+    console.error('解析XML字符串失败:', error)
     return {
       success: false,
-      message: error.message
-    };
+      message: error.message,
+    }
   }
-};
+}
 
 // 从XML文件加载点位数据
 const loadPointsFromXML = async () => {
   try {
-    console.log('尝试加载XML点位数据...');
+    console.log('尝试加载XML点位数据...')
 
     //   // 首先尝试根据用户提供的示例XML直接解析
     //   const sampleXML = `<trackPoints>
@@ -1009,177 +1256,209 @@ const loadPointsFromXML = async () => {
     //   }
 
     // 如果示例数据解析失败，尝试从文件加载
-    console.log('尝试从文件加载XML数据...');
-    const response = await fetch('/trackPoints.xml');
+    console.log('尝试从文件加载XML数据...')
+    const response = await fetch('/trackPoints.xml')
 
     if (!response.ok) {
-      console.log(`XML文件不存在或无法访问 (状态码: ${response.status})，使用默认数据`);
+      console.log(
+        `XML文件不存在或无法访问 (状态码: ${response.status})，使用默认数据`,
+      )
       // 使用默认数据
       trackPoints.push(
-        { id: 'l100-pt1-start', name: 'PT1起点', xPercent: 15.5, yPercent: 12, area: 'L100' },
-        { id: 'l100-pt1-end', name: 'PT1终点', xPercent: 27, yPercent: 12, area: 'L100' }
-      );
-      return;
+        {
+          id: 'l100-pt1-start',
+          name: 'PT1起点',
+          xPercent: 15.5,
+          yPercent: 12,
+          area: 'L100',
+        },
+        {
+          id: 'l100-pt1-end',
+          name: 'PT1终点',
+          xPercent: 27,
+          yPercent: 12,
+          area: 'L100',
+        },
+      )
+      return
     }
 
-    const xmlText = await response.text();
-    console.log('成功获取XML数据:', xmlText.substring(0, 500) + '...');
+    const xmlText = await response.text()
+    console.log('成功获取XML数据:', xmlText.substring(0, 500) + '...')
 
     // 解析文件内容
-    const fileResult = parseXMLString(xmlText);
+    const fileResult = parseXMLString(xmlText)
 
     if (!fileResult.success) {
-      throw new Error('从文件解析XML失败: ' + fileResult.message);
+      throw new Error('从文件解析XML失败: ' + fileResult.message)
     }
-
   } catch (error) {
-    console.error('加载XML文件失败:', error);
-    alert('加载XML文件失败: ' + error.message);
+    console.error('加载XML文件失败:', error)
+    alert('加载XML文件失败: ' + error.message)
 
     // 如果都失败，使用默认数据
     if (trackPoints.length === 0) {
       trackPoints.push(
-        { id: 'l100-pt1-start', name: 'PT1起点', xPercent: 15.5, yPercent: 12, area: 'L100' },
-        { id: 'l100-pt1-end', name: 'PT1终点', xPercent: 27, yPercent: 12, area: 'L100' }
-      );
+        {
+          id: 'l100-pt1-start',
+          name: 'PT1起点',
+          xPercent: 15.5,
+          yPercent: 12,
+          area: 'L100',
+        },
+        {
+          id: 'l100-pt1-end',
+          name: 'PT1终点',
+          xPercent: 27,
+          yPercent: 12,
+          area: 'L100',
+        },
+      )
     }
   }
-};
+}
 
 // XML保存相关函数
 const formatXML = (xml) => {
   // 添加XML声明
   if (xml.indexOf('<?xml') !== 0) {
-    xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + xml;
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + xml
   }
 
   // 使用正则表达式添加换行和缩进
-  let formatted = '';
-  let indent = '';
-  const tab = '  '; // 两个空格作为缩进单位
+  let formatted = ''
+  let indent = ''
+  const tab = '  ' // 两个空格作为缩进单位
 
-  xml.split(/>\s*</).forEach(node => {
+  xml.split(/>\s*</).forEach((node) => {
     if (node.indexOf('/') === 0) {
       // 结束标签，减少缩进
-      indent = indent.substring(tab.length);
+      indent = indent.substring(tab.length)
     }
 
-    formatted += indent + '<' + node + '>\n';
+    formatted += indent + '<' + node + '>\n'
 
-    if (node.indexOf('/') === node.length - 1 || node.indexOf('/>') === node.length - 2) {
+    if (
+      node.indexOf('/') === node.length - 1 ||
+      node.indexOf('/>') === node.length - 2
+    ) {
       // 自闭合标签，不增加缩进
     } else if (node.indexOf('/') === -1) {
       // 开始标签，增加缩进
-      indent += tab;
+      indent += tab
     }
-  });
+  })
 
   // 修复第一行和最后一行
-  formatted = formatted.substring(0, formatted.length - 1).replace(/\n</g, '\n<');
+  formatted = formatted
+    .substring(0, formatted.length - 1)
+    .replace(/\n</g, '\n<')
 
   // 修复CDATA和注释
   formatted = formatted
     .replace(/&lt;!\[CDATA\[/g, '<![CDATA[')
     .replace(/\]\]&gt;/g, ']]>')
     .replace(/&lt;!--/g, '<!--')
-    .replace(/--&gt;/g, '-->');
+    .replace(/--&gt;/g, '-->')
 
-  return formatted;
-};
+  return formatted
+}
 
 // 保存XML文件
 const savePointsToXML = () => {
   // 创建XML文档
-  const xmlDoc = document.implementation.createDocument(null, "trackPoints", null);
+  const xmlDoc = document.implementation.createDocument(
+    null,
+    'trackPoints',
+    null,
+  )
 
   // 添加所有点位数据
-  trackPoints.forEach(point => {
-    const pointElement = xmlDoc.createElement("point");
+  trackPoints.forEach((point) => {
+    const pointElement = xmlDoc.createElement('point')
 
     // 创建并添加各个属性节点
-    const fields = ['id', 'name', 'xPercent', 'yPercent', 'area'];
-    fields.forEach(field => {
-      const element = xmlDoc.createElement(field);
-      element.textContent = point[field];
-      pointElement.appendChild(element);
-    });
+    const fields = ['id', 'name', 'xPercent', 'yPercent', 'area']
+    fields.forEach((field) => {
+      const element = xmlDoc.createElement(field)
+      element.textContent = point[field]
+      pointElement.appendChild(element)
+    })
 
-    xmlDoc.documentElement.appendChild(pointElement);
-  });
+    xmlDoc.documentElement.appendChild(pointElement)
+  })
 
   // 转换为XML字符串
-  const serializer = new XMLSerializer();
-  let xmlString = serializer.serializeToString(xmlDoc);
+  const serializer = new XMLSerializer()
+  let xmlString = serializer.serializeToString(xmlDoc)
 
   // 格式化XML字符串，添加缩进
-  xmlString = formatXML(xmlString);
+  xmlString = formatXML(xmlString)
 
   // 创建Blob并下载
-  const blob = new Blob([xmlString], { type: 'text/xml' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'trackPoints.xml';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(a.href);
+  const blob = new Blob([xmlString], { type: 'text/xml' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = 'trackPoints.xml'
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(a.href)
 
-  console.log('trackPoints.xml文件已生成，请将其放到合适的位置以供加载');
-};
+  console.log('trackPoints.xml文件已生成，请将其放到合适的位置以供加载')
+}
 
 // 保存点位按钮点击处理函数
 const savePoints = () => {
-  savePointsToXML();
-  console.log('点位数据已保存为XML文件');
-};
+  savePointsToXML()
+  console.log('点位数据已保存为XML文件')
+}
 
 const editDialogPosition = reactive({
   x: window.innerWidth / 2 - 200, // 默认位置在屏幕中央（假设对话框宽度为400px）
-  y: window.innerHeight / 2 - 150  // 假设对话框高度约300px
-});
+  y: window.innerHeight / 2 - 150, // 假设对话框高度约300px
+})
 
 // 拖动编辑对话框
 const startDragEditDialog = (event) => {
-  const dialog = event.currentTarget.parentElement;
-  const startX = event.clientX - editDialogPosition.x;
-  const startY = event.clientY - editDialogPosition.y;
+  const dialog = event.currentTarget.parentElement
+  const startX = event.clientX - editDialogPosition.x
+  const startY = event.clientY - editDialogPosition.y
 
   const handleDrag = (e) => {
     // 计算新位置
-    let newX = e.clientX - startX;
-    let newY = e.clientY - startY;
+    let newX = e.clientX - startX
+    let newY = e.clientY - startY
 
     // 获取窗口尺寸
-    const maxX = window.innerWidth - dialog.offsetWidth;
-    const maxY = window.innerHeight - dialog.offsetHeight;
+    const maxX = window.innerWidth - dialog.offsetWidth
+    const maxY = window.innerHeight - dialog.offsetHeight
 
     // 限制对话框在窗口内
-    newX = Math.max(0, Math.min(maxX, newX));
-    newY = Math.max(0, Math.min(maxY, newY));
+    newX = Math.max(0, Math.min(maxX, newX))
+    newY = Math.max(0, Math.min(maxY, newY))
 
     // 更新位置
-    editDialogPosition.x = newX;
-    editDialogPosition.y = newY;
-  };
+    editDialogPosition.x = newX
+    editDialogPosition.y = newY
+  }
 
   const stopDrag = () => {
-    document.removeEventListener('mousemove', handleDrag);
-    document.removeEventListener('mouseup', stopDrag);
-  };
+    document.removeEventListener('mousemove', handleDrag)
+    document.removeEventListener('mouseup', stopDrag)
+  }
 
-  document.addEventListener('mousemove', handleDrag);
-  document.addEventListener('mouseup', stopDrag);
-};
+  document.addEventListener('mousemove', handleDrag)
+  document.addEventListener('mouseup', stopDrag)
+}
 
 // 重置对话框位置到中央
 const resetEditDialogPosition = () => {
-  editDialogPosition.x = window.innerWidth / 2 - 200;
-  editDialogPosition.y = window.innerHeight / 2 - 150;
-};
-
+  editDialogPosition.x = window.innerWidth / 2 - 200
+  editDialogPosition.y = window.innerHeight / 2 - 150
+}
 
 ///
-
 
 //以下新增
 
@@ -1187,8 +1466,6 @@ const resetEditDialogPosition = () => {
 let positionsCollectList = computed(() => {
   return Object.values(positionsCollect.value)
 })
-
-
 
 //
 const GetreqtraceSearchByFis = async (fis: any) => {
@@ -1202,7 +1479,6 @@ const GetreqtraceSearchByFis = async (fis: any) => {
   params.BODY_ID = fis
   //调用store
   bodyTrackStore.query.fis = fis
-
 
   let result = await reqtraceSearchByFis(fis)
   if (result.code == 200) {
@@ -1270,12 +1546,12 @@ const bodyTypeOptions = [
 
 // 快速选择颜色
 const selectColor = (color: string) => {
-  params.COLOR = color;
+  params.COLOR = color
 }
 
 // 快速选择车型
 const selectBodyType = (type: string) => {
-  params.BODY_TYPE = type;
+  params.BODY_TYPE = type
 }
 
 import moment from 'moment'
@@ -1296,7 +1572,6 @@ let pageSize = ref(10)
 let total = ref<number | null>(null)
 
 const GetfirstCarByDateTime = async (params: any) => {
-
   loading2.value = true
   let result = await reqfirstCarByDateTime(params)
   if (result.code == 200) {
@@ -1312,9 +1587,9 @@ const GetfirstCarByDateTime = async (params: any) => {
 }
 const datatimeformat = (value: string) => {
   // const inputFormat = 'DD/MM/YYYY HH:mm:ss.SSS';
-  const inputFormat = 'YYYY-MM-DD HH:mm:ss.SSS';
-  const outputFormat = 'YYYY-MM-DD HH:mm:ss';
-  return moment(value, inputFormat).format(outputFormat);
+  const inputFormat = 'YYYY-MM-DD HH:mm:ss.SSS'
+  const outputFormat = 'YYYY-MM-DD HH:mm:ss'
+  return moment(value, inputFormat).format(outputFormat)
 }
 
 const datepickup = (value: string[]) => {
@@ -1344,7 +1619,6 @@ const headerCellStyle = () => ({
   color: '#333',
 })
 
-
 //调到TOP详细页
 const toTOP = () => {
   $router.push('/bodytrack/top')
@@ -1357,7 +1631,6 @@ const handleSizeChange = () => {
 const handleCurrentChange = () => {
   GetfirstCarByDateTime(params)
 }
-
 </script>
 
 <style scoped>
@@ -1526,8 +1799,6 @@ const handleCurrentChange = () => {
     width: 100%;
   }
 }
-
-
 
 /* 主要 -------------------------------------------------------*/
 .production-line-container {
@@ -1716,7 +1987,9 @@ const handleCurrentChange = () => {
   border-radius: 50%;
   transform: translate(-50%, -50%);
   cursor: move;
-  box-shadow: 0 0 0 2px rgba(255, 255, 0, 0.5), 0 0 10px rgba(255, 255, 0, 0.8);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 0, 0.5),
+    0 0 10px rgba(255, 255, 0, 0.8);
   z-index: 999;
   pointer-events: auto;
   /* 确保可以接收鼠标事件 */
@@ -1975,7 +2248,7 @@ const handleCurrentChange = () => {
 
 .header-left .el-icon {
   margin-right: 8px;
-  color: #409EFF;
+  color: #409eff;
 }
 
 .header-count {
@@ -2043,7 +2316,7 @@ const handleCurrentChange = () => {
 }
 
 .time-hint .el-icon:hover {
-  color: #409EFF;
+  color: #409eff;
 }
 
 .table-card {

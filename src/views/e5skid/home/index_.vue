@@ -17,7 +17,7 @@
             <span class="card-title">功能区域</span>
           </div>
         </template>
-        
+
         <div class="empty-content">
           <el-empty description="页面内容待开发">
             <el-button type="primary">开始配置</el-button>
@@ -99,7 +99,7 @@ onMounted(() => {
   .e5skid-container {
     padding: 16px;
   }
-  
+
   .page-title {
     font-size: 24px;
   }

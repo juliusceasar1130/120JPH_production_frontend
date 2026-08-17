@@ -5,15 +5,15 @@ export interface ResponseData {
 }
 //SKU对象
 export interface SkuData {
-    id?:number|string,
-  category3Id?: string | number,
-  spuId?: string | number,
-  tmId?: string | number,
-  skuName?: string,
-  price?: string | number,
-  weight?: string | number,
-  skuDesc?: string,
-  isSale?: boolean|number,
+  id?: number | string
+  category3Id?: string | number
+  spuId?: string | number
+  tmId?: string | number
+  skuName?: string
+  price?: string | number
+  weight?: string | number
+  skuDesc?: string
+  isSale?: boolean | number
   skuAttrValueList?: [
     {
       attrId: number | string
@@ -25,7 +25,7 @@ export interface SkuData {
       saleAttrId: number | string
       saleAttrValueId: number | string
     },
-  ],
+  ]
   skuDefaultImg?: string
 }
 //获取SKU接口返回的数据Ts类型
@@ -45,6 +45,6 @@ export interface SkuResponseData extends ResponseData {
   }
 }
 //SKU信息
-export interface SkuInfoData extends ResponseData{
-    data:SkuData
+export interface SkuInfoData extends ResponseData {
+  data: SkuData
 }

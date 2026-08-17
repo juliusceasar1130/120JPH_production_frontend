@@ -4,10 +4,10 @@
 <template>
   <div class="tabbar">
     <div class="tabbar_left">
-        <Breadcrumb></Breadcrumb>
+      <Breadcrumb></Breadcrumb>
     </div>
     <div class="tabbar_right">
-        <Setting></Setting>
+      <Setting></Setting>
     </div>
   </div>
 </template>
@@ -28,10 +28,17 @@ export default {
   display: flex;
   justify-content: space-between;
   // 使用带有一丝蓝色调的低饱和度渐变背景
-  background-image: linear-gradient(to right, #f5f7fa, #e8f0f7, #e9eef4, #e8f0f7, #f5f7fa);
+  background-image: linear-gradient(
+    to right,
+    #f5f7fa,
+    #e8f0f7,
+    #e9eef4,
+    #e8f0f7,
+    #f5f7fa
+  );
   border-bottom: 1px solid #dce4ec;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-  
+
   .tabbar_left {
     display: flex;
     align-items: center;

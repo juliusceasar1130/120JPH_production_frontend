@@ -53,7 +53,7 @@ let leftrecord = ref()
 let rightrecord = ref()
 let lefcarinfo = ref<lefcarinfo>()
 let rightcarinfo = ref<rightcarinfo>()
-  let dateTimeString = ref<string>('')
+let dateTimeString = ref<string>('')
 // 获取最新2条记录
 onMounted(() => {
   leftrecord.value = ''

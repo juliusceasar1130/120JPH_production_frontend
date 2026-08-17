@@ -1,5 +1,5 @@
 <template>
-  <div  class="box5">
+  <div class="box5">
     <!-- 图表内容 -->
     <div class="charts" ref="chartRef"></div>
   </div>
@@ -141,10 +141,7 @@ const updateChart = () => {
   const Option = {
     //标题组件
     title: {
-      text: [        
-        props.nameParameter 
-        ,
-      ],
+      text: [props.nameParameter],
       left: 'center',
       textStyle: {
         // color: 'rgba(204, 9, 230, 1)',
@@ -248,7 +245,7 @@ const updateChart = () => {
     grid: {
       left: 30,
       top: 30,
-      right: 30,//  这个参数有点问题
+      right: 30, //  这个参数有点问题
       bottom: 60,
     },
 
@@ -268,7 +265,7 @@ const updateChart = () => {
       {
         type: 'bar', // 缺陷
         data: valueListZip.value,
-        barWidth:'50%',
+        barWidth: '50%',
         //平滑曲线的设置
         smooth: true,
         // 区域填充样式。设置后显示成区域面积图。
@@ -316,7 +313,7 @@ const updateChart = () => {
       {
         type: 'bar', //时刻
         data: valueListZip2.value,
-        barWidth:'100%',
+        barWidth: '100%',
         //平滑曲线的设置
         smooth: true,
         // 区域填充样式。设置后显示成区域面积图。
@@ -376,20 +373,19 @@ const updateChart = () => {
         let result = '<div style="font-size: 14px;">'
         result += `<div style="margin-bottom: 5px;">                 
                 <span>缺陷值: ${params[0].value[1]}</span>                            
-               </div>`       
+               </div>`
         result += `<div style="margin-bottom: 5px;">                
                <span>车号: ${valueList3.value[params[0].dataIndex]}</span>                
                </div>`
         result += `<div style="margin-bottom: 5px;">                
                <span>雪橇: ${valueList4.value[params[0].dataIndex]}</span>                
-               </div>` 
+               </div>`
         result += `<div style="margin-bottom: 5px;">          
                <span>${params[0].value[0]}</span>                
-               </div>`      
-      
+               </div>`
+
         return result
       },
-      
     },
     //数据缩放
     dataZoom: [
@@ -439,7 +435,7 @@ const reqDataAndChart = async () => {
   const result = await reqIoitemHistoryList(props.ioitem, query)
   if (result.code === 200) {
     valueList1.value = result.data.setPointList
-    nameList.value = result.data.nameList    
+    nameList.value = result.data.nameList
     timeList.value = result.data.timeList
     maxValue.value = Math.max(...valueList1.value) * 1.2
     updateChart()

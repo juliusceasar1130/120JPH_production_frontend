@@ -85,6 +85,20 @@
         </div>
       </div>
 
+      <!-- AI 智能体 -->
+      <div class="menu-card ai-card">
+        <div class="card-header">
+          <el-icon><Cpu /></el-icon>
+          <h2>AI 智能体</h2>
+        </div>
+        <div class="card-content">
+          <router-link to="/agent/chat" class="menu-item">
+            <el-icon><Cpu /></el-icon>
+            <span>智能问答与诊断</span>
+          </router-link>
+        </div>
+      </div>
+
       <!-- 权限管理 -->
       <div class="menu-card">
         <div class="card-header">
@@ -109,35 +123,36 @@
     </div>
   </div>
 </template>
-  
+
 <script setup lang="ts">
 //引入组合式API函数生命周期函数
-import { onMounted } from 'vue';
-import useUserStore from '@/store/modules/user';
-import { 
-  Goods, 
-  Picture, 
-  Warning, 
-  House, 
-  Message, 
-  Tools, 
-  Monitor, 
-  Stopwatch, 
-  Location, 
-  Guide, 
-  Lock, 
-  User, 
-  UserFilled, 
-  Histogram 
-} from '@element-plus/icons-vue';
+import { onMounted } from 'vue'
+import useUserStore from '@/store/modules/user'
+import {
+  Goods,
+  Picture,
+  Warning,
+  House,
+  Message,
+  Tools,
+  Monitor,
+  Stopwatch,
+  Location,
+  Guide,
+  Lock,
+  User,
+  UserFilled,
+  Histogram,
+  Cpu,
+} from '@element-plus/icons-vue'
 
-let userStore = useUserStore();
+let userStore = useUserStore()
 onMounted(() => {
   //首页挂载完毕，发送获取用户信息
-  userStore.userInfo();
-});
+  userStore.userInfo()
+})
 </script>
-  
+
 <style scoped lang="scss">
 .home-container {
   max-width: 1200px;
@@ -248,11 +263,11 @@ onMounted(() => {
   .navigation-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .card-content {
     grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   }
-  
+
   .welcome-title {
     font-size: 28px;
   }

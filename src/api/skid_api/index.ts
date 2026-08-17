@@ -6,9 +6,9 @@
  */
 
 import request from '@/utils/request'
-import type { 
+import type {
   ResponseData,
-  SkidQueryParams, 
+  SkidQueryParams,
   SkidListResponse,
   AddSkidParams,
   UpdateSkidParams,
@@ -35,7 +35,7 @@ import type {
   DashboardSevereContaminatedQueryParams,
   DashboardStatusTrendQueryParams,
   DashboardRecentInspectionsQueryParams,
-  DashboardAllDataQueryParams
+  DashboardAllDataQueryParams,
 } from './types'
 
 /**
@@ -47,8 +47,13 @@ import type {
  * url地址：/api/skid/list
  * 请求方式：POST
  */
-export function getSkidList(params: SkidQueryParams & { page: number, size: number }) {
-  return request.post<any, ResponseData<SkidListResponse>>('/api/skid/list', params)
+export function getSkidList(
+  params: SkidQueryParams & { page: number; size: number },
+) {
+  return request.post<any, ResponseData<SkidListResponse>>(
+    '/api/skid/list',
+    params,
+  )
 }
 
 /**
@@ -62,18 +67,18 @@ export function getSkidList(params: SkidQueryParams & { page: number, size: numb
 export function addSkid(params: AddSkidParams) {
   // 使用FormData处理文件上传
   const formData = new FormData()
-  Object.keys(params).forEach(key => {
+  Object.keys(params).forEach((key) => {
     if (key === 'photo' && params.photo) {
       formData.append('photo', params.photo)
     } else {
       formData.append(key, params[key as keyof AddSkidParams] as string)
     }
   })
-  
+
   return request.post<any, ResponseData<null>>('/api/skid/add', formData, {
     headers: {
-      'Content-Type': 'multipart/form-data'
-    }
+      'Content-Type': 'multipart/form-data',
+    },
   })
 }
 
@@ -88,18 +93,18 @@ export function addSkid(params: AddSkidParams) {
 export function updateSkid(params: UpdateSkidParams) {
   // 使用FormData处理文件上传
   const formData = new FormData()
-  Object.keys(params).forEach(key => {
+  Object.keys(params).forEach((key) => {
     if (key === 'photo' && params.photo) {
       formData.append('photo', params.photo)
     } else if (params[key as keyof UpdateSkidParams] !== undefined) {
       formData.append(key, params[key as keyof UpdateSkidParams] as string)
     }
   })
-  
+
   return request.post<any, ResponseData<null>>('/api/skid/update', formData, {
     headers: {
-      'Content-Type': 'multipart/form-data'
-    }
+      'Content-Type': 'multipart/form-data',
+    },
   })
 }
 
@@ -112,7 +117,10 @@ export function updateSkid(params: UpdateSkidParams) {
  * 请求方式：POST
  */
 export function getSkidInspectionHistory(params: InspectionHistoryQueryParams) {
-  return request.post<any, ResponseData<InspectionHistoryResponse>>('/api/skid/inspection-history', params)
+  return request.post<any, ResponseData<InspectionHistoryResponse>>(
+    '/api/skid/inspection-history',
+    params,
+  )
 }
 
 /**
@@ -124,7 +132,10 @@ export function getSkidInspectionHistory(params: InspectionHistoryQueryParams) {
  * 请求方式：POST
  */
 export function getSkidStatusHistory(params: StatusHistoryQueryParams) {
-  return request.post<any, ResponseData<StatusHistoryResponse>>('/api/skid/status-history', params)
+  return request.post<any, ResponseData<StatusHistoryResponse>>(
+    '/api/skid/status-history',
+    params,
+  )
 }
 
 /**
@@ -136,7 +147,9 @@ export function getSkidStatusHistory(params: StatusHistoryQueryParams) {
  * 请求方式：GET
  */
 export function getSkidDetail(skidId: string) {
-  return request.get<any, ResponseData<any>>(`/api/skid/detail?skidId=${skidId}`)
+  return request.get<any, ResponseData<any>>(
+    `/api/skid/detail?skidId=${skidId}`,
+  )
 }
 
 /**
@@ -148,7 +161,10 @@ export function getSkidDetail(skidId: string) {
  * 请求方式：POST
  */
 export function getSkidCleanHistory(params: CleanHistoryQueryParams) {
-  return request.post<any, ResponseData<CleanHistoryResponse>>('/api/skid/clean-history', params)
+  return request.post<any, ResponseData<CleanHistoryResponse>>(
+    '/api/skid/clean-history',
+    params,
+  )
 }
 
 /**
@@ -159,8 +175,13 @@ export function getSkidCleanHistory(params: CleanHistoryQueryParams) {
  * url地址：/api/skid/clean-trend
  * 请求方式：GET
  */
-export function getSkidCleanTrend(skidId: string, timeRange: 'week' | 'month' | 'year') {
-  return request.get<any, ResponseData<CleanTrendResponse>>(`/api/skid/clean-trend?skidId=${skidId}&timeRange=${timeRange}`)
+export function getSkidCleanTrend(
+  skidId: string,
+  timeRange: 'week' | 'month' | 'year',
+) {
+  return request.get<any, ResponseData<CleanTrendResponse>>(
+    `/api/skid/clean-trend?skidId=${skidId}&timeRange=${timeRange}`,
+  )
 }
 
 /**
@@ -171,8 +192,13 @@ export function getSkidCleanTrend(skidId: string, timeRange: 'week' | 'month' | 
  * url地址：/api/skid/clean-trend-with-pixel-area
  * 请求方式：GET
  */
-export function getSkidCleanTrendWithPixelArea(skidId: string, timeRange: 'week' | 'month' | 'year') {
-  return request.get<any, ResponseData<CleanTrendWithPixelAreaResponse>>(`/api/skid/clean-trend-with-pixel-area?skidId=${skidId}&timeRange=${timeRange}`)
+export function getSkidCleanTrendWithPixelArea(
+  skidId: string,
+  timeRange: 'week' | 'month' | 'year',
+) {
+  return request.get<any, ResponseData<CleanTrendWithPixelAreaResponse>>(
+    `/api/skid/clean-trend-with-pixel-area?skidId=${skidId}&timeRange=${timeRange}`,
+  )
 }
 
 /**
@@ -183,8 +209,13 @@ export function getSkidCleanTrendWithPixelArea(skidId: string, timeRange: 'week'
  * url地址：/api/skid/status-trend
  * 请求方式：GET
  */
-export function getSkidStatusTrend(skidId: string, timeRange: 'week' | 'month' | 'year') {
-  return request.get<any, ResponseData<StatusTrendResponse>>(`/api/skid/status-trend?skidId=${skidId}&timeRange=${timeRange}`)
+export function getSkidStatusTrend(
+  skidId: string,
+  timeRange: 'week' | 'month' | 'year',
+) {
+  return request.get<any, ResponseData<StatusTrendResponse>>(
+    `/api/skid/status-trend?skidId=${skidId}&timeRange=${timeRange}`,
+  )
 }
 
 /**
@@ -195,8 +226,13 @@ export function getSkidStatusTrend(skidId: string, timeRange: 'week' | 'month' |
  * url地址：/api/skid/status-stats
  * 请求方式：GET
  */
-export function getSkidStatusStats(skidId: string, timeRange: 'week' | 'month' | 'year') {
-  return request.get<any, ResponseData<SkidStatusStatsResponse>>(`/api/skid/status-stats?skidId=${skidId}&timeRange=${timeRange}`)
+export function getSkidStatusStats(
+  skidId: string,
+  timeRange: 'week' | 'month' | 'year',
+) {
+  return request.get<any, ResponseData<SkidStatusStatsResponse>>(
+    `/api/skid/status-stats?skidId=${skidId}&timeRange=${timeRange}`,
+  )
 }
 
 // ==================== Dashboard API 接口定义 ====================
@@ -210,7 +246,10 @@ export function getSkidStatusStats(skidId: string, timeRange: 'week' | 'month' |
  * 请求方式：GET
  */
 export function getDashboardKpiStats(params?: DashboardKpiQueryParams) {
-  return request.get<any, ResponseData<DashboardKpiStats>>('/api/skid/dashboard/kpi-stats', { params })
+  return request.get<any, ResponseData<DashboardKpiStats>>(
+    '/api/skid/dashboard/kpi-stats',
+    { params },
+  )
 }
 
 /**
@@ -222,7 +261,9 @@ export function getDashboardKpiStats(params?: DashboardKpiQueryParams) {
  * 请求方式：GET
  */
 export function getDashboardCleanStatusDistribution() {
-  return request.get<any, ResponseData<DashboardCleanStatusDistribution>>('/api/skid/dashboard/clean-status-distribution')
+  return request.get<any, ResponseData<DashboardCleanStatusDistribution>>(
+    '/api/skid/dashboard/clean-status-distribution',
+  )
 }
 
 /**
@@ -233,8 +274,13 @@ export function getDashboardCleanStatusDistribution() {
  * url地址：/api/skid/dashboard/top-contaminated
  * 请求方式：GET
  */
-export function getDashboardTopContaminated(params?: DashboardTopContaminatedQueryParams) {
-  return request.get<any, ResponseData<DashboardTopContaminated>>('/api/skid/dashboard/top-contaminated', { params })
+export function getDashboardTopContaminated(
+  params?: DashboardTopContaminatedQueryParams,
+) {
+  return request.get<any, ResponseData<DashboardTopContaminated>>(
+    '/api/skid/dashboard/top-contaminated',
+    { params },
+  )
 }
 
 /**
@@ -245,8 +291,13 @@ export function getDashboardTopContaminated(params?: DashboardTopContaminatedQue
  * url地址：/api/skid/dashboard/severe-contaminated
  * 请求方式：GET
  */
-export function getDashboardSevereContaminated(params?: DashboardSevereContaminatedQueryParams) {
-  return request.get<any, ResponseData<DashboardSevereContaminated>>('/api/skid/dashboard/severe-contaminated', { params })
+export function getDashboardSevereContaminated(
+  params?: DashboardSevereContaminatedQueryParams,
+) {
+  return request.get<any, ResponseData<DashboardSevereContaminated>>(
+    '/api/skid/dashboard/severe-contaminated',
+    { params },
+  )
 }
 
 /**
@@ -257,8 +308,13 @@ export function getDashboardSevereContaminated(params?: DashboardSevereContamina
  * url地址：/api/skid/dashboard/status-trend
  * 请求方式：GET
  */
-export function getDashboardStatusTrend(params?: DashboardStatusTrendQueryParams) {
-  return request.get<any, ResponseData<DashboardStatusTrend>>('/api/skid/dashboard/status-trend', { params })
+export function getDashboardStatusTrend(
+  params?: DashboardStatusTrendQueryParams,
+) {
+  return request.get<any, ResponseData<DashboardStatusTrend>>(
+    '/api/skid/dashboard/status-trend',
+    { params },
+  )
 }
 
 /**
@@ -269,8 +325,13 @@ export function getDashboardStatusTrend(params?: DashboardStatusTrendQueryParams
  * url地址：/api/skid/dashboard/recent-inspections
  * 请求方式：GET
  */
-export function getDashboardRecentInspections(params?: DashboardRecentInspectionsQueryParams) {
-  return request.get<any, ResponseData<DashboardRecentInspections>>('/api/skid/dashboard/recent-inspections', { params })
+export function getDashboardRecentInspections(
+  params?: DashboardRecentInspectionsQueryParams,
+) {
+  return request.get<any, ResponseData<DashboardRecentInspections>>(
+    '/api/skid/dashboard/recent-inspections',
+    { params },
+  )
 }
 
 /**
@@ -286,20 +347,25 @@ export function getDashboardAllData(params?: DashboardAllDataQueryParams) {
   // 处理重复参数名格式（方法2）
   if (params?.modules && Array.isArray(params.modules)) {
     const queryParams = new URLSearchParams()
-    
+
     // 添加每个module作为重复参数名
-    params.modules.forEach(module => {
+    params.modules.forEach((module) => {
       queryParams.append('modules', module)
     })
-    
+
     // 添加其他参数
     if (params.trendTimeRange) {
       queryParams.set('trendTimeRange', params.trendTimeRange)
     }
-    
-    return request.get<any, ResponseData<DashboardAllData>>(`/api/skid/dashboard/all-data?${queryParams.toString()}`)
+
+    return request.get<any, ResponseData<DashboardAllData>>(
+      `/api/skid/dashboard/all-data?${queryParams.toString()}`,
+    )
   }
-  
+
   // 兼容原有格式
-  return request.get<any, ResponseData<DashboardAllData>>('/api/skid/dashboard/all-data', { params })
+  return request.get<any, ResponseData<DashboardAllData>>(
+    '/api/skid/dashboard/all-data',
+    { params },
+  )
 }

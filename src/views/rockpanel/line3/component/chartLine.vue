@@ -115,8 +115,6 @@ const chart = (result: any, chart: any, title: string) => {
           show: true,
         },
         data: xValues,
-        
-        
       },
       yAxis: {
         splitLine: {
@@ -219,7 +217,7 @@ const reset = () => {
   //清空时间pickup
   query.startTime = moment(shortcuts[2].value()[0]).format('YYYY-MM-DD')
   query.endTime = moment(shortcuts[2].value()[1]).format('YYYY-MM-DD')
-  dateTimepickUp.value = [query.startTime, query.endTime] 
+  dateTimepickUp.value = [query.startTime, query.endTime]
   //左侧图标
   leftLineChart()
   //右侧趋势图
@@ -276,10 +274,10 @@ const shortcuts = [
 
 //点击时间选择器确定后传送参数至Query
 const datepickup = (value: any) => {
-  ;(query.startTime = value[0]), (query.endTime = value[1]), console.log(value)
+  ;((query.startTime = value[0]),
+    (query.endTime = value[1]),
+    console.log(value))
 }
-
-
 </script>
 <style scoped lang="scss">
 .box2 {
@@ -302,7 +300,7 @@ const datepickup = (value: any) => {
     margin-left: 20px;
     margin-top: 30px;
     margin-right: 50px;
-   // border: 1px solid #02268a;
+    // border: 1px solid #02268a;
     border-radius: 10px;
     float: left;
     width: 33vw;
@@ -318,7 +316,7 @@ const datepickup = (value: any) => {
     margin-left: 20px;
     margin-top: 30px;
     margin-right: 50px;
-   // border: 1px solid #02268a;
+    // border: 1px solid #02268a;
     border-radius: 10px;
     float: left;
     width: 33vw;

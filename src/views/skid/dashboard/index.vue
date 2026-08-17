@@ -21,17 +21,21 @@
 
     <!-- KPI指标卡片 -->
     <div class="stats-row">
-      <div 
-        class="stat-card" 
+      <div
+        class="stat-card"
         :class="{ 'clickable-kpi': stat.title !== '总雪橇数' }"
-        v-for="(stat, index) in kpiStats" 
+        v-for="(stat, index) in kpiStats"
         :key="index"
-        @click="stat.title !== '总雪橇数' ? handleKpiCardClick(stat, index) : null"
+        @click="
+          stat.title !== '总雪橇数' ? handleKpiCardClick(stat, index) : null
+        "
         :title="stat.title !== '总雪橇数' ? '点击查看详细列表' : ''"
       >
         <h3>{{ stat.title }}</h3>
         <div class="value">{{ stat.value }}</div>
-        <div v-if="stat.title !== '总雪橇数'" class="click-indicator">点击查看详情</div>
+        <div v-if="stat.title !== '总雪橇数'" class="click-indicator">
+          点击查看详情
+        </div>
       </div>
     </div>
 
@@ -40,61 +44,96 @@
       <!-- 清洁度状态分布饼图 -->
       <div class="chart-card">
         <div class="chart-title-container">
-          <h3 class="chart-title">🧽 清洁度状态分布 <span class="click-hint">点击查看详情</span></h3>
+          <h3 class="chart-title">
+            🧽 清洁度状态分布
+            <span class="click-hint">点击查看详情</span>
+          </h3>
         </div>
-        <div ref="cleanStatusPieRef" class="chart-container" data-clickable="true" title="点击饼图查看对应清洁度的雪橇列表"></div>
+        <div
+          ref="cleanStatusPieRef"
+          class="chart-container"
+          data-clickable="true"
+          title="点击饼图查看对应清洁度的雪橇列表"
+        ></div>
       </div>
-      
+
       <!-- TOP 10 污染雪橇柱状图 -->
       <div class="chart-card">
         <div class="chart-title-container">
           <h3 class="chart-title">⚠️ TOP 10 污染（综合评分）</h3>
         </div>
-        <div ref="topContaminatedBarRef" class="chart-container" data-clickable="true" title="点击柱子查看详细历史记录"></div>
+        <div
+          ref="topContaminatedBarRef"
+          class="chart-container"
+          data-clickable="true"
+          title="点击柱子查看详细历史记录"
+        ></div>
       </div>
 
       <!-- 严重污染雪橇列表 -->
       <div class="chart-card table-card">
         <div class="chart-title-container">
-          <h3 class="chart-title">🚨 TOP 10 污染（严重等级） <span class="click-hint">点击查看详情</span></h3>
+          <h3 class="chart-title">
+            🚨 TOP 10 污染（严重等级）
+            <span class="click-hint">点击查看详情</span>
+          </h3>
         </div>
         <div class="chart-container">
-          <el-table :data="severeSkids" style="width: 100%" :show-header="true" size="small" class="severe-pollution-table clickable-table" @row-click="handleSevereRowClick">
-            <el-table-column prop="skidId" label="雪橇编号" width="100" align="center">
+          <el-table
+            :data="severeSkids"
+            style="width: 100%"
+            :show-header="true"
+            size="small"
+            class="severe-pollution-table clickable-table"
+            @row-click="handleSevereRowClick"
+          >
+            <el-table-column
+              prop="skidId"
+              label="雪橇编号"
+              width="100"
+              align="center"
+            >
               <template #default="scope">
                 <span class="highlight-value">{{ scope.row.skidId }}</span>
               </template>
             </el-table-column>
-            <el-table-column prop="score" label="综合评分" width="100" align="center">
+            <el-table-column
+              prop="score"
+              label="综合评分"
+              width="100"
+              align="center"
+            >
               <template #default="scope">
                 <span class="highlight-value">{{ scope.row.score }}</span>
               </template>
             </el-table-column>
             <el-table-column prop="time" label="检测时间" align="center">
               <template #default="scope">
-                <span style="font-size: 16px;">{{ scope.row.time }}</span>
+                <span style="font-size: 16px">{{ scope.row.time }}</span>
               </template>
             </el-table-column>
           </el-table>
         </div>
       </div>
     </div>
-    
+
     <!-- 趋势图 -->
     <div class="chart-card full-width-card">
       <div class="chart-title-container">
         <h3 class="chart-title">📈 每日检测统计趋势</h3>
         <div class="time-range-toggle">
-          <el-button 
-            :type="trendTimeRange === 7 ? 'primary' : 'default'" 
-            size="small" 
-            @click="updateTrendChart(7)">
+          <el-button
+            :type="trendTimeRange === 7 ? 'primary' : 'default'"
+            size="small"
+            @click="updateTrendChart(7)"
+          >
             最近7天
           </el-button>
-          <el-button 
-            :type="trendTimeRange === 30 ? 'primary' : 'default'" 
-            size="small" 
-            @click="updateTrendChart(30)">
+          <el-button
+            :type="trendTimeRange === 30 ? 'primary' : 'default'"
+            size="small"
+            @click="updateTrendChart(30)"
+          >
             最近30天
           </el-button>
         </div>
@@ -105,38 +144,70 @@
     <!-- 最近检测记录表格 -->
     <div class="chart-card full-width-card table-card">
       <div class="chart-title-container">
-        <h3 class="chart-title">🔍 最近检测记录 <span class="click-hint">点击查看详情</span></h3>
+        <h3 class="chart-title">
+          🔍 最近检测记录
+          <span class="click-hint">点击查看详情</span>
+        </h3>
       </div>
-      <div class="chart-container" style="max-height: 350px;">
-        <el-table :data="recentSkids" style="width: 100%" :show-header="true" size="small" class="recent-inspections-table clickable-table" @row-click="handleRecentRowClick">
-          <el-table-column prop="skidId" label="雪橇编号" width="120" align="center">
+      <div class="chart-container" style="max-height: 350px">
+        <el-table
+          :data="recentSkids"
+          style="width: 100%"
+          :show-header="true"
+          size="small"
+          class="recent-inspections-table clickable-table"
+          @row-click="handleRecentRowClick"
+        >
+          <el-table-column
+            prop="skidId"
+            label="雪橇编号"
+            width="120"
+            align="center"
+          >
             <template #default="scope">
               <span class="highlight-value">{{ scope.row.skidId }}</span>
             </template>
           </el-table-column>
-          <el-table-column prop="score" label="综合评分" width="120" align="center">
+          <el-table-column
+            prop="score"
+            label="综合评分"
+            width="120"
+            align="center"
+          >
             <template #default="scope">
               <span class="highlight-value">{{ scope.row.score }}</span>
             </template>
           </el-table-column>
-          <el-table-column prop="cleanStatus" label="清洁度状态" width="120" align="center">
+          <el-table-column
+            prop="cleanStatus"
+            label="清洁度状态"
+            width="120"
+            align="center"
+          >
             <template #default="scope">
-              <span 
-                class="status-badge" 
+              <span
+                class="status-badge"
                 :class="{
                   'status-clean': scope.row.cleanStatus === 'C',
                   'status-medium': scope.row.cleanStatus === 'M',
-                  'status-severe': scope.row.cleanStatus === 'S'
-                }">
-                {{ scope.row.cleanStatus === 'C' ? '干净 (C)' : 
-                   scope.row.cleanStatus === 'M' ? '中度 (M)' : 
-                   scope.row.cleanStatus === 'S' ? '严重 (S)' : '未知' }}
+                  'status-severe': scope.row.cleanStatus === 'S',
+                }"
+              >
+                {{
+                  scope.row.cleanStatus === 'C'
+                    ? '干净 (C)'
+                    : scope.row.cleanStatus === 'M'
+                      ? '中度 (M)'
+                      : scope.row.cleanStatus === 'S'
+                        ? '严重 (S)'
+                        : '未知'
+                }}
               </span>
             </template>
           </el-table-column>
           <el-table-column prop="time" label="检测时间" align="center">
             <template #default="scope">
-              <span style="font-size: 16px;">{{ scope.row.time }}</span>
+              <span style="font-size: 16px">{{ scope.row.time }}</span>
             </template>
           </el-table-column>
         </el-table>
@@ -154,7 +225,7 @@ import { ElMessage } from 'element-plus'
 import {
   getDashboardKpiStats,
   getDashboardStatusTrend,
-  getDashboardAllData
+  getDashboardAllData,
 } from '@/api/skid_api'
 
 // 定义类型接口
@@ -203,7 +274,7 @@ const kpiStats = reactive<KpiStat[]>([
   { title: '总雪橇数', value: 0 },
   { title: '在线数量', value: 0 },
   { title: '清洁中数量', value: 0 },
-  { title: '离线数量', value: 0 }
+  { title: '离线数量', value: 0 },
 ])
 
 // 响应式数据
@@ -215,23 +286,30 @@ const trendData = reactive({
   dates: [] as string[],
   cleanData: [] as number[],
   mediumData: [] as number[],
-  severeData: [] as number[]
+  severeData: [] as number[],
 })
 
 // API调用函数
 const loadDashboardData = async () => {
   try {
     loading.value = true
-    
+
     // 获取所有数据
     const response = await getDashboardAllData({
-      modules: ['kpi', 'distribution', 'topContaminated', 'severeList', 'trend', 'recentInspections'],
-      trendTimeRange: trendTimeRange.value === 30 ? '30d' : '7d'
+      modules: [
+        'kpi',
+        'distribution',
+        'topContaminated',
+        'severeList',
+        'trend',
+        'recentInspections',
+      ],
+      trendTimeRange: trendTimeRange.value === 30 ? '30d' : '7d',
     })
-    
+
     if (response.ok && response.data) {
       const data = response.data
-      
+
       // 更新KPI数据
       if (data.kpi) {
         kpiStats[0].value = data.kpi.totalSkids.value
@@ -239,51 +317,87 @@ const loadDashboardData = async () => {
         kpiStats[2].value = data.kpi.cleaningSkids.value
         kpiStats[3].value = data.kpi.offlineSkids.value
       }
-      
+
       // 更新清洁度分布数据
       if (data.distribution) {
-        cleanStatusData.splice(0, cleanStatusData.length, ...data.distribution.distribution.map(item => ({
-          value: item.count,
-          name: item.statusName
-        })))
+        cleanStatusData.splice(
+          0,
+          cleanStatusData.length,
+          ...data.distribution.distribution.map((item) => ({
+            value: item.count,
+            name: item.statusName,
+          })),
+        )
       }
-      
+
       // 更新TOP污染雪橇数据
       if (data.topContaminated) {
-        topContaminatedData.splice(0, topContaminatedData.length, ...data.topContaminated.topContaminated.map(item => ({
-          skidId: item.skidId,
-          score: item.contaminationScore
-        })))
+        topContaminatedData.splice(
+          0,
+          topContaminatedData.length,
+          ...data.topContaminated.topContaminated.map((item) => ({
+            skidId: item.skidId,
+            score: item.contaminationScore,
+          })),
+        )
       }
-      
+
       // 更新严重污染雪橇数据
       if (data.severeList) {
-        severeSkids.splice(0, severeSkids.length, ...data.severeList.severeList.map(item => ({
-          skidId: item.skidId,
-          score: item.contaminationScore.toFixed(3),
-          cleanStatus: item.cleanStatus,
-          time: new Date(item.inspectionTime).toLocaleString('zh-CN', { hour12: false })
-        })))
+        severeSkids.splice(
+          0,
+          severeSkids.length,
+          ...data.severeList.severeList.map((item) => ({
+            skidId: item.skidId,
+            score: item.contaminationScore.toFixed(3),
+            cleanStatus: item.cleanStatus,
+            time: new Date(item.inspectionTime).toLocaleString('zh-CN', {
+              hour12: false,
+            }),
+          })),
+        )
       }
-      
+
       // 更新趋势数据
       if (data.trend) {
-        trendData.dates.splice(0, trendData.dates.length, ...data.trend.trendData.dates)
-        trendData.cleanData.splice(0, trendData.cleanData.length, ...data.trend.trendData.cleanData)
-        trendData.mediumData.splice(0, trendData.mediumData.length, ...data.trend.trendData.mediumData)
-        trendData.severeData.splice(0, trendData.severeData.length, ...data.trend.trendData.severeData)
+        trendData.dates.splice(
+          0,
+          trendData.dates.length,
+          ...data.trend.trendData.dates,
+        )
+        trendData.cleanData.splice(
+          0,
+          trendData.cleanData.length,
+          ...data.trend.trendData.cleanData,
+        )
+        trendData.mediumData.splice(
+          0,
+          trendData.mediumData.length,
+          ...data.trend.trendData.mediumData,
+        )
+        trendData.severeData.splice(
+          0,
+          trendData.severeData.length,
+          ...data.trend.trendData.severeData,
+        )
       }
-      
+
       // 更新最近检测记录
       if (data.recentInspections) {
-        recentSkids.splice(0, recentSkids.length, ...data.recentInspections.recentInspections.map(item => ({
-          skidId: item.skidId,
-          score: item.contaminationScore.toFixed(3),
-          cleanStatus: item.cleanStatus,
-          time: new Date(item.inspectionTime).toLocaleString('zh-CN', { hour12: false })
-        })))
+        recentSkids.splice(
+          0,
+          recentSkids.length,
+          ...data.recentInspections.recentInspections.map((item) => ({
+            skidId: item.skidId,
+            score: item.contaminationScore.toFixed(3),
+            cleanStatus: item.cleanStatus,
+            time: new Date(item.inspectionTime).toLocaleString('zh-CN', {
+              hour12: false,
+            }),
+          })),
+        )
       }
-      
+
       dataLoaded.value = true
     } else {
       ElMessage.error(response.message || '获取看板数据失败')
@@ -300,7 +414,7 @@ const loadDashboardData = async () => {
 const loadKpiData = async () => {
   try {
     const response = await getDashboardKpiStats({ refresh: true })
-    
+
     if (response.ok && response.data) {
       kpiStats[0].value = response.data.totalSkids.value
       kpiStats[1].value = response.data.onlineSkids.value
@@ -317,15 +431,27 @@ const loadTrendData = async (days: number) => {
   try {
     const response = await getDashboardStatusTrend({
       timeRange: days === 30 ? '30d' : '7d',
-      granularity: 'day'
+      granularity: 'day',
     })
-    
+
     if (response.ok && response.data) {
       const data = response.data.trendData
       trendData.dates.splice(0, trendData.dates.length, ...data.dates)
-      trendData.cleanData.splice(0, trendData.cleanData.length, ...data.cleanData)
-      trendData.mediumData.splice(0, trendData.mediumData.length, ...data.mediumData)
-      trendData.severeData.splice(0, trendData.severeData.length, ...data.severeData)
+      trendData.cleanData.splice(
+        0,
+        trendData.cleanData.length,
+        ...data.cleanData,
+      )
+      trendData.mediumData.splice(
+        0,
+        trendData.mediumData.length,
+        ...data.mediumData,
+      )
+      trendData.severeData.splice(
+        0,
+        trendData.severeData.length,
+        ...data.severeData,
+      )
     }
   } catch (error) {
     console.error('加载趋势数据失败:', error)
@@ -334,24 +460,28 @@ const loadTrendData = async (days: number) => {
 
 // 实时时钟更新
 const updateClock = () => {
-  currentTime.value = new Date().toLocaleString('zh-CN', { 
+  currentTime.value = new Date().toLocaleString('zh-CN', {
     hour12: false,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit'
+    second: '2-digit',
   })
 }
 
 // 初始化图表
 const initCharts = () => {
-  if (cleanStatusPieRef.value && topContaminatedBarRef.value && inspectionTrendLineRef.value) {
+  if (
+    cleanStatusPieRef.value &&
+    topContaminatedBarRef.value &&
+    inspectionTrendLineRef.value
+  ) {
     cleanStatusPie = echarts.init(cleanStatusPieRef.value)
     topContaminatedBar = echarts.init(topContaminatedBarRef.value)
     inspectionTrendLine = echarts.init(inspectionTrendLineRef.value)
-    
+
     // 初始化图表时检查数据是否已加载
     if (dataLoaded.value) {
       initPieChart()
@@ -373,15 +503,15 @@ const refreshCharts = () => {
 // 初始化饼图
 const initPieChart = () => {
   if (!cleanStatusPie || cleanStatusData.length === 0) return
-  
+
   const option = {
     backgroundColor: 'transparent',
-    tooltip: { 
+    tooltip: {
       trigger: 'item',
-      formatter: function(params: any) {
+      formatter: function (params: any) {
         return `${params.seriesName}<br/>${params.name}: ${params.value} (${params.percent}%)<br/><span style="color: #60a5fa;">点击查看详细列表</span>`
       },
-      textStyle: { fontSize: 16 }
+      textStyle: { fontSize: 16 },
     },
     legend: {
       orient: 'horizontal',
@@ -389,47 +519,57 @@ const initPieChart = () => {
       left: 'center',
       textStyle: { color: '#ffffff', fontSize: 16 },
       formatter: (name: string) => {
-        const item = cleanStatusData.find(d => d.name === name)
+        const item = cleanStatusData.find((d) => d.name === name)
         return `${name} | ${item?.value || 0}`
-      }
+      },
     },
-    series: [{
-      name: '清洁度状态',
-      type: 'pie',
-      radius: ['45%', '75%'],
-      center: ['50%', '45%'],
-      avoidLabelOverlap: false,
-      itemStyle: { 
-        borderRadius: 8, 
-        borderColor: 'rgba(255, 255, 255, 0.1)', 
-        borderWidth: 2 
-      },
-      label: { show: false },
-      emphasis: { 
-        label: { 
-          show: true, 
-          fontSize: 18, 
-          fontWeight: 'bold',
-          color: '#ffffff'
-        },
-        scale: true,
-        scaleSize: 5
-      },
-      labelLine: { show: false },
-      data: cleanStatusData.map((item, index) => ({
-        ...item,
+    series: [
+      {
+        name: '清洁度状态',
+        type: 'pie',
+        radius: ['45%', '75%'],
+        center: ['50%', '45%'],
+        avoidLabelOverlap: false,
         itemStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: index === 0 ? '#4ade80' : index === 1 ? '#fbbf24' : '#f87171' },
-            { offset: 1, color: index === 0 ? '#22c55e' : index === 1 ? '#f59e0b' : '#ef4444' }
-          ])
-        }
-      }))
-    }]
+          borderRadius: 8,
+          borderColor: 'rgba(255, 255, 255, 0.1)',
+          borderWidth: 2,
+        },
+        label: { show: false },
+        emphasis: {
+          label: {
+            show: true,
+            fontSize: 18,
+            fontWeight: 'bold',
+            color: '#ffffff',
+          },
+          scale: true,
+          scaleSize: 5,
+        },
+        labelLine: { show: false },
+        data: cleanStatusData.map((item, index) => ({
+          ...item,
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              {
+                offset: 0,
+                color:
+                  index === 0 ? '#4ade80' : index === 1 ? '#fbbf24' : '#f87171',
+              },
+              {
+                offset: 1,
+                color:
+                  index === 0 ? '#22c55e' : index === 1 ? '#f59e0b' : '#ef4444',
+              },
+            ]),
+          },
+        })),
+      },
+    ],
   }
-  
+
   cleanStatusPie.setOption(option)
-  
+
   // 添加饼图点击事件监听
   cleanStatusPie.off('click')
   cleanStatusPie.on('click', handlePieClick)
@@ -438,67 +578,69 @@ const initPieChart = () => {
 // 初始化柱状图
 const initBarChart = () => {
   if (!topContaminatedBar || topContaminatedData.length === 0) return
-  
+
   const option = {
     backgroundColor: 'transparent',
-    tooltip: { 
-      trigger: 'axis', 
+    tooltip: {
+      trigger: 'axis',
       axisPointer: { type: 'shadow' },
       textStyle: { fontSize: 16 },
-      formatter: function(params: any) {
+      formatter: function (params: any) {
         const data = params[0]
         return `${data.name}<br/>污染度评分: ${data.value}<br/><span style="color: #60a5fa;">点击查看详细历史</span>`
-      }
+      },
     },
-    grid: { 
-      left: '5%', 
-      right: '8%', 
-      bottom: '8%', 
+    grid: {
+      left: '5%',
+      right: '8%',
+      bottom: '8%',
       top: '5%',
-      containLabel: true 
+      containLabel: true,
     },
-    xAxis: { 
-      type: 'value', 
+    xAxis: {
+      type: 'value',
       boundaryGap: [0, 0.01],
       axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.3)' } },
       axisLabel: { color: 'rgba(255, 255, 255, 0.7)', fontSize: 14 },
-      splitLine: { 
-        lineStyle: { 
-          type: 'dashed', 
-          color: 'rgba(255, 255, 255, 0.1)' 
-        } 
-      } 
-    },
-    yAxis: { 
-      type: 'category', 
-      data: topContaminatedData.map(d => d.skidId).reverse(),
-      axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.3)' } },
-      axisLabel: { color: 'rgba(255, 255, 255, 0.9)', fontSize: 14 } 
-    },
-    series: [{
-      name: '污染度评分',
-      type: 'bar',
-      data: topContaminatedData.map(d => d.score).reverse(),
-      itemStyle: {
-        borderRadius: [0, 8, 8, 0],
-        color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
-          { offset: 0, color: '#60a5fa' },
-          { offset: 1, color: '#3b82f6' }
-        ])
+      splitLine: {
+        lineStyle: {
+          type: 'dashed',
+          color: 'rgba(255, 255, 255, 0.1)',
+        },
       },
-      emphasis: {
+    },
+    yAxis: {
+      type: 'category',
+      data: topContaminatedData.map((d) => d.skidId).reverse(),
+      axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.3)' } },
+      axisLabel: { color: 'rgba(255, 255, 255, 0.9)', fontSize: 14 },
+    },
+    series: [
+      {
+        name: '污染度评分',
+        type: 'bar',
+        data: topContaminatedData.map((d) => d.score).reverse(),
         itemStyle: {
+          borderRadius: [0, 8, 8, 0],
           color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
-            { offset: 0, color: '#93c5fd' },
-            { offset: 1, color: '#60a5fa' }
-          ])
-        }
-      }
-    }]
+            { offset: 0, color: '#60a5fa' },
+            { offset: 1, color: '#3b82f6' },
+          ]),
+        },
+        emphasis: {
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+              { offset: 0, color: '#93c5fd' },
+              { offset: 1, color: '#60a5fa' },
+            ]),
+          },
+        },
+      },
+    ],
   }
-  
+
   topContaminatedBar.setOption(option)
-  
+
   // 添加点击事件监听
   topContaminatedBar.off('click')
   topContaminatedBar.on('click', handleBarClick)
@@ -507,88 +649,88 @@ const initBarChart = () => {
 // 初始化/更新趋势图
 const initTrendChart = () => {
   if (!inspectionTrendLine || trendData.dates.length === 0) return
-  
+
   const option = {
     backgroundColor: 'transparent',
-    tooltip: { 
+    tooltip: {
       trigger: 'axis',
-      axisPointer: { type: 'cross' }
+      axisPointer: { type: 'cross' },
     },
-    legend: { 
-      data: ['干净', '中度', '严重'], 
+    legend: {
+      data: ['干净', '中度', '严重'],
       bottom: 5,
-      textStyle: { color: '#ffffff' }
+      textStyle: { color: '#ffffff' },
     },
-    grid: { 
-      left: '3%', 
-      right: '4%', 
-      bottom: '12%', 
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '12%',
       top: '8%',
-      containLabel: true 
+      containLabel: true,
     },
-    xAxis: { 
-      type: 'category', 
-      boundaryGap: false, 
+    xAxis: {
+      type: 'category',
+      boundaryGap: false,
       data: trendData.dates,
       axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.3)' } },
-      axisLabel: { color: 'rgba(255, 255, 255, 0.7)' }
+      axisLabel: { color: 'rgba(255, 255, 255, 0.7)' },
     },
-    yAxis: { 
-      type: 'value', 
+    yAxis: {
+      type: 'value',
       name: '数量',
       nameTextStyle: { color: '#ffffff' },
       axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.3)' } },
       axisLabel: { color: 'rgba(255, 255, 255, 0.7)' },
-      splitLine: { 
-        lineStyle: { 
-          type: 'dashed', 
-          color: 'rgba(255, 255, 255, 0.1)' 
-        } 
-      } 
+      splitLine: {
+        lineStyle: {
+          type: 'dashed',
+          color: 'rgba(255, 255, 255, 0.1)',
+        },
+      },
     },
     series: [
-      { 
-        name: '干净', 
-        type: 'line', 
-        smooth: true, 
+      {
+        name: '干净',
+        type: 'line',
+        smooth: true,
         data: trendData.cleanData,
         lineStyle: { width: 3, color: '#4ade80' },
-        areaStyle: { 
+        areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
             { offset: 0, color: 'rgba(74, 222, 128, 0.3)' },
-            { offset: 1, color: 'rgba(74, 222, 128, 0.1)' }
-          ])
-        }
+            { offset: 1, color: 'rgba(74, 222, 128, 0.1)' },
+          ]),
+        },
       },
-      { 
-        name: '中度', 
-        type: 'line', 
-        smooth: true, 
+      {
+        name: '中度',
+        type: 'line',
+        smooth: true,
         data: trendData.mediumData,
         lineStyle: { width: 3, color: '#fbbf24' },
-        areaStyle: { 
+        areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
             { offset: 0, color: 'rgba(251, 191, 36, 0.3)' },
-            { offset: 1, color: 'rgba(251, 191, 36, 0.1)' }
-          ])
-        }
+            { offset: 1, color: 'rgba(251, 191, 36, 0.1)' },
+          ]),
+        },
       },
-      { 
-        name: '严重', 
-        type: 'line', 
-        smooth: true, 
+      {
+        name: '严重',
+        type: 'line',
+        smooth: true,
         data: trendData.severeData,
         lineStyle: { width: 3, color: '#f87171' },
-        areaStyle: { 
+        areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
             { offset: 0, color: 'rgba(248, 113, 113, 0.3)' },
-            { offset: 1, color: 'rgba(248, 113, 113, 0.1)' }
-          ])
-        }
-      }
-    ]
+            { offset: 1, color: 'rgba(248, 113, 113, 0.1)' },
+          ]),
+        },
+      },
+    ],
   }
-  
+
   inspectionTrendLine.setOption(option, true)
 }
 
@@ -608,7 +750,7 @@ const goToOverview = () => {
 const handleKpiCardClick = (stat: KpiStat, index: number) => {
   // 根据卡片标题和索引判断跳转的筛选条件
   let onlineStatus = ''
-  
+
   switch (stat.title) {
     case '在线数量':
       onlineStatus = 'online'
@@ -626,14 +768,14 @@ const handleKpiCardClick = (stat: KpiStat, index: number) => {
     default:
       onlineStatus = ''
   }
-  
+
   // 跳转到雪橇一览表页面，并传递筛选参数
   router.push({
     path: '/skid/home',
-    query: { 
+    query: {
       onlineStatus: onlineStatus,
-      autoFilter: 'true' // 标识这是自动筛选
-    }
+      autoFilter: 'true', // 标识这是自动筛选
+    },
   })
 }
 
@@ -641,7 +783,7 @@ const handleKpiCardClick = (stat: KpiStat, index: number) => {
 const goToHistoryPage = (skidId: string) => {
   router.push({
     path: '/skid/history-clean',
-    query: { skidId }
+    query: { skidId },
   })
 }
 
@@ -650,7 +792,7 @@ const handlePieClick = (params: any) => {
   if (params.componentType === 'series' && params.seriesType === 'pie') {
     const statusName = params.name
     let cleanStatus = ''
-    
+
     // 根据statusName映射到对应的cleanStatus代码
     // 常见的映射关系：干净->C, 中度->M, 严重->S
     switch (statusName) {
@@ -671,24 +813,30 @@ const handlePieClick = (params: any) => {
         break
       default:
         // 如果匹配不到，尝试查找对应的数据项
-        const dataItem = cleanStatusData.find(item => item.name === statusName)
+        const dataItem = cleanStatusData.find(
+          (item) => item.name === statusName,
+        )
         if (dataItem) {
           // 假设API返回的数据中也有status字段，优先使用
           // 否则根据statusName进行更灵活的匹配
-          cleanStatus = statusName.includes('C') ? 'C' : 
-                      statusName.includes('M') ? 'M' : 
-                      statusName.includes('S') ? 'S' : ''
+          cleanStatus = statusName.includes('C')
+            ? 'C'
+            : statusName.includes('M')
+              ? 'M'
+              : statusName.includes('S')
+                ? 'S'
+                : ''
         }
     }
-    
+
     if (cleanStatus) {
       // 跳转到雪橇一览表页面，并传递清洁度状态筛选参数
       router.push({
         path: '/skid/home',
-        query: { 
+        query: {
           cleanStatus: cleanStatus,
-          autoFilter: 'true' // 标识这是自动筛选
-        }
+          autoFilter: 'true', // 标识这是自动筛选
+        },
       })
     }
   }
@@ -697,7 +845,9 @@ const handlePieClick = (params: any) => {
 // 处理柱状图点击事件
 const handleBarClick = (params: any) => {
   if (params.componentType === 'series' && params.seriesType === 'bar') {
-    const skidId = topContaminatedData[topContaminatedData.length - 1 - params.dataIndex]?.skidId
+    const skidId =
+      topContaminatedData[topContaminatedData.length - 1 - params.dataIndex]
+        ?.skidId
     if (skidId) {
       goToHistoryPage(skidId)
     }
@@ -727,13 +877,13 @@ const startDataRefresh = () => {
   setInterval(async () => {
     await loadKpiData()
   }, 30000)
-  
+
   // 趋势数据每5分钟刷新
   setInterval(async () => {
     await loadTrendData(trendTimeRange.value)
     initTrendChart()
   }, 300000)
-  
+
   // 其他数据每2分钟刷新
   setInterval(async () => {
     await loadDashboardData()
@@ -745,10 +895,10 @@ const startDataRefresh = () => {
 onMounted(async () => {
   updateClock()
   setInterval(updateClock, 1000)
-  
+
   // 加载初始数据
   await loadDashboardData()
-  
+
   nextTick(() => {
     initCharts()
     window.addEventListener('resize', handleResize)
@@ -814,7 +964,11 @@ body {
   --glass-border: rgba(255, 255, 255, 0.2);
 
   /* 主容器样式 */
-  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%) !important;
+  background: linear-gradient(
+    135deg,
+    var(--primary-blue) 0%,
+    var(--secondary-blue) 100%
+  ) !important;
   min-height: 100vh !important;
   width: calc(100% + 40px) !important;
   margin: -20px -20px -20px -20px !important;
@@ -858,7 +1012,12 @@ body {
   left: 0;
   width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, var(--light-blue), var(--accent-blue), #1d4ed8);
+  background: linear-gradient(
+    90deg,
+    var(--light-blue),
+    var(--accent-blue),
+    #1d4ed8
+  );
 }
 
 .header h1 {
@@ -977,7 +1136,11 @@ body {
 }
 
 .clickable-kpi:hover::before {
-  background: linear-gradient(90deg, var(--accent-blue), var(--light-blue)) !important;
+  background: linear-gradient(
+    90deg,
+    var(--accent-blue),
+    var(--light-blue)
+  ) !important;
 }
 
 .clickable-kpi:active {
@@ -1005,8 +1168,6 @@ body {
 .clickable-kpi:hover .click-indicator {
   opacity: 1;
 }
-
-
 
 /* 图表区域 */
 .charts-row {
@@ -1188,14 +1349,28 @@ body {
 }
 
 /* 为不同的卡片添加延迟动画 */
-.stat-card:nth-child(1) { animation-delay: 0.1s; }
-.stat-card:nth-child(2) { animation-delay: 0.2s; }
-.stat-card:nth-child(3) { animation-delay: 0.3s; }
-.stat-card:nth-child(4) { animation-delay: 0.4s; }
+.stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
 
-.chart-card:nth-child(1) { animation-delay: 0.5s; }
-.chart-card:nth-child(2) { animation-delay: 0.6s; }
-.chart-card:nth-child(3) { animation-delay: 0.7s; }
+.chart-card:nth-child(1) {
+  animation-delay: 0.5s;
+}
+.chart-card:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.chart-card:nth-child(3) {
+  animation-delay: 0.7s;
+}
 
 /* Element Plus 表格样式覆盖 */
 :deep(.el-table) {
@@ -1241,7 +1416,7 @@ body {
 }
 
 /* 为可点击的柱状图添加指针样式提示 */
-.chart-container[data-clickable="true"] {
+.chart-container[data-clickable='true'] {
   cursor: pointer;
 }
 

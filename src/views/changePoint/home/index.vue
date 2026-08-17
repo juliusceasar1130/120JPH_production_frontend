@@ -5,18 +5,18 @@
       <div class="search-panel-content">
         <el-form class="search-form" inline>
           <el-form-item class="date-form-item">
-            <el-date-picker 
-              v-model="dateTimepickUp" 
-              type="datetimerange" 
-              :shortcuts="shortcuts" 
+            <el-date-picker
+              v-model="dateTimepickUp"
+              type="datetimerange"
+              :shortcuts="shortcuts"
               range-separator="至"
-              start-placeholder="开始时间" 
-              end-placeholder="结束时间" 
-              @change="datepickup" 
-              value-format="YYYY-MM-DDTHH:mm:ss" 
+              start-placeholder="开始时间"
+              end-placeholder="结束时间"
+              @change="datepickup"
+              value-format="YYYY-MM-DDTHH:mm:ss"
             />
           </el-form-item>
-          
+
           <el-form-item class="action-buttons">
             <el-button type="primary" size="default" @click="search">
               <el-icon><Search /></el-icon>
@@ -43,16 +43,20 @@
           <span>优先级筛选</span>
         </div>
         <div class="priority-buttons">
-          <el-button 
-            v-for="(label, index) in priorityLabels" 
+          <el-button
+            v-for="(label, index) in priorityLabels"
             :key="index"
             class="priority-btn"
-            :class="{'active-priority': selectedPriority === index}"
-            :style="selectedPriority === index ? { 
-              borderColor: priorityColors[index],
-              color: priorityColors[index],
-              backgroundColor: `${priorityColors[index]}10`
-            } : {}"
+            :class="{ 'active-priority': selectedPriority === index }"
+            :style="
+              selectedPriority === index
+                ? {
+                    borderColor: priorityColors[index],
+                    color: priorityColors[index],
+                    backgroundColor: `${priorityColors[index]}10`,
+                  }
+                : {}
+            "
             @click="selectPriority(index)"
           >
             <el-icon v-if="selectedPriority === index"><Check /></el-icon>
@@ -60,7 +64,7 @@
           </el-button>
         </div>
       </div>
-      
+
       <!-- 区域卡片网格 -->
       <div class="areas-grid">
         <div v-for="(K, V) in cpResult" :key="V" class="area-card">
@@ -73,7 +77,11 @@
           <div class="area-content">
             <div class="line-buttons">
               <div v-for="(K2, V2) in K" :key="V2" class="line-button-wrapper">
-                <el-badge :value="K2.length - 1" :hidden="K2.length - 1 === 0" :type="priorityBadge_color">
+                <el-badge
+                  :value="K2.length - 1"
+                  :hidden="K2.length - 1 === 0"
+                  :type="priorityBadge_color"
+                >
                   <el-button class="line-button" @click="openTrace(V, V2)">
                     line: {{ V2 }}
                   </el-button>
@@ -83,21 +91,34 @@
           </div>
         </div>
       </div>
-      
+
       <!-- 无数据提示 -->
-      <el-empty v-if="Object.keys(cpResult).length === 0" description="暂无数据" />
+      <el-empty
+        v-if="Object.keys(cpResult).length === 0"
+        description="暂无数据"
+      />
     </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { AreaAndLineListResponseData, query, cpResult } from '@/api/changePoint/type'
+import type {
+  AreaAndLineListResponseData,
+  query,
+  cpResult,
+} from '@/api/changePoint/type'
 import { reqGetAreaAndLine, reqGetDataByQuery } from '@/api/changePoint'
 import { ref, onMounted, reactive, watch } from 'vue'
 import moment from 'moment'
 import useTraceStore from '@/views/changePoint/store/trace.ts'
 import { useRouter } from 'vue-router'
-import { Search, Refresh, Filter, Location, Check } from '@element-plus/icons-vue'
+import {
+  Search,
+  Refresh,
+  Filter,
+  Location,
+  Check,
+} from '@element-plus/icons-vue'
 
 let $router = useRouter()
 //引入仓库
@@ -112,9 +133,9 @@ let query = reactive<query>({
   line: '',
   startTime: '',
   endTime: '',
-  priority: 3 //1级：0；2级：1；3级：2；全部：3
+  priority: 3, //1级：0；2级：1；3级：2；全部：3
 })
-let priorityBadge_color=ref()
+let priorityBadge_color = ref()
 onMounted(() => {
   query.startTime = moment(shortcuts[0].value()[0]).format(
     'YYYY-MM-DDTHH:mm:ss',
@@ -186,7 +207,9 @@ const shortcuts = [
 ]
 //点击时间选择器确定后传送参数至Query
 const datepickup = (value: any) => {
-  ; (query.startTime = value[0]), (query.endTime = value[1]), console.log(query)
+  ;((query.startTime = value[0]),
+    (query.endTime = value[1]),
+    console.log(query))
 }
 const search = () => {
   GetDataByQuery(query)
@@ -237,16 +260,16 @@ const selectedPriority = ref<number>(3) // 已选择、默认选择：'默认全
 
 const selectPriority = (index: number) => {
   try {
-    selectedPriority.value = index; // 更新选中的优先级
+    selectedPriority.value = index // 更新选中的优先级
     //根据区域和线获取数据
-    query.priority=index
+    query.priority = index
     GetDataByQuery(query)
     //根据优先级获取小圆点的type
     getBadgeType(index)
   } catch (error) {
-    console.error("选择优先级时发生错误:", error);
+    console.error('选择优先级时发生错误:', error)
   }
-};
+}
 
 // 根据优先级获取小圆点的type
 const getBadgeType = (index: number) => {
@@ -428,31 +451,31 @@ const getBadgeType = (index: number) => {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .date-form-item {
     margin-bottom: 12px;
     width: 100%;
   }
-  
+
   .action-buttons {
     margin-left: 0;
     width: 100%;
     justify-content: space-between;
   }
-  
+
   .priority-filter {
     padding: 12px;
   }
-  
+
   .areas-grid {
     grid-template-columns: 1fr;
     padding: 12px;
   }
-  
+
   .area-card {
     min-height: 200px;
   }
-  
+
   .button-text {
     display: none;
   }

@@ -273,46 +273,105 @@
     <el-row>
       <el-col :span="8">
         <div class="grid-content">
-          <p style="font-size: 2vh;margin: 5px 0px;">最新第1台</p>
-          <p style="color: red; font-size: 5vh;font-weight: bold;margin: 5px 0px;" >
-            车型:{{ modelMap(positionLast1?.model) }} 
+          <p style="font-size: 2vh; margin: 5px 0px">最新第1台</p>
+          <p
+            style="
+              color: red;
+              font-size: 5vh;
+              font-weight: bold;
+              margin: 5px 0px;
+            "
+          >
+            车型:{{ modelMap(positionLast1?.model) }}
           </p>
-          <el-tag size= large style="margin: 5px 0px;">车身号：{{ positionLast1?.serialNumber }}</el-tag>
-          <el-tag size= large style="margin: 5px 0px;">颜色： {{ positionLast1?.colorCode }}</el-tag>
-          <el-tag size= large style="margin: 5px 0px;">时间：{{ positionLast1?.dateTime }}</el-tag>
-          <p style="color: red; font-size: 5vh;font-weight: bold;margin: 5px 0px;">
+          <el-tag size="large" style="margin: 5px 0px">
+            车身号：{{ positionLast1?.serialNumber }}
+          </el-tag>
+          <el-tag size="large" style="margin: 5px 0px">
+            颜色： {{ positionLast1?.colorCode }}
+          </el-tag>
+          <el-tag size="large" style="margin: 5px 0px">
+            时间：{{ positionLast1?.dateTime }}
+          </el-tag>
+          <p
+            style="
+              color: red;
+              font-size: 5vh;
+              font-weight: bold;
+              margin: 5px 0px;
+            "
+          >
             缺陷总数量:{{ positionLast1?.defectCount }} 个
           </p>
         </div>
       </el-col>
       <el-col :span="8">
         <div class="grid-content">
-          <p style="font-size: 2vh;margin: 5px 0px;">最新第2台</p>
-          <p style="color: red; font-size: 5vh;font-weight: bold;margin: 5px 0px;" >
-            车型:{{ modelMap(positionLast2?.model) }} 
+          <p style="font-size: 2vh; margin: 5px 0px">最新第2台</p>
+          <p
+            style="
+              color: red;
+              font-size: 5vh;
+              font-weight: bold;
+              margin: 5px 0px;
+            "
+          >
+            车型:{{ modelMap(positionLast2?.model) }}
           </p>
-          <el-tag size= large style="margin: 5px 0px;">车身号：{{ positionLast2?.serialNumber }}</el-tag>
-          <el-tag size= large style="margin: 5px 0px;">颜色： {{ positionLast2?.colorCode }}</el-tag>
-          <el-tag size= large style="margin: 5px 0px;">时间：{{ positionLast2?.dateTime }}</el-tag>
-          <p style="color: red; font-size: 5vh;font-weight: bold;margin: 5px 0px;">
+          <el-tag size="large" style="margin: 5px 0px">
+            车身号：{{ positionLast2?.serialNumber }}
+          </el-tag>
+          <el-tag size="large" style="margin: 5px 0px">
+            颜色： {{ positionLast2?.colorCode }}
+          </el-tag>
+          <el-tag size="large" style="margin: 5px 0px">
+            时间：{{ positionLast2?.dateTime }}
+          </el-tag>
+          <p
+            style="
+              color: red;
+              font-size: 5vh;
+              font-weight: bold;
+              margin: 5px 0px;
+            "
+          >
             缺陷总数量:{{ positionLast2?.defectCount }} 个
           </p>
         </div>
       </el-col>
       <el-col :span="8">
         <div class="grid-content">
-          <p style="font-size: 2vh;margin: 5px 0px;">最新第3台</p>
-          <p style="color: red; font-size: 5vh;font-weight: bold;margin: 5px 0px;" >
-            车型:{{ modelMap(positionLast3?.model) }} 
+          <p style="font-size: 2vh; margin: 5px 0px">最新第3台</p>
+          <p
+            style="
+              color: red;
+              font-size: 5vh;
+              font-weight: bold;
+              margin: 5px 0px;
+            "
+          >
+            车型:{{ modelMap(positionLast3?.model) }}
           </p>
-          <el-tag size= large style="margin: 5px 0px;">车身号：{{ positionLast3?.serialNumber }}</el-tag>
-          <el-tag size= large style="margin: 5px 0px;">颜色： {{ positionLast3?.colorCode }}</el-tag>
-          <el-tag size= large style="margin: 5px 0px;">时间：{{ positionLast3?.dateTime }}</el-tag>
-          <p style="color: red; font-size: 5vh;font-weight: bold;margin: 5px 0px;">
+          <el-tag size="large" style="margin: 5px 0px">
+            车身号：{{ positionLast3?.serialNumber }}
+          </el-tag>
+          <el-tag size="large" style="margin: 5px 0px">
+            颜色： {{ positionLast3?.colorCode }}
+          </el-tag>
+          <el-tag size="large" style="margin: 5px 0px">
+            时间：{{ positionLast3?.dateTime }}
+          </el-tag>
+          <p
+            style="
+              color: red;
+              font-size: 5vh;
+              font-weight: bold;
+              margin: 5px 0px;
+            "
+          >
             缺陷总数量:{{ positionLast3?.defectCount }} 个
           </p>
         </div>
-        
       </el-col>
     </el-row>
 

@@ -1,32 +1,44 @@
 <template>
-  <el-card style="margin: 0px 0px; background-color:whitesmoke; ">
+  <el-card style="margin: 0px 0px; background-color: whitesmoke">
     <!---头:切换、时间-->
-    
-      <div class="header">
-        <div><el-radio-group v-model="lineSelect" size="large" @change="changeLine">
-            <el-radio v-for="(line, index) in transformedLines" :key="index" :label="index" size="large" border>
-              {{ line.label }}
-            </el-radio>
-          </el-radio-group></div>
-        <div class="time " style="font-family: Arial, sans-serif;">当前时间：{{ time }}</div>
-        
+
+    <div class="header">
+      <div>
+        <el-radio-group v-model="lineSelect" size="large" @change="changeLine">
+          <el-radio
+            v-for="(line, index) in transformedLines"
+            :key="index"
+            :label="index"
+            size="large"
+            border
+          >
+            {{ line.label }}
+          </el-radio>
+        </el-radio-group>
       </div>
-    
+      <div class="time" style="font-family: Arial, sans-serif">
+        当前时间：{{ time }}
+      </div>
+    </div>
+
     <!--P1数据显示部分-->
 
-    <div v-loading="loadingx" class='statistic_card'>
+    <div v-loading="loadingx" class="statistic_card">
       <el-card class="statistic_style1">
-        <p class="text">最近洗喷杯</p>{{ last1.index.split(',')[0].replace('[', '')
-        }}
+        <p class="text">最近洗喷杯</p>
+        {{ last1.index.split(',')[0].replace('[', '') }}
       </el-card>
       <el-card class="statistic_style11">
-        <p class="text">过车数量</p>{{ last1.cars }}
+        <p class="text">过车数量</p>
+        {{ last1.cars }}
       </el-card>
       <el-card class="statistic_style2">
-        <p class="text">上次过车数量</p>{{ last2.cars }}
+        <p class="text">上次过车数量</p>
+        {{ last2.cars }}
       </el-card>
       <el-card class="statistic_style2">
-        <p class="text">上次平均缺陷</p>{{ last2.Defect_Count }}
+        <p class="text">上次平均缺陷</p>
+        {{ last2.Defect_Count }}
       </el-card>
     </div>
     <!-- *****最近三台****** -->
@@ -113,7 +125,12 @@
     </el-row>
   </el-card>
 
-  <el-dialog v-model="dialogVisible" title="缺陷检测示意图" style="width: 80%; height: 80%" draggable>
+  <el-dialog
+    v-model="dialogVisible"
+    title="缺陷检测示意图"
+    style="width: 80%; height: 80%"
+    draggable
+  >
     <!-- <div><el-tag style="margin: 5px 5px">序号：{{123 }}</el-tag>
           <el-tag style="margin: 5px 5px">
             雪橇号：{{456 }}
@@ -125,7 +142,10 @@
     <div class="box-top">
       <div class="box-top-1">
         <div>
-          <img src="./carlayout/tailgate.png" alt="" style="
+          <img
+            src="./carlayout/tailgate.png"
+            alt=""
+            style="
               position: absolute;
               top: 30%; /* 垂直居中 */
               left: 30%; /* 水平居中 */
@@ -133,7 +153,8 @@
               width: 20vw; /* 图片宽度 */
               height: 35vh; /* 图片高度 */
               margin: 2px 2px;
-            " />
+            "
+          />
           <div class="box-top-1-L">
             <div class="chl_box">
               <span>part:13</span>
@@ -146,7 +167,10 @@
       </div>
       <div class="box-top-1">
         <div>
-          <img src="./carlayout/roof.png" alt="" style="
+          <img
+            src="./carlayout/roof.png"
+            alt=""
+            style="
               position: absolute;
               top: 30%; /* 垂直居中 */
               left: 50%; /* 水平居中 */
@@ -154,7 +178,8 @@
               width: 15vw; /* 图片宽度 */
               height: 20vh; /* 图片高度 */
               margin: 2px 2px;
-            " />
+            "
+          />
           <div class="box-top-1-M">
             <div class="chl_box">
               <span>part:11</span>
@@ -167,7 +192,10 @@
       </div>
       <div class="box-top-1">
         <div>
-          <img src="./carlayout/hood.png" alt="" style="
+          <img
+            src="./carlayout/hood.png"
+            alt=""
+            style="
               position: absolute;
               top: 30%; /* 垂直居中 */
               right: 15%; /* 水平居中 */
@@ -175,7 +203,8 @@
               width: 11vw; /* 图片宽度 */
               height: 30vh; /* 图片高度 */
               margin: 2px 2px;
-            " />
+            "
+          />
           <div class="box-top-1-R">
             <div class="chl_box">
               <span>part:12</span>
@@ -191,7 +220,10 @@
     <div class="box-bottom">
       <div class="box-top-2">
         <div>
-          <img src="./carlayout/left.png" alt="" style="
+          <img
+            src="./carlayout/left.png"
+            alt=""
+            style="
               position: absolute;
               top: 65%; /* 垂直居中 */
               left: 30%; /* 水平居中 */
@@ -199,7 +231,8 @@
               width: 28vw; /* 图片宽度 */
               height: 20vh; /* 图片高度 */
               margin: 2px 2px;
-            " />
+            "
+          />
 
           <div class="part-10">
             <div class="part-10-1">
@@ -235,7 +268,10 @@
       </div>
       <div class="box-top-2">
         <div>
-          <img src="./carlayout/right.png" alt="" style="
+          <img
+            src="./carlayout/right.png"
+            alt=""
+            style="
               position: absolute;
               top: 65%; /* 垂直居中 */
               right: -4%; /* 水平居中 */
@@ -243,7 +279,8 @@
               width: 28vw; /* 图片宽度 */
               height: 21vh; /* 图片高度 */
               margin: 2px 2px;
-            " />
+            "
+          />
           <div class="part-5">
             <div class="part-5-1">
               <span>part:5</span>
@@ -297,15 +334,15 @@ import { reqstaticticsInfo } from '@/api/dataAna/index'
 let loadingx = ref(false)
 //最后一台
 let last1 = ref({
-  "Defect_Count": '',
-  "cars": "",
-  "index": ""
+  Defect_Count: '',
+  cars: '',
+  index: '',
 })
 //最后第二胎
 let last2 = ref({
-  "Defect_Count": '',
-  "cars": "",
-  "index": ""
+  Defect_Count: '',
+  cars: '',
+  index: '',
 })
 
 //新增的数据传给三个图形内的数字
@@ -349,7 +386,6 @@ const transformedLines = computed(() => {
   return Lines.map((line) => ({ value: line[0], label: line[1] }))
 })
 
-
 onMounted(() => {
   lastRecord(4, 1)
 
@@ -360,7 +396,6 @@ onMounted(() => {
     let begin = moment()
     let end = begin.add(-1, 'days')
     time2_begin.value = end.format('YYYY-MM-DDTHH:mm:ss')
-
   }, 1000)
 
   //更新最新数据
@@ -396,9 +431,15 @@ const lastRecord = async (num: number, line: number) => {
       'YYYY-MM-DD HH:mm:ss',
     )
     //计算前4台车5个区域的缺陷
-    propsname1.value = calDefectNumforStation(positionLast1.value.historyDetailList)
-    propsname2.value = calDefectNumforStation(positionLast2.value.historyDetailList)
-    propsname3.value = calDefectNumforStation(positionLast3.value.historyDetailList)
+    propsname1.value = calDefectNumforStation(
+      positionLast1.value.historyDetailList,
+    )
+    propsname2.value = calDefectNumforStation(
+      positionLast2.value.historyDetailList,
+    )
+    propsname3.value = calDefectNumforStation(
+      positionLast3.value.historyDetailList,
+    )
   }
 }
 //计算part的缺陷数量
@@ -485,14 +526,14 @@ const GetreqstaticticsInfo = async (
   loadingx.value = true
   //清空数据
   Object.assign(last1.value, {
-    "Defect_Count": '',
-    "cars": "",
-    "index": ""
+    Defect_Count: '',
+    cars: '',
+    index: '',
   })
   Object.assign(last2.value, {
-    "Defect_Count": '',
-    "cars": "",
-    "index": ""
+    Defect_Count: '',
+    cars: '',
+    index: '',
   })
   let result = await reqstaticticsInfo(line, time_begin, time_end)
   if (result.code == 200) {
@@ -506,7 +547,6 @@ const GetreqstaticticsInfo = async (
     })
   }
 }
-
 </script>
 <style lang="scss" scoped>
 .carlayout {
@@ -909,8 +949,8 @@ const GetreqstaticticsInfo = async (
   justify-content: space-between;
   //gap: 10px;
 }
-.header{
-  display: flex; 
+.header {
+  display: flex;
   //flex-direction: row;
   justify-content: space-between;
   align-items: center;

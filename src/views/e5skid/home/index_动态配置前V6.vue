@@ -180,8 +180,14 @@
           </h1>
         </div>
         <div class="connection-status">
-          <el-tag 
-            :type="connectionStatus === 'connected' ? 'success' : connectionStatus === 'connecting' ? 'warning' : 'danger'"
+          <el-tag
+            :type="
+              connectionStatus === 'connected'
+                ? 'success'
+                : connectionStatus === 'connecting'
+                  ? 'warning'
+                  : 'danger'
+            "
             effect="dark"
           >
             <el-icon>
@@ -196,75 +202,88 @@
     </el-header>
 
     <!-- 主内容区域 -->
-    <el-container class="main-container" style="display: flex; width: 100%;">
+    <el-container class="main-container" style="display: flex; width: 100%">
       <!-- 控制面板 -->
       <transition name="slide-panel">
         <el-aside v-if="showControlPanel" width="300px" class="control-panel">
-        <el-card class="control-card" shadow="hover">
-          <template #header>
-            <div class="card-header">
-              <el-icon><Setting /></el-icon>
-              <span>连接控制</span>
-            </div>
-          </template>
-          
-          <!-- WebSocket连接配置 -->
-          <div class="connection-config">
-            <el-form label-position="top" size="small">
-              <el-form-item label="WebSocket服务器地址">
-                <el-input 
-                  v-model="wsUrl" 
-                  placeholder={{ wsUrl }}
-                  :disabled="connectionStatus === 'connected'"
-                >
-                  <template #prepend>ws://</template>
-                </el-input>
-              </el-form-item>
-              
-              <el-form-item>
-                <el-button 
-                  type="primary" 
-                  @click="connectWebSocket"
-                  :disabled="connectionStatus === 'connected' || connectionStatus === 'connecting'"
-                  style="width: 100%"
-                >
-                  <el-icon><VideoPlay /></el-icon>
-                  连接服务器
-                </el-button>
-              </el-form-item>
-              
-              <el-form-item>
-                <el-button 
-                  type="danger" 
-                  @click="disconnectWebSocket"
-                  :disabled="connectionStatus === 'disconnected'"
-                  style="width: 100%"
-                >
-                  <el-icon><VideoPause /></el-icon>
-                  断开连接
-                </el-button>
-              </el-form-item>
-            </el-form>
-          </div>
+          <el-card class="control-card" shadow="hover">
+            <template #header>
+              <div class="card-header">
+                <el-icon><Setting /></el-icon>
+                <span>连接控制</span>
+              </div>
+            </template>
 
-          <!-- 统计信息 -->
-          <div class="statistics">
-            <el-descriptions title="连接统计" :column="1" size="small" border>
-              <el-descriptions-item label="心跳次数">{{ heartbeatCount }}</el-descriptions-item>
-              <el-descriptions-item label="收到消息">{{ messageCount }}</el-descriptions-item>
-              <el-descriptions-item label="监控点位">{{ deviceData.length }}</el-descriptions-item>
-              <el-descriptions-item label="连接时长">{{ connectionDuration }}</el-descriptions-item>
-            </el-descriptions>
-          </div>
-        </el-card>
+            <!-- WebSocket连接配置 -->
+            <div class="connection-config">
+              <el-form label-position="top" size="small">
+                <el-form-item label="WebSocket服务器地址">
+                  <el-input
+                    v-model="wsUrl"
+                    placeholder="{{"
+                    wsUrl
+                    }}
+                    :disabled="connectionStatus === 'connected'"
+                  >
+                    <template #prepend>ws://</template>
+                  </el-input>
+                </el-form-item>
+
+                <el-form-item>
+                  <el-button
+                    type="primary"
+                    @click="connectWebSocket"
+                    :disabled="
+                      connectionStatus === 'connected' ||
+                      connectionStatus === 'connecting'
+                    "
+                    style="width: 100%"
+                  >
+                    <el-icon><VideoPlay /></el-icon>
+                    连接服务器
+                  </el-button>
+                </el-form-item>
+
+                <el-form-item>
+                  <el-button
+                    type="danger"
+                    @click="disconnectWebSocket"
+                    :disabled="connectionStatus === 'disconnected'"
+                    style="width: 100%"
+                  >
+                    <el-icon><VideoPause /></el-icon>
+                    断开连接
+                  </el-button>
+                </el-form-item>
+              </el-form>
+            </div>
+
+            <!-- 统计信息 -->
+            <div class="statistics">
+              <el-descriptions title="连接统计" :column="1" size="small" border>
+                <el-descriptions-item label="心跳次数">
+                  {{ heartbeatCount }}
+                </el-descriptions-item>
+                <el-descriptions-item label="收到消息">
+                  {{ messageCount }}
+                </el-descriptions-item>
+                <el-descriptions-item label="监控点位">
+                  {{ deviceData.length }}
+                </el-descriptions-item>
+                <el-descriptions-item label="连接时长">
+                  {{ connectionDuration }}
+                </el-descriptions-item>
+              </el-descriptions>
+            </div>
+          </el-card>
         </el-aside>
       </transition>
 
-          <!-- 数据展示区域 -->
-      <el-main class="data-display" style="flex: 9; width: 90%;">
+      <!-- 数据展示区域 -->
+      <el-main class="data-display" style="flex: 9; width: 90%">
         <el-card class="data-card" shadow="hover">
           <template #header v-if="showControlPanel">
-            <div class="card-header">                         
+            <div class="card-header">
               <div class="header-actions">
                 <el-button size="small" @click="clearData">
                   <el-icon><Delete /></el-icon>
@@ -289,13 +308,15 @@
                     </div>
                     <div class="dashboard-content">
                       <div class="dashboard-label">Purple雪橇数量</div>
-                      <div class="dashboard-value purple-value">{{ purpleSkidCount }}</div>
+                      <div class="dashboard-value purple-value">
+                        {{ purpleSkidCount }}
+                      </div>
                       <div class="dashboard-desc">雪橇号 > 5999</div>
                     </div>
                   </div>
                 </el-card>
               </el-col>
-              
+
               <el-col :span="6">
                 <el-card class="dashboard-card normal-card" shadow="hover">
                   <div class="dashboard-item">
@@ -304,13 +325,15 @@
                     </div>
                     <div class="dashboard-content">
                       <div class="dashboard-label">常规雪橇数量</div>
-                      <div class="dashboard-value normal-value">{{ normalSkidCount }}</div>
+                      <div class="dashboard-value normal-value">
+                        {{ normalSkidCount }}
+                      </div>
                       <div class="dashboard-desc">雪橇号 ≤ 5999</div>
                     </div>
                   </div>
                 </el-card>
               </el-col>
-              
+
               <el-col :span="6">
                 <el-card class="dashboard-card total-card" shadow="hover">
                   <div class="dashboard-item">
@@ -319,13 +342,15 @@
                     </div>
                     <div class="dashboard-content">
                       <div class="dashboard-label">总雪橇数量</div>
-                      <div class="dashboard-value total-value">{{ totalSkidCount }}</div>
+                      <div class="dashboard-value total-value">
+                        {{ totalSkidCount }}
+                      </div>
                       <div class="dashboard-desc">全部统计</div>
                     </div>
                   </div>
                 </el-card>
               </el-col>
-              
+
               <el-col :span="6">
                 <el-card class="dashboard-card info-card" shadow="hover">
                   <div class="dashboard-item">
@@ -334,7 +359,13 @@
                     </div>
                     <div class="dashboard-content">
                       <div class="dashboard-label">在线设备</div>
-                      <div class="dashboard-value info-value">{{ deviceData.filter(row => row.connectionStatus === 'online').length }}</div>
+                      <div class="dashboard-value info-value">
+                        {{
+                          deviceData.filter(
+                            (row) => row.connectionStatus === 'online',
+                          ).length
+                        }}
+                      </div>
                       <div class="dashboard-desc">实时统计</div>
                     </div>
                   </div>
@@ -347,198 +378,286 @@
           <div v-if="showControlPanel" class="normal-mode-table-container">
             <h3 class="areas-title">📊 全部数据监控</h3>
             <div class="table-wrapper">
-              <el-table 
-                :data="deviceData" 
-                stripe 
+              <el-table
+                :data="deviceData"
+                stripe
                 highlight-current-row
-                style="width: 100%;"
+                style="width: 100%"
                 size="small"
                 v-loading="tableLoading"
                 element-loading-text="正在接收数据..."
                 :fit="false"
                 table-layout="auto"
-                :class="{'larger-table-font': true, 'main-data-table': true}"
+                :class="{ 'larger-table-font': true, 'main-data-table': true }"
                 :scroll-x="true"
               >
-                  <el-table-column type="index" label="序号" width="55" align="center" fixed="left" />
-                  <el-table-column 
-                  prop="plc" 
-                  label="PLC设备" 
+                <el-table-column
+                  type="index"
+                  label="序号"
+                  width="55"
+                  align="center"
+                  fixed="left"
+                />
+                <el-table-column
+                  prop="plc"
+                  label="PLC设备"
                   width="85"
                   align="center"
                   fixed="left"
                 >
                   <template #default="scope">
-                    <el-tag size="small" type="primary">{{ scope.row.plc }}</el-tag>
+                    <el-tag size="small" type="primary">
+                      {{ scope.row.plc }}
+                    </el-tag>
                   </template>
                 </el-table-column>
-                <el-table-column 
-                prop="RBindex" 
-                label="滚床编号" 
-                width="105"
-                align="center"
-              >
-                <template #default="scope">
-                  <el-tag size="small" type="primary" v-if="scope.row.RBindex">
-                    {{ scope.row.RBindex }}
-                  </el-tag>
-                  <span v-else class="text-gray-400">-</span>
-                </template>
-              </el-table-column>
-              
-                <el-table-column 
-                prop="value" 
-                label="数据值" 
-                width="120"
-                align="center" 
-                show-overflow-tooltip
-              >
-                <template #default="scope">
-                  <el-tooltip 
-                    :content="`服务器时间: ${scope.row.serverTimestamp || '未知'}\n数据源: ${scope.row.source || '未知'}`"
-                    placement="top"
-                    :disabled="!scope.row.hasData"
-                  >
-                    <el-tag 
-                      size="small" 
-                      :type="scope.row.hasData ? getValueColorType(scope.row.value) : 'info'"
-                      :effect="scope.row.updateCount > 0 ? 'dark' : 'plain'"
+                <el-table-column
+                  prop="RBindex"
+                  label="滚床编号"
+                  width="105"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag
+                      size="small"
+                      type="primary"
+                      v-if="scope.row.RBindex"
                     >
-                      {{ scope.row.value || '0' }}
+                      {{ scope.row.RBindex }}
                     </el-tag>
-                  </el-tooltip>
-                </template>
-              </el-table-column>
-              
-                <el-table-column 
-                prop="skidCount" 
-                label="雪橇数量" 
-                width="90"
-                align="center"
-              >
-                <template #default="scope">
-                  <el-tag 
-                    size="small" 
-                    :type="scope.row.hasData ? getValueColorType(scope.row.value) : 'info'"
-                    v-if="scope.row.factor && scope.row.value && parseFloat(scope.row.value) > 0"
-                  >
-                    {{ calculateSkidCount(scope.row.factor, scope.row.value, scope.row.weight) }}
-                  </el-tag>
-                  <span v-else class="text-gray-400">-</span>
-                </template>
-              </el-table-column>
-              
-                <el-table-column 
-                prop="connectionStatus" 
-                label="连接状态" 
-                width="95"
-                align="center"
-              >
-                <template #default="scope">
-                  <el-tag 
-                    size="small" 
-                    :type="getStatusType(scope.row.connectionStatus)"
-                  >
-                    <el-icon>
-                      <CircleCheck v-if="scope.row.connectionStatus === 'online'" />
-                      <Loading v-else-if="scope.row.connectionStatus === 'waiting'" />
-                      <CircleClose v-else />
-                    </el-icon>
-                    {{ getStatusText(scope.row.connectionStatus) }}
-                  </el-tag>
-                </template>
-              </el-table-column>
-              
-                <el-table-column 
-                prop="lastUpdateTime" 
-                label="最后更新" 
-                width="165"
-                align="center"
-              >
-                <template #default="scope">
-                  <el-tag 
-                    size="small" 
-                    :type="scope.row.lastUpdateTime ? 'success' : 'info'"
-                  >
-                    {{ scope.row.lastUpdateTime ? formatTime(scope.row.lastUpdateTime) : '0' }}
-                  </el-tag>
-                </template>
-              </el-table-column>           
+                    <span v-else class="text-gray-400">-</span>
+                  </template>
+                </el-table-column>
 
-              
-              <!-- 高级列 - 始终显示 -->
-                <el-table-column prop="tag" label="数据点位标签" align="center" min-width="280" show-overflow-tooltip />
-              
-                <el-table-column prop="quality" label="数据质量" width="75" align="center">
-                <template #default="scope">
-                  <el-tag 
-                    size="small" 
-                    :type="getQualityType(scope.row.quality)"
-                    v-if="scope.row.quality !== null"
-                  >
-                    {{ scope.row.quality }}
-                  </el-tag>
-                  <span v-else class="text-gray-400">-</span>
-                </template>
-              </el-table-column>
-              
-                <el-table-column prop="updateCount" label="更新次数" width="75" align="center">
-                <template #default="scope">
-                  <el-tag size="small" type="info">{{ scope.row.updateCount }}</el-tag>
-                </template>
-              </el-table-column>
-              
-                <el-table-column prop="factor" label="Factor" width="140" align="center">
-                <template #default="scope">
-                  <el-tag size="small" type="info" v-if="scope.row.factor">
-                    <span v-if="typeof scope.row.factor === 'object'">
-                      norm:{{ scope.row.factor.norm || 0 }}, e5:{{ scope.row.factor.e5 || 0 }}
-                    </span>
-                    <span v-else>{{ scope.row.factor }}</span>
-                  </el-tag>
-                  <span v-else class="text-gray-400">-</span>
-                </template>
-              </el-table-column>
-              
-                <el-table-column prop="weight" label="Weight" width="75" align="center">
-                <template #default="scope">
-                  <el-tag size="small" type="info" v-if="scope.row.weight">
-                    {{ scope.row.weight }}
-                  </el-tag>
-                  <span v-else class="text-gray-400">-</span>
-                </template>
-              </el-table-column>
-              
-                <el-table-column prop="type" label="消息类型" width="95" align="center">
-                <template #default="scope">
-                  <el-tag size="small" type="warning">{{ scope.row.type }}</el-tag>
-                </template>
-              </el-table-column>
-              
-                <el-table-column prop="area" label="区域" width="65" align="center">
-                <template #default="scope">
-                  <el-tag 
-                    size="small" 
-                    type="info" 
-                    v-if="scope.row.area !== null && scope.row.area !== undefined"
-                  >
-                    {{ scope.row.area }}
-                  </el-tag>
-                  <span v-else class="text-gray-400">-</span>
-                </template>
-              </el-table-column>
-              
-                <el-table-column prop="sequence" label="位置序号" width="85" align="center">
-                <template #default="scope">
-                  <el-tag 
-                    size="small" 
-                    type="info" 
-                    v-if="scope.row.sequence !== null && scope.row.sequence !== undefined"
-                  >
-                    {{ scope.row.sequence }}
-                  </el-tag>
-                  <span v-else class="text-gray-400">-</span>
-                </template>
+                <el-table-column
+                  prop="value"
+                  label="数据值"
+                  width="120"
+                  align="center"
+                  show-overflow-tooltip
+                >
+                  <template #default="scope">
+                    <el-tooltip
+                      :content="`服务器时间: ${scope.row.serverTimestamp || '未知'}\n数据源: ${scope.row.source || '未知'}`"
+                      placement="top"
+                      :disabled="!scope.row.hasData"
+                    >
+                      <el-tag
+                        size="small"
+                        :type="
+                          scope.row.hasData
+                            ? getValueColorType(scope.row.value)
+                            : 'info'
+                        "
+                        :effect="scope.row.updateCount > 0 ? 'dark' : 'plain'"
+                      >
+                        {{ scope.row.value || '0' }}
+                      </el-tag>
+                    </el-tooltip>
+                  </template>
+                </el-table-column>
+
+                <el-table-column
+                  prop="skidCount"
+                  label="雪橇数量"
+                  width="90"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag
+                      size="small"
+                      :type="
+                        scope.row.hasData
+                          ? getValueColorType(scope.row.value)
+                          : 'info'
+                      "
+                      v-if="
+                        scope.row.factor &&
+                        scope.row.value &&
+                        parseFloat(scope.row.value) > 0
+                      "
+                    >
+                      {{
+                        calculateSkidCount(
+                          scope.row.factor,
+                          scope.row.value,
+                          scope.row.weight,
+                        )
+                      }}
+                    </el-tag>
+                    <span v-else class="text-gray-400">-</span>
+                  </template>
+                </el-table-column>
+
+                <el-table-column
+                  prop="connectionStatus"
+                  label="连接状态"
+                  width="95"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag
+                      size="small"
+                      :type="getStatusType(scope.row.connectionStatus)"
+                    >
+                      <el-icon>
+                        <CircleCheck
+                          v-if="scope.row.connectionStatus === 'online'"
+                        />
+                        <Loading
+                          v-else-if="scope.row.connectionStatus === 'waiting'"
+                        />
+                        <CircleClose v-else />
+                      </el-icon>
+                      {{ getStatusText(scope.row.connectionStatus) }}
+                    </el-tag>
+                  </template>
+                </el-table-column>
+
+                <el-table-column
+                  prop="lastUpdateTime"
+                  label="最后更新"
+                  width="165"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag
+                      size="small"
+                      :type="scope.row.lastUpdateTime ? 'success' : 'info'"
+                    >
+                      {{
+                        scope.row.lastUpdateTime
+                          ? formatTime(scope.row.lastUpdateTime)
+                          : '0'
+                      }}
+                    </el-tag>
+                  </template>
+                </el-table-column>
+                <!-- 高级列 - 始终显示 -->
+                <el-table-column
+                  prop="tag"
+                  label="数据点位标签"
+                  align="center"
+                  min-width="280"
+                  show-overflow-tooltip
+                />
+
+                <el-table-column
+                  prop="quality"
+                  label="数据质量"
+                  width="75"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag
+                      size="small"
+                      :type="getQualityType(scope.row.quality)"
+                      v-if="scope.row.quality !== null"
+                    >
+                      {{ scope.row.quality }}
+                    </el-tag>
+                    <span v-else class="text-gray-400">-</span>
+                  </template>
+                </el-table-column>
+
+                <el-table-column
+                  prop="updateCount"
+                  label="更新次数"
+                  width="75"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag size="small" type="info">
+                      {{ scope.row.updateCount }}
+                    </el-tag>
+                  </template>
+                </el-table-column>
+
+                <el-table-column
+                  prop="factor"
+                  label="Factor"
+                  width="140"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag size="small" type="info" v-if="scope.row.factor">
+                      <span v-if="typeof scope.row.factor === 'object'">
+                        norm:{{ scope.row.factor.norm || 0 }}, e5:{{
+                          scope.row.factor.e5 || 0
+                        }}
+                      </span>
+                      <span v-else>{{ scope.row.factor }}</span>
+                    </el-tag>
+                    <span v-else class="text-gray-400">-</span>
+                  </template>
+                </el-table-column>
+
+                <el-table-column
+                  prop="weight"
+                  label="Weight"
+                  width="75"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag size="small" type="info" v-if="scope.row.weight">
+                      {{ scope.row.weight }}
+                    </el-tag>
+                    <span v-else class="text-gray-400">-</span>
+                  </template>
+                </el-table-column>
+
+                <el-table-column
+                  prop="type"
+                  label="消息类型"
+                  width="95"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag size="small" type="warning">
+                      {{ scope.row.type }}
+                    </el-tag>
+                  </template>
+                </el-table-column>
+
+                <el-table-column
+                  prop="area"
+                  label="区域"
+                  width="65"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag
+                      size="small"
+                      type="info"
+                      v-if="
+                        scope.row.area !== null && scope.row.area !== undefined
+                      "
+                    >
+                      {{ scope.row.area }}
+                    </el-tag>
+                    <span v-else class="text-gray-400">-</span>
+                  </template>
+                </el-table-column>
+
+                <el-table-column
+                  prop="sequence"
+                  label="位置序号"
+                  width="85"
+                  align="center"
+                >
+                  <template #default="scope">
+                    <el-tag
+                      size="small"
+                      type="info"
+                      v-if="
+                        scope.row.sequence !== null &&
+                        scope.row.sequence !== undefined
+                      "
+                    >
+                      {{ scope.row.sequence }}
+                    </el-tag>
+                    <span v-else class="text-gray-400">-</span>
+                  </template>
                 </el-table-column>
               </el-table>
             </div>
@@ -551,8 +670,8 @@
               <h3 class="areas-title">📊 区域数据监控</h3>
               <div class="areas-grid">
                 <!-- 动态生成8个区域的数据表格 -->
-                <div 
-                  v-for="areaNum in [0, 1, 2, 3, 4, 5, 6, 7]" 
+                <div
+                  v-for="areaNum in [0, 1, 2, 3, 4, 5, 6, 7]"
                   :key="`area${areaNum}`"
                   :class="`area${areaNum}`"
                 >
@@ -560,22 +679,26 @@
                     <div class="area-header">
                       <div class="area-header-left">
                         <span class="area-badge">Area{{ areaNum }}</span>
-                        <span class="area-title">区域{{ areaNum }} - ({{ getAreaDevices(areaNum).length }}设备)</span>
+                        <span class="area-title">
+                          区域{{ areaNum }} - ({{
+                            getAreaDevices(areaNum).length
+                          }}设备)
+                        </span>
                       </div>
                       <div class="area-header-right">
                         <div class="area-stats">
                           <span class="stats-label"></span>
-                          <el-tag 
-                            size="small" 
-                            type="danger" 
+                          <el-tag
+                            size="small"
+                            type="danger"
                             effect="dark"
                             class="purple-stats"
                           >
                             {{ getAreaSkidStats(areaNum).purple }}
                           </el-tag>
-                          <el-tag 
-                            size="small" 
-                            type="primary" 
+                          <el-tag
+                            size="small"
+                            type="primary"
                             effect="dark"
                             class="normal-stats"
                           >
@@ -585,65 +708,132 @@
                       </div>
                     </div>
                     <div class="area-table-container">
-                      <el-table 
-                        :data="getAreaDevices(areaNum)" 
+                      <el-table
+                        :data="getAreaDevices(areaNum)"
                         size="small"
                         stripe
                         border
-                        style="width: 100%; table-layout: auto;"
-                        :row-class-name="(data) => getAreaDeviceValue(areaNum, data.row)?.connectionStatus || 'waiting'"
+                        style="width: 100%; table-layout: auto"
+                        :row-class-name="
+                          (data) =>
+                            getAreaDeviceValue(areaNum, data.row)
+                              ?.connectionStatus || 'waiting'
+                        "
                         class="area-mini-table"
                         :fit="true"
                         :flexible="true"
                       >
                         <!-- PLC设备列 - 自适应宽度 -->
-                        <el-table-column prop="plc" label="PLC设备" align="center" :show-overflow-tooltip="true">
+                        <el-table-column
+                          prop="plc"
+                          label="PLC设备"
+                          align="center"
+                          :show-overflow-tooltip="true"
+                        >
                           <template #default="scope">
-                            <el-tag size="small" type="primary">{{ scope.row.plc }}</el-tag>
+                            <el-tag size="small" type="primary">
+                              {{ scope.row.plc }}
+                            </el-tag>
                           </template>
                         </el-table-column>
-                        
+
                         <!-- 滚床编号列 - 弹性宽度 -->
-                        <el-table-column prop="RBindex" label="滚床编号" align="center" :show-overflow-tooltip="true">
+                        <el-table-column
+                          prop="RBindex"
+                          label="滚床编号"
+                          align="center"
+                          :show-overflow-tooltip="true"
+                        >
                           <template #default="scope">
-                            <el-tag size="small" type="primary" v-if="scope.row.RBindex">
+                            <el-tag
+                              size="small"
+                              type="primary"
+                              v-if="scope.row.RBindex"
+                            >
                               {{ scope.row.RBindex }}
                             </el-tag>
                             <span v-else class="text-gray-400">-</span>
                           </template>
                         </el-table-column>
-                        
+
                         <!-- 数据值列 - 弹性宽度，最大权重 -->
-                        <el-table-column prop="value" label="数据值" align="center" :show-overflow-tooltip="true">
+                        <el-table-column
+                          prop="value"
+                          label="数据值"
+                          align="center"
+                          :show-overflow-tooltip="true"
+                        >
                           <template #default="scope">
-                            <el-tag 
-                              size="small" 
-                              :type="getAreaDeviceValue(areaNum, scope.row)?.hasData ? getValueColorType(getAreaDeviceValue(areaNum, scope.row)?.value) : 'info'"
-                              :effect="getAreaDeviceValue(areaNum, scope.row)?.updateCount > 0 ? 'dark' : 'plain'"
+                            <el-tag
+                              size="small"
+                              :type="
+                                getAreaDeviceValue(areaNum, scope.row)?.hasData
+                                  ? getValueColorType(
+                                      getAreaDeviceValue(areaNum, scope.row)
+                                        ?.value,
+                                    )
+                                  : 'info'
+                              "
+                              :effect="
+                                getAreaDeviceValue(areaNum, scope.row)
+                                  ?.updateCount > 0
+                                  ? 'dark'
+                                  : 'plain'
+                              "
                               :title="`服务器时间: ${getAreaDeviceValue(areaNum, scope.row)?.serverTimestamp || '未知'}\n数据源: ${getAreaDeviceValue(areaNum, scope.row)?.source || '未知'}`"
                             >
-                              {{ getAreaDeviceValue(areaNum, scope.row)?.value || '0' }}
+                              {{
+                                getAreaDeviceValue(areaNum, scope.row)?.value ||
+                                '0'
+                              }}
                             </el-tag>
                           </template>
                         </el-table-column>
-                        
+
                         <!-- 雪橇数量列 - 自适应宽度 -->
-                        <el-table-column prop="skidCount" label="雪橇数量" align="center" :show-overflow-tooltip="true">
+                        <el-table-column
+                          prop="skidCount"
+                          label="雪橇数量"
+                          align="center"
+                          :show-overflow-tooltip="true"
+                        >
                           <template #default="scope">
-                            <el-tag 
+                            <el-tag
                               size="small"
-                              :type="getAreaDeviceValue(areaNum, scope.row)?.hasData ? getValueColorType(getAreaDeviceValue(areaNum, scope.row)?.value) : 'info'"
-                              :effect="getAreaDeviceValue(areaNum, scope.row)?.updateCount > 0 ? 'dark' : 'plain'"
+                              :type="
+                                getAreaDeviceValue(areaNum, scope.row)?.hasData
+                                  ? getValueColorType(
+                                      getAreaDeviceValue(areaNum, scope.row)
+                                        ?.value,
+                                    )
+                                  : 'info'
+                              "
+                              :effect="
+                                getAreaDeviceValue(areaNum, scope.row)
+                                  ?.updateCount > 0
+                                  ? 'dark'
+                                  : 'plain'
+                              "
                               :title="`雪橇计算: ${scope.row.factor ? (typeof scope.row.factor === 'object' ? `norm:${scope.row.factor.norm}, e5:${scope.row.factor.e5}` : scope.row.factor) : '无系数'}, weight: ${scope.row.weight || '无权重'}`"
                             >
-                              {{ (scope.row.factor && getAreaDeviceValue(areaNum, scope.row)?.value && parseFloat(getAreaDeviceValue(areaNum, scope.row)?.value) > 0) ? 
-                                 calculateSkidCount(scope.row.factor, getAreaDeviceValue(areaNum, scope.row)?.value, scope.row.weight) : '0' }}
+                              {{
+                                scope.row.factor &&
+                                getAreaDeviceValue(areaNum, scope.row)?.value &&
+                                parseFloat(
+                                  getAreaDeviceValue(areaNum, scope.row)?.value,
+                                ) > 0
+                                  ? calculateSkidCount(
+                                      scope.row.factor,
+                                      getAreaDeviceValue(areaNum, scope.row)
+                                        ?.value,
+                                      scope.row.weight,
+                                    )
+                                  : '0'
+                              }}
                             </el-tag>
                           </template>
                         </el-table-column>
-                        
-                        
-                        
+
                         <!-- 空数据提示 -->
                         <template #empty>
                           <div class="no-data">暂无设备数据</div>
@@ -654,17 +844,19 @@
                 </div>
               </div>
             </div>
-
           </div>
 
           <!-- 已移动到正常模式：全部数据监控表格 -->
-
         </el-card>
       </el-main>
-      
+
       <!-- 8区域缩略图面板 -->
       <transition name="slide-thumbnail">
-        <el-aside v-if="showThumbnailPanel" class="thumbnail-panel" style="flex: 1; width: 10%;">
+        <el-aside
+          v-if="showThumbnailPanel"
+          class="thumbnail-panel"
+          style="flex: 1; width: 10%"
+        >
           <el-card class="thumbnail-card-container" shadow="hover">
             <template #header>
               <div class="thumbnail-header">
@@ -673,25 +865,34 @@
                   <span>区域概览</span>
                 </div>
                 <div class="thumbnail-header-right">
-                  <el-button 
-                    type="primary" 
+                  <el-button
+                    type="primary"
                     @click="toggleThumbnailPanel"
                     class="thumbnail-hide-btn"
                     title="隐藏缩略图面板"
                     size="small"
-                    style="display: inline-flex !important; background: #409eff !important; color: white !important; border: 1px solid #409eff !important; z-index: 9999 !important; position: relative !important;"
+                    style="
+                      display: inline-flex !important;
+                      background: #409eff !important;
+                      color: white !important;
+                      border: 1px solid #409eff !important;
+                      z-index: 9999 !important;
+                      position: relative !important;
+                    "
                   >
-                    <el-icon style="margin-right: 4px; color: white !important;"><ArrowRight /></el-icon>
+                    <el-icon style="margin-right: 4px; color: white !important">
+                      <ArrowRight />
+                    </el-icon>
                     隐藏
                   </el-button>
                 </div>
               </div>
             </template>
-          
+
             <div class="thumbnail-content">
               <!-- 8个区域缩略图 - 动态数据 -->
-              <div 
-                v-for="areaNum in [0, 1, 2, 3, 4, 5, 6, 7]" 
+              <div
+                v-for="areaNum in [0, 1, 2, 3, 4, 5, 6, 7]"
                 :key="`thumbnail-area${areaNum}`"
                 class="area-thumbnail-card"
                 :class="`area-thumbnail-${areaNum}`"
@@ -700,53 +901,84 @@
               >
                 <div class="thumbnail-area-header">
                   <div class="thumbnail-area-badge">Area{{ areaNum }}</div>
-                  <div class="thumbnail-device-count">{{ getAreaDevices(areaNum).length }}台设备</div>
+                  <div class="thumbnail-device-count">
+                    {{ getAreaDevices(areaNum).length }}台设备
+                  </div>
                 </div>
                 <div class="thumbnail-stats">
                   <div class="thumbnail-stat-item purple-stat">
                     <span class="stat-label">Purple</span>
-                    <span class="stat-value">{{ getAreaSkidStats(areaNum).purple }}</span>
+                    <span class="stat-value">
+                      {{ getAreaSkidStats(areaNum).purple }}
+                    </span>
                   </div>
                   <div class="thumbnail-stat-item normal-stat">
                     <span class="stat-label">常规</span>
-                    <span class="stat-value">{{ getAreaSkidStats(areaNum).normal }}</span>
+                    <span class="stat-value">
+                      {{ getAreaSkidStats(areaNum).normal }}
+                    </span>
                   </div>
                 </div>
               </div>
-              
+
               <!-- 配置说明和区域示意图按钮 -->
-              <div class="thumbnail-footer-buttons" style="display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center;">
-                <el-button 
-                  type="primary" 
-                  @click="showSkidConfigInfo" 
-                  class="thumbnail-footer-btn" 
-                  size="small" 
-                  title="点击查看详细配置信息"
-                  style="width: 110px; margin: 0 auto; display: flex; align-items: center; justify-content: center;"
-                >
-                  <el-icon style="margin-right: 4px; font-size: 12px;"><DocumentAdd /></el-icon>
-                  <span style="font-size: 12px;">配置说明</span>
-                </el-button>
-                <el-button 
-                  type="primary" 
-                  @click="showAreaDiagram" 
-                  class="thumbnail-footer-btn" 
+              <div
+                class="thumbnail-footer-buttons"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  width: 100%;
+                  text-align: center;
+                "
+              >
+                <el-button
+                  type="primary"
+                  @click="showSkidConfigInfo"
+                  class="thumbnail-footer-btn"
                   size="small"
-                  style="width: 110px; margin: 0 auto; display: flex; align-items: center; justify-content: center;"
+                  title="点击查看详细配置信息"
+                  style="
+                    width: 110px;
+                    margin: 0 auto;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
                 >
-                  <el-icon style="margin-right: 4px; font-size: 12px;"><Location /></el-icon>
-                  <span style="font-size: 12px;">区域示意图</span>
+                  <el-icon style="margin-right: 4px; font-size: 12px">
+                    <DocumentAdd />
+                  </el-icon>
+                  <span style="font-size: 12px">配置说明</span>
+                </el-button>
+                <el-button
+                  type="primary"
+                  @click="showAreaDiagram"
+                  class="thumbnail-footer-btn"
+                  size="small"
+                  style="
+                    width: 110px;
+                    margin: 0 auto;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                >
+                  <el-icon style="margin-right: 4px; font-size: 12px">
+                    <Location />
+                  </el-icon>
+                  <span style="font-size: 12px">区域示意图</span>
                 </el-button>
               </div>
             </div>
           </el-card>
         </el-aside>
       </transition>
-      
+
       <!-- 缩略图面板显示按钮（当面板隐藏时显示） -->
       <div v-if="!showThumbnailPanel" class="thumbnail-show-btn-container">
-        <el-button 
-          type="primary" 
+        <el-button
+          type="primary"
           @click="toggleThumbnailPanel"
           class="thumbnail-show-btn"
           title="显示区域概览"
@@ -756,7 +988,7 @@
         </el-button>
       </div>
     </el-container>
-    
+
     <!-- 8区域示意图对话框 -->
     <el-dialog
       v-model="showAreaDiagramDialog"
@@ -773,17 +1005,16 @@
           <span>8区域实际布局示意图</span>
         </div>
       </template>
-      
-      <div class="area-diagram-container">     
-        
+
+      <div class="area-diagram-container">
         <!-- 示意图主体 -->
         <div class="diagram-content">
           <div class="diagram-layout">
             <div class="layout-diagram-container">
               <div class="background-image-container">
-                <img 
-                  src="@/assets/skid_layout.png" 
-                  alt="布局示意图" 
+                <img
+                  src="@/assets/skid_layout.png"
+                  alt="布局示意图"
                   class="layout-background-image"
                   @load="onImageLoad"
                   @error="onImageError"
@@ -800,16 +1031,16 @@
 <script setup>
 import { ref, reactive, onMounted, onUnmounted, computed, nextTick } from 'vue'
 import { ElMessage, ElNotification, ElMessageBox } from 'element-plus'
-import { 
-  Connection, 
-  CircleCheck, 
-  Loading, 
-  CircleClose, 
-  Setting, 
-  VideoPlay, 
-  VideoPause, 
-  Monitor, 
-  Delete, 
+import {
+  Connection,
+  CircleCheck,
+  Loading,
+  CircleClose,
+  Setting,
+  VideoPlay,
+  VideoPause,
+  Monitor,
+  Delete,
   Refresh,
   TrendCharts,
   DataAnalysis,
@@ -818,7 +1049,7 @@ import {
   Location,
   DocumentAdd,
   ArrowRight,
-  ArrowLeft
+  ArrowLeft,
 } from '@element-plus/icons-vue'
 import deviceConfig from '../config/deviceConfig.json'
 
@@ -835,57 +1066,62 @@ class OptimizedFullStatsCalculator {
     // 📊 响应式统计结果
     this.stats = reactive({
       purple: 0,
-      normal: 0, 
+      normal: 0,
       total: 0,
       online: 0,
-      areas: new Map() // 8区域统计
+      areas: new Map(), // 8区域统计
     })
-    
+
     // 🚀 性能优化配置
     this.config = {
-      debounceDelay: 500,        // 500ms防抖延迟
-      cacheTimeout: 2000,        // 1秒缓存有效期
-      batchUpdateThreshold: 5    // 3个设备变化后立即计算
+      debounceDelay: 500, // 500ms防抖延迟
+      cacheTimeout: 2000, // 1秒缓存有效期
+      batchUpdateThreshold: 5, // 3个设备变化后立即计算
     }
-    
+
     // 🔄 计算控制状态
     this.calculationState = {
-      isCalculating: false,      // 是否正在计算
-      lastCalculation: 0,        // 上次计算时间
+      isCalculating: false, // 是否正在计算
+      lastCalculation: 0, // 上次计算时间
       pendingUpdates: new Set(), // 待更新设备列表
-      debounceTimer: null        // 防抖定时器
+      debounceTimer: null, // 防抖定时器
     }
-    
+
     // 📈 性能统计
     this.performanceStats = {
       totalCalculations: 0,
       totalTime: 0,
       avgTime: 0,
-      lastCalculationTime: 0
+      lastCalculationTime: 0,
     }
-    
+
     // 初始化区域统计
     this.initializeAreaStats()
   }
-  
+
   /**
    * 🎯 设备数据更新入口
    * 智能判断是否需要重新计算
    */
   onDeviceDataChange(deviceKey) {
     this.calculationState.pendingUpdates.add(deviceKey)
-    
+
     // 🔥 批量更新策略：积累到一定数量立即计算
-    if (this.calculationState.pendingUpdates.size >= this.config.batchUpdateThreshold) {
-      console.log(`🚀 检测到批量设备更新(${this.calculationState.pendingUpdates.size}个)，立即执行全量计算`)
+    if (
+      this.calculationState.pendingUpdates.size >=
+      this.config.batchUpdateThreshold
+    ) {
+      console.log(
+        `🚀 检测到批量设备更新(${this.calculationState.pendingUpdates.size}个)，立即执行全量计算`,
+      )
       this.triggerImmediateCalculation()
       return
     }
-    
+
     // 🕐 防抖策略：延迟计算
     this.scheduleCalculation()
   }
-  
+
   /**
    * ⏰ 调度计算（防抖机制）
    */
@@ -894,15 +1130,15 @@ class OptimizedFullStatsCalculator {
     if (this.calculationState.debounceTimer) {
       clearTimeout(this.calculationState.debounceTimer)
     }
-    
+
     // 设置防抖定时器
     this.calculationState.debounceTimer = setTimeout(() => {
       this.executeCalculation()
     }, this.config.debounceDelay)
-    
+
     console.log(`⏰ 启动${this.config.debounceDelay}ms防抖定时器`)
   }
-  
+
   /**
    * 🚀 立即触发计算
    */
@@ -913,7 +1149,7 @@ class OptimizedFullStatsCalculator {
     }
     this.executeCalculation()
   }
-  
+
   /**
    * 💡 执行计算（核心优化算法）
    */
@@ -923,37 +1159,40 @@ class OptimizedFullStatsCalculator {
       console.log('⚠️  计算进行中，跳过重复请求')
       return
     }
-    
+
     // 检查缓存有效性
     const now = Date.now()
-    if (now - this.calculationState.lastCalculation < this.config.cacheTimeout && 
-        this.calculationState.pendingUpdates.size === 0) {
+    if (
+      now - this.calculationState.lastCalculation < this.config.cacheTimeout &&
+      this.calculationState.pendingUpdates.size === 0
+    ) {
       console.log('📋 使用缓存结果，跳过计算')
       return this.stats
     }
-    
+
     const startTime = performance.now()
     this.calculationState.isCalculating = true
-    
+
     try {
       // 🔥 核心：一次遍历计算所有统计
       const results = this.calculateAllStatsInOnePass()
-      
+
       // 更新响应式数据
       this.updateReactiveStats(results)
-      
+
       // 清理状态
       this.calculationState.pendingUpdates.clear()
       this.calculationState.lastCalculation = now
-      
+
       // 记录性能
       const endTime = performance.now()
       this.recordPerformance(endTime - startTime)
-      
-      console.log(`✅ 全量统计计算完成，耗时: ${(endTime - startTime).toFixed(2)}ms`)
-      
+
+      console.log(
+        `✅ 全量统计计算完成，耗时: ${(endTime - startTime).toFixed(2)}ms`,
+      )
+
       return this.stats
-      
     } catch (error) {
       console.error('❌ 统计计算失败:', error)
       throw error
@@ -962,23 +1201,25 @@ class OptimizedFullStatsCalculator {
       this.calculationState.debounceTimer = null
     }
   }
-  
+
   /**
    * 🎯 核心算法：一次遍历计算所有统计
    * 最大化性能，避免重复遍历
    */
   calculateAllStatsInOnePass() {
-    console.log(`🔄 开始一次遍历全量计算 (${deviceData.value?.length || 0}个设备)...`)
-    
+    console.log(
+      `🔄 开始一次遍历全量计算 (${deviceData.value?.length || 0}个设备)...`,
+    )
+
     // 初始化结果对象
     const results = {
       purple: 0,
       normal: 0,
       total: 0,
       online: 0,
-      areas: new Map()
+      areas: new Map(),
     }
-    
+
     // 初始化8个区域统计
     for (let areaNum = 0; areaNum <= 7; areaNum++) {
       results.areas.set(areaNum, {
@@ -986,23 +1227,23 @@ class OptimizedFullStatsCalculator {
         normal: 0,
         total: 0,
         online: 0,
-        deviceCount: 0
+        deviceCount: 0,
       })
     }
-    
+
     // 🚀 一次遍历计算所有统计
     deviceData.value?.forEach((device, index) => {
       if (!device || !deviceParams.value[index]) return
-      
+
       const param = deviceParams.value[index]
       const area = param.area !== undefined ? param.area : 0
       const areaStats = results.areas.get(area)
-      
+
       // 设备计数
       if (areaStats) {
         areaStats.deviceCount++
       }
-      
+
       // 在线设备统计
       if (device.connectionStatus === 'online') {
         results.online++
@@ -1010,19 +1251,23 @@ class OptimizedFullStatsCalculator {
           areaStats.online++
         }
       }
-      
+
       // 雪橇数量统计
       if (device.hasData && device.value && param.factor) {
         const numValue = parseFloat(device.value)
-        
+
         if (!isNaN(numValue) && numValue > 0) {
           // 🧮 使用现有的calculateSkidCount逻辑
-          const skidCount = calculateSkidCount(param.factor, device.value, param.weight)
-          
+          const skidCount = calculateSkidCount(
+            param.factor,
+            device.value,
+            param.weight,
+          )
+
           if (skidCount > 0) {
             // 🔍 判断Purple/常规分类
             const isPurple = numValue > 5999
-            
+
             // 全局统计累加
             if (isPurple) {
               results.purple += skidCount
@@ -1030,7 +1275,7 @@ class OptimizedFullStatsCalculator {
               results.normal += skidCount
             }
             results.total += skidCount
-            
+
             // 区域统计累加
             if (areaStats) {
               if (isPurple) {
@@ -1044,13 +1289,13 @@ class OptimizedFullStatsCalculator {
         }
       }
     })
-    
+
     // 📊 数值修正（避免浮点数精度问题）
     this.roundResults(results)
-    
+
     return results
   }
-  
+
   /**
    * 🔢 数值修正：避免JavaScript浮点数精度问题
    */
@@ -1058,14 +1303,14 @@ class OptimizedFullStatsCalculator {
     results.purple = Math.round(results.purple)
     results.normal = Math.round(results.normal)
     results.total = Math.round(results.total)
-    
-    results.areas.forEach(areaStats => {
+
+    results.areas.forEach((areaStats) => {
       areaStats.purple = Math.round(areaStats.purple)
       areaStats.normal = Math.round(areaStats.normal)
       areaStats.total = Math.round(areaStats.total)
     })
   }
-  
+
   /**
    * 📡 更新响应式统计数据
    */
@@ -1075,28 +1320,29 @@ class OptimizedFullStatsCalculator {
     this.stats.normal = newResults.normal
     this.stats.total = newResults.total
     this.stats.online = newResults.online
-    
+
     // 更新区域统计
     newResults.areas.forEach((areaStats, areaNum) => {
       this.stats.areas.set(areaNum, { ...areaStats })
     })
   }
-  
+
   /**
    * 📈 性能统计记录
    */
   recordPerformance(executionTime) {
     this.performanceStats.totalCalculations++
     this.performanceStats.totalTime += executionTime
-    this.performanceStats.avgTime = this.performanceStats.totalTime / this.performanceStats.totalCalculations
+    this.performanceStats.avgTime =
+      this.performanceStats.totalTime / this.performanceStats.totalCalculations
     this.performanceStats.lastCalculationTime = executionTime
-    
+
     // 性能警告
     if (executionTime > 50) {
       console.warn(`⚠️  计算耗时过长: ${executionTime.toFixed(2)}ms`)
     }
   }
-  
+
   /**
    * 🏃‍♂️ 强制立即计算（用于特殊场景）
    */
@@ -1104,30 +1350,40 @@ class OptimizedFullStatsCalculator {
     this.calculationState.lastCalculation = 0 // 重置缓存
     return this.executeCalculation()
   }
-  
+
   /**
    * 📊 获取性能统计
    */
   getPerformanceStats() {
     return { ...this.performanceStats }
   }
-  
+
   /**
    * 🔍 获取区域统计（对外接口）
    */
   getAreaStats(areaNumber) {
-    return this.stats.areas.get(areaNumber) || {
-      purple: 0, normal: 0, total: 0, online: 0, deviceCount: 0
-    }
+    return (
+      this.stats.areas.get(areaNumber) || {
+        purple: 0,
+        normal: 0,
+        total: 0,
+        online: 0,
+        deviceCount: 0,
+      }
+    )
   }
-  
+
   /**
    * 🎯 初始化区域统计
    */
   initializeAreaStats() {
     for (let i = 0; i <= 7; i++) {
       this.stats.areas.set(i, {
-        purple: 0, normal: 0, total: 0, online: 0, deviceCount: 0
+        purple: 0,
+        normal: 0,
+        total: 0,
+        online: 0,
+        deviceCount: 0,
       })
     }
   }
@@ -1156,7 +1412,7 @@ const deviceRowMap = ref(new Map())
 const deviceParams = ref([
   // 动态展开 deviceConfig.config 中所有键的内容
   // Object.values() 获取 config 对象中所有值（数组），然后使用 flat() 将嵌套数组扁平化为单一数组
-  ...Object.values(deviceConfig.config).flat()
+  ...Object.values(deviceConfig.config).flat(),
 ])
 // 引入配置参数用于说明
 const e5factor = ref(deviceConfig.factor.e5)
@@ -1195,45 +1451,45 @@ const connectionStatusText = computed(() => {
  */
 const initializeDeviceTable = () => {
   console.log('正在初始化设备数据表格...')
-  
+
   // 清空现有数据
   deviceData.value = []
   deviceRowMap.value.clear()
-  
+
   // 根据配置文件生成表格行
   deviceParams.value.forEach((param, index) => {
     // 创建设备行标识符 (plc + tag 的组合)
     const deviceKey = `${param.plc}_${param.tag}`
-    
+
     // 创建设备数据行对象
     const deviceRow = {
       id: deviceKey,
       plc: param.plc,
       tag: param.tag,
-      value: null,                           // 当前数据值
-      type: param.type,                      // 消息类型
-      connectionStatus: 'waiting',           // 连接状态: waiting/online/offline
-      lastUpdateTime: null,                  // 最后更新时间（客户端时间）
-      hasData: false,                        // 是否已收到数据
-      updateCount: 0,                        // 数据更新次数
-      timestamp: null,                       // 首次接收时间
-      quality: null,                         // 数据质量（来自服务器）
-      source: null,                          // 数据源（来自服务器）
-      serverTimestamp: null,                 // 服务器时间戳
-      RBindex: param.RBindex || null,        // 滚床编号
-      factor: param.factor || null,          // 系数
-      weight: param.weight || null,          // 权重
-      area: param.area || null,              // 区域标识
-      sequence: param.sequence || null       // 位置序号
+      value: null, // 当前数据值
+      type: param.type, // 消息类型
+      connectionStatus: 'waiting', // 连接状态: waiting/online/offline
+      lastUpdateTime: null, // 最后更新时间（客户端时间）
+      hasData: false, // 是否已收到数据
+      updateCount: 0, // 数据更新次数
+      timestamp: null, // 首次接收时间
+      quality: null, // 数据质量（来自服务器）
+      source: null, // 数据源（来自服务器）
+      serverTimestamp: null, // 服务器时间戳
+      RBindex: param.RBindex || null, // 滚床编号
+      factor: param.factor || null, // 系数
+      weight: param.weight || null, // 权重
+      area: param.area || null, // 区域标识
+      sequence: param.sequence || null, // 位置序号
     }
-    
+
     // 添加到表格数据数组
     deviceData.value.push(deviceRow)
-    
+
     // 建立设备标识与行索引的映射关系，便于快速查找
     deviceRowMap.value.set(deviceKey, index)
   })
-  
+
   console.log(`表格初始化完成，共创建 ${deviceData.value.length} 个设备监控行`)
 }
 
@@ -1243,14 +1499,14 @@ const initializeDeviceTable = () => {
 const findDeviceRow = (plc, tag) => {
   const deviceKey = `${plc}_${tag}`
   const rowIndex = deviceRowMap.value.get(deviceKey)
-  
+
   if (rowIndex !== undefined && rowIndex < deviceData.value.length) {
     return {
       row: deviceData.value[rowIndex],
-      index: rowIndex
+      index: rowIndex,
     }
   }
-  
+
   return null
 }
 
@@ -1260,35 +1516,35 @@ const findDeviceRow = (plc, tag) => {
  */
 const groupDevicesByArea = () => {
   console.log('正在按区域分组设备数据...')
-  
+
   // 清空现有分组数据
   areaGroupedData.value = {}
-  
+
   // 按area字段分组
-  deviceParams.value.forEach(device => {
+  deviceParams.value.forEach((device) => {
     const area = device.area !== undefined ? device.area : 1 // 默认为区域1，但允许area为0
-    
+
     if (!areaGroupedData.value[area]) {
       areaGroupedData.value[area] = []
     }
-    
+
     areaGroupedData.value[area].push(device)
   })
-  
+
   // 对每个区域内的设备按sequence字段排序
-  Object.keys(areaGroupedData.value).forEach(area => {
+  Object.keys(areaGroupedData.value).forEach((area) => {
     areaGroupedData.value[area].sort((a, b) => {
       const seqA = a.sequence || 0
       const seqB = b.sequence || 0
       return seqA - seqB
     })
   })
-  
+
   console.log('区域分组完成：', areaGroupedData.value)
   console.log(`共分为${Object.keys(areaGroupedData.value).length}个区域`)
-  
+
   // 打印每个区域的设备数量
-  Object.keys(areaGroupedData.value).forEach(area => {
+  Object.keys(areaGroupedData.value).forEach((area) => {
     console.log(`区域${area}: ${areaGroupedData.value[area].length}个设备`)
   })
 }
@@ -1311,7 +1567,7 @@ const getAreaDeviceValue = (areaNumber, device) => {
 /**
  * 🚀 优化后的区域统计函数
  * 直接从统计计算器获取结果，避免重复计算
- * @param {number} areaNumber 区域编号(0-7)  
+ * @param {number} areaNumber 区域编号(0-7)
  * @returns {object} {purple: number, normal: number}
  */
 const getAreaSkidStats = (areaNumber) => {
@@ -1335,15 +1591,14 @@ const connectWebSocket = () => {
   try {
     const wsUrl_full = `ws://${wsUrl.value}`
     console.log('正在连接WebSocket服务器:', wsUrl_full)
-    
+
     socket.value = new WebSocket(wsUrl_full)
-    
+
     // WebSocket事件处理
     socket.value.onopen = onSocketOpen
     socket.value.onmessage = onSocketMessage
     socket.value.onclose = onSocketClose
     socket.value.onerror = onSocketError
-    
   } catch (error) {
     console.error('WebSocket连接失败:', error)
     ElMessage.error('WebSocket连接失败: ' + error.message)
@@ -1374,11 +1629,11 @@ const onSocketOpen = () => {
   connectionStartTime.value = new Date()
   tableLoading.value = false
   startDurationTimer()
-  
+
   ElNotification({
     title: '连接成功',
     message: 'WebSocket连接已建立，开始订阅设备数据',
-    type: 'success'
+    type: 'success',
   })
 
   // 发送设备点位订阅请求（优化版）
@@ -1406,7 +1661,7 @@ const onSocketOpen = () => {
 const onSocketMessage = (event) => {
   messageCount.value++
   console.log('收到WebSocket数据:', event.data)
-  
+
   try {
     // 服务器返回的实际数据格式：
     // {
@@ -1420,25 +1675,25 @@ const onSocketMessage = (event) => {
     //   "userRights": 0
     // }
     const data = JSON.parse(event.data)
-    
+
     // 解析服务器返回的tag字段，提取PLC名称和标签路径
     if (data.tag && data.tag.includes('.')) {
       // 从 "L3FUB2.L3FUB2_1D_1D130RB_1D130RB.ILO.SD.M1003_BodyID" 中提取：
-      // plc: "L3FUB2" 
+      // plc: "L3FUB2"
       // tagPath: ".L3FUB2_1D_1D130RB_1D130RB.ILO.SD.M1003_BodyID"
       const tagParts = data.tag.split('.')
-      const extractedPlc = tagParts[0]  // PLC名称是第一个点号前的部分
-      const extractedTag = '.' + tagParts.slice(1).join('.')  // 标签路径是第一个点号后的部分，前面加上点号
-      
+      const extractedPlc = tagParts[0] // PLC名称是第一个点号前的部分
+      const extractedTag = '.' + tagParts.slice(1).join('.') // 标签路径是第一个点号后的部分，前面加上点号
+
       console.log(`解析服务器数据 - PLC: ${extractedPlc}, Tag: ${extractedTag}`)
-      
+
       // 查找对应的设备行
       const deviceResult = findDeviceRow(extractedPlc, extractedTag)
-      
+
       if (deviceResult) {
         const { row } = deviceResult
         const currentTime = new Date()
-        
+
         // 更新设备行数据
         row.value = data.value || 'N/A'
         row.lastUpdateTime = currentTime
@@ -1447,27 +1702,31 @@ const onSocketMessage = (event) => {
         row.quality = data.quality || null
         row.source = data.source || null
         row.serverTimestamp = data.ts || null
-        
+
         // 如果是首次收到数据，记录首次接收时间
         if (!row.hasData) {
           row.hasData = true
           row.timestamp = currentTime
         }
-        
+
         console.log(`✅ 已更新设备 ${row.plc}${row.tag} 的数据: ${row.value}`)
-        
+
         // 🚀 触发统计计算器更新（关键集成点）
         const deviceKey = `${extractedPlc}_${extractedTag}`
         statsCalculator.onDeviceDataChange(deviceKey)
       } else {
         // 如果找不到对应的设备行，输出警告（可能是配置文件中没有该设备）
-        console.warn(`⚠️  收到未配置的设备数据 - PLC: ${extractedPlc}, Tag: ${extractedTag}`)
+        console.warn(
+          `⚠️  收到未配置的设备数据 - PLC: ${extractedPlc}, Tag: ${extractedTag}`,
+        )
         console.warn(`完整服务器tag: ${data.tag}`)
       }
     } else {
-      console.error('❌ 服务器返回的数据格式异常，缺少tag字段或格式不正确:', data)
+      console.error(
+        '❌ 服务器返回的数据格式异常，缺少tag字段或格式不正确:',
+        data,
+      )
     }
-    
   } catch (error) {
     console.error('❌ 数据解析失败:', error)
     console.error('原始数据:', event.data)
@@ -1482,11 +1741,11 @@ const onSocketClose = (event) => {
   connectionStatus.value = 'disconnected'
   stopDurationTimer()
   tableLoading.value = false
-  
+
   ElNotification({
     title: '连接断开',
     message: 'WebSocket连接已断开',
-    type: 'warning'
+    type: 'warning',
   })
 }
 
@@ -1497,7 +1756,7 @@ const onSocketError = (error) => {
   console.error('WebSocket发生错误:', error)
   connectionStatus.value = 'disconnected'
   tableLoading.value = false
-  
+
   ElMessage.error('WebSocket连接发生错误')
 }
 
@@ -1509,12 +1768,12 @@ const sendDeviceSubscription = (param) => {
   if (socket.value && socket.value.readyState === WebSocket.OPEN) {
     // 只提取服务器需要的字段进行订阅
     const subscriptionRequest = {
-      id: param.id || "",
-      type: param.type || "advise", 
+      id: param.id || '',
+      type: param.type || 'advise',
       plc: param.plc,
-      tag: param.tag
+      tag: param.tag,
     }
-    
+
     const message = JSON.stringify(subscriptionRequest)
     socket.value.send(message)
     console.log('发送设备订阅(优化版):', message)
@@ -1528,12 +1787,12 @@ const startHeartbeat = () => {
   if (heartbeatTimer) {
     clearInterval(heartbeatTimer)
   }
-  
+
   heartbeatTimer = setInterval(() => {
     if (socket.value && socket.value.readyState === WebSocket.OPEN) {
       const heartbeatMsg = JSON.stringify({
-        type: "info",
-        info: "alive"
+        type: 'info',
+        info: 'alive',
       })
       socket.value.send(heartbeatMsg)
       heartbeatCount.value++
@@ -1551,7 +1810,7 @@ const startDurationTimer = () => {
   if (durationTimer) {
     clearInterval(durationTimer)
   }
-  
+
   durationTimer = setInterval(() => {
     if (connectionStartTime.value) {
       const duration = new Date() - connectionStartTime.value
@@ -1586,22 +1845,22 @@ const stopDurationTimer = () => {
 const calculateSkidCount = (factor, value, weight) => {
   const numValue = parseFloat(value)
   const weightNum = parseFloat(weight || 0)
-  
+
   // 数据值无效时返回0
   if (isNaN(numValue) || numValue <= 0) {
     return 0
   }
-  
+
   // 优先级最高：当"weight"=2时，雪橇数量=1
   if (weightNum === 2) {
     return 1
   }
-  
+
   // 优先级第二：当'数据值'<5999 且"weight"=1时，雪橇数量=1
   if (numValue < 5999 && weightNum === 1) {
     return 1
   }
-  
+
   // 处理factor对象格式
   if (factor && typeof factor === 'object') {
     if (numValue > 5999) {
@@ -1614,7 +1873,7 @@ const calculateSkidCount = (factor, value, weight) => {
       return isNaN(factorNorm) ? 0 : 1 * factorNorm
     }
   }
-  
+
   // 兼容旧格式：factor为数值的情况
   const factorNum = parseFloat(factor)
   return isNaN(factorNum) ? 0 : 1 * factorNum
@@ -1627,23 +1886,29 @@ const calculateSkidCount = (factor, value, weight) => {
  */
 const getValueColorType = (value) => {
   // 如果数据值为空、null、undefined 或 0，返回灰色
-  if (!value || value === null || value === undefined || value === 0 || value === '0') {
-    return 'info'  // 灰色
+  if (
+    !value ||
+    value === null ||
+    value === undefined ||
+    value === 0 ||
+    value === '0'
+  ) {
+    return 'info' // 灰色
   }
-  
+
   // 尝试将数据值转换为数字进行比较
   const numValue = parseFloat(value)
-  
+
   // 如果不能转换为数字，返回灰色
   if (isNaN(numValue)) {
-    return 'info'  // 灰色
+    return 'info' // 灰色
   }
-  
+
   // 根据数值大小判断颜色
   if (numValue > 5999) {
-    return 'warning'  // 黄色
+    return 'warning' // 黄色
   } else {
-    return 'primary'  // 蓝色
+    return 'primary' // 蓝色
   }
 }
 
@@ -1655,16 +1920,16 @@ const getValueColorType = (value) => {
 const showSkidConfigInfo = () => {
   ElMessageBox.alert(
     `常规雪橇堆垛配置：${normfactor.value}<br>Purple雪橇堆垛配置：${e5factor.value}<br>解跺机以满载计算`,
-    
+
     '雪橇堆垛配置信息',
     {
       confirmButtonText: '确定',
       type: 'info',
       dangerouslyUseHTMLString: true,
       customStyle: {
-        width: '400px'
-      }
-    }
+        width: '400px',
+      },
+    },
   )
 }
 
@@ -1701,7 +1966,7 @@ const formatTime = (timestamp) => {
     day: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit'
+    second: '2-digit',
   })
 }
 
@@ -1744,20 +2009,20 @@ const getQualityType = (quality) => {
   if (quality === null || quality === undefined) {
     return 'info'
   }
-  
+
   // 根据OPC质量值判断：192通常表示好质量，其他值可能表示问题
   switch (quality) {
     case 192:
-      return 'success'  // 好质量
+      return 'success' // 好质量
     case 0:
-      return 'danger'   // 坏质量
+      return 'danger' // 坏质量
     default:
       if (quality >= 128) {
-        return 'success'  // 好质量范围
+        return 'success' // 好质量范围
       } else if (quality >= 64) {
-        return 'warning'  // 不确定质量
+        return 'warning' // 不确定质量
       } else {
-        return 'danger'   // 坏质量
+        return 'danger' // 坏质量
       }
   }
 }
@@ -1770,7 +2035,7 @@ const formatDuration = (milliseconds) => {
   const hours = Math.floor(seconds / 3600)
   const minutes = Math.floor((seconds % 3600) / 60)
   const secs = seconds % 60
-  
+
   return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
 }
 
@@ -1779,7 +2044,7 @@ const formatDuration = (milliseconds) => {
  * 重置所有设备行的数据状态，但保持表格结构和配置字段
  */
 const clearData = () => {
-  deviceData.value.forEach(row => {
+  deviceData.value.forEach((row) => {
     row.value = null
     row.connectionStatus = 'waiting'
     row.lastUpdateTime = null
@@ -1792,10 +2057,10 @@ const clearData = () => {
     // 注意：不重置area和sequence，因为它们是配置字段，不是数据字段
   })
   messageCount.value = 0
-  
+
   // 🚀 触发统计重新计算
   statsCalculator.forceCalculation()
-  
+
   ElMessage.success('数据已清空，设备状态已重置')
 }
 
@@ -1834,12 +2099,14 @@ const handleKeydown = (event) => {
  */
 const toggleUIVisibility = () => {
   const prevPanel = showControlPanel.value
-  
+
   showControlPanel.value = !showControlPanel.value
-  
+
   console.log(`🔄 UI切换完成:`)
-  console.log(`  控制面板: ${prevPanel ? '显示' : '隐藏'} → ${showControlPanel.value ? '显示' : '隐藏'}`)
-  
+  console.log(
+    `  控制面板: ${prevPanel ? '显示' : '隐藏'} → ${showControlPanel.value ? '显示' : '隐藏'}`,
+  )
+
   ElMessage.info(`UI切换: ${showControlPanel.value ? '显示' : '隐藏'}详细面板`)
 }
 
@@ -1848,8 +2115,10 @@ const toggleUIVisibility = () => {
  */
 const toggleThumbnailPanel = () => {
   showThumbnailPanel.value = !showThumbnailPanel.value
-  
-  console.log(`🔄 缩略图面板切换: ${showThumbnailPanel.value ? '显示' : '隐藏'}`)
+
+  console.log(
+    `🔄 缩略图面板切换: ${showThumbnailPanel.value ? '显示' : '隐藏'}`,
+  )
   ElMessage.info(`概览: ${showThumbnailPanel.value ? '显示' : '隐藏'}`)
 }
 
@@ -1859,7 +2128,7 @@ const toggleThumbnailPanel = () => {
  */
 const scrollToArea = (areaNumber) => {
   console.log(`🎯 点击缩略图Area${areaNumber}，开始定位到对应区域`)
-  
+
   // 智能模式检测和自动切换提示
   if (showControlPanel.value) {
     ElMessageBox.confirm(
@@ -1869,24 +2138,26 @@ const scrollToArea = (areaNumber) => {
         confirmButtonText: '立即切换',
         cancelButtonText: '取消',
         type: 'info',
-        center: true
-      }
-    ).then(() => {
-      // 用户确认切换模式
-      toggleUIVisibility()
-      
-      // 等待界面切换完成后再定位
-      nextTick(() => {
-        setTimeout(() => {
-          performAreaScroll(areaNumber)
-        }, 300) // 等待切换动画完成
+        center: true,
+      },
+    )
+      .then(() => {
+        // 用户确认切换模式
+        toggleUIVisibility()
+
+        // 等待界面切换完成后再定位
+        nextTick(() => {
+          setTimeout(() => {
+            performAreaScroll(areaNumber)
+          }, 300) // 等待切换动画完成
+        })
       })
-    }).catch(() => {
-      console.log('用户取消切换模式')
-    })
+      .catch(() => {
+        console.log('用户取消切换模式')
+      })
     return
   }
-  
+
   // 直接执行定位
   performAreaScroll(areaNumber)
 }
@@ -1900,69 +2171,79 @@ const performAreaScroll = (areaNumber) => {
     // 查找目标区域元素
     const targetAreaSelector = `.area${areaNumber}`
     const targetElement = document.querySelector(targetAreaSelector)
-    
+
     if (!targetElement) {
       console.warn(`⚠️ 未找到Area${areaNumber}对应的DOM元素`)
       ElMessage.warning(`未找到Area${areaNumber}区域，可能该区域暂无数据`)
       return
     }
-    
+
     // 检查区域是否有设备数据
     const deviceCount = getAreaDevices(areaNumber).length
     if (deviceCount === 0) {
       ElMessage.info(`Area${areaNumber}区域暂无设备数据，已为您定位到该区域`)
     }
-    
+
     // 添加临时高亮类，用于视觉反馈
     targetElement.classList.add('area-highlight-flash')
-    
+
     // 查找滚动容器
     const scrollContainer = document.querySelector('.unified-scroll-container')
-    
+
     if (scrollContainer) {
       // 计算目标元素在滚动容器中的位置
       const containerRect = scrollContainer.getBoundingClientRect()
       const targetRect = targetElement.getBoundingClientRect()
-      
+
       // 智能计算滚动偏移量
       const scrollOffset = Math.min(80, containerRect.height * 0.1) // 动态偏移量，不超过容器高度的10%
-      const scrollTop = targetRect.top - containerRect.top + scrollContainer.scrollTop - scrollOffset
-      
+      const scrollTop =
+        targetRect.top -
+        containerRect.top +
+        scrollContainer.scrollTop -
+        scrollOffset
+
       // 平滑滚动到目标位置
       scrollContainer.scrollTo({
         top: Math.max(0, scrollTop), // 确保不为负数
-        behavior: 'smooth'
+        behavior: 'smooth',
       })
-      
-      console.log(`✅ 成功定位到Area${areaNumber}，设备数量: ${deviceCount}，滚动偏移: ${scrollTop}px`)
-      
+
+      console.log(
+        `✅ 成功定位到Area${areaNumber}，设备数量: ${deviceCount}，滚动偏移: ${scrollTop}px`,
+      )
+
       // 延迟显示成功消息，确保滚动开始后再提示
       setTimeout(() => {
-        ElMessage.success(`📍 已定位到Area${areaNumber}区域 (${deviceCount}台设备)`)
+        ElMessage.success(
+          `📍 已定位到Area${areaNumber}区域 (${deviceCount}台设备)`,
+        )
       }, 100)
-      
     } else {
       // 备用方案：使用原生scrollIntoView
       console.log('🔄 使用备用定位方案(scrollIntoView)')
       targetElement.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
-        inline: 'nearest'
+        inline: 'nearest',
       })
-      
-      ElMessage.success(`📍 已定位到Area${areaNumber}区域 (${deviceCount}台设备)`)
+
+      ElMessage.success(
+        `📍 已定位到Area${areaNumber}区域 (${deviceCount}台设备)`,
+      )
     }
-    
+
     // 2.5秒后移除高亮效果
     setTimeout(() => {
       if (targetElement.classList.contains('area-highlight-flash')) {
         targetElement.classList.remove('area-highlight-flash')
       }
     }, 2500)
-    
+
     // 统计功能使用情况
-    console.log(`📊 缩略图定位功能使用统计 - Area${areaNumber}, 设备数: ${deviceCount}, 时间: ${new Date().toLocaleTimeString()}`)
-    
+    console.log(
+      `📊 缩略图定位功能使用统计 - Area${areaNumber}, 设备数: ${deviceCount}, 时间: ${new Date().toLocaleTimeString()}`,
+    )
   } catch (error) {
     console.error(`❌ 定位Area${areaNumber}时发生错误:`, error)
     ElMessage.error(`定位失败，请检查页面状态后重试`)
@@ -1988,17 +2269,17 @@ onMounted(() => {
   console.log('WebSocket数据采集演示系统已加载')
   // 初始化设备数据表格
   initializeDeviceTable()
-  
+
   // 初始化8区域数据分组
   groupDevicesByArea()
-  
+
   // 🚀 初始化统计计算器（执行首次计算）
   console.log('🔄 初始化统计计算器...')
   statsCalculator.forceCalculation()
-  
+
   // 添加全局快捷键监听
   document.addEventListener('keydown', handleKeydown)
-  
+
   // 自动连接WebSocket服务器
   setTimeout(() => {
     console.log('正在自动连接WebSocket服务器...')
@@ -2017,7 +2298,7 @@ onUnmounted(() => {
   if (durationTimer) {
     clearInterval(durationTimer)
   }
-  
+
   // 移除快捷键监听
   document.removeEventListener('keydown', handleKeydown)
 })
@@ -2107,7 +2388,9 @@ onUnmounted(() => {
 
 .control-panel {
   background: transparent;
-  transition: width 0.3s ease, opacity 0.3s ease;
+  transition:
+    width 0.3s ease,
+    opacity 0.3s ease;
   overflow: hidden;
 }
 
@@ -2147,7 +2430,7 @@ onUnmounted(() => {
 
 .card-header .el-icon {
   margin-right: 8px;
-  color: #409EFF;
+  color: #409eff;
 }
 
 .header-actions {
@@ -2336,8 +2619,12 @@ onUnmounted(() => {
 }
 
 @keyframes highlight-fade {
-  0% { background-color: #c8e6c9; }
-  100% { background-color: transparent; }
+  0% {
+    background-color: #c8e6c9;
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 /* ==================== 表格字体增大样式 ==================== */
@@ -2539,7 +2826,7 @@ onUnmounted(() => {
   .dashboard-row .el-col {
     margin-bottom: 0;
   }
-  
+
   .data-dashboard {
     padding: 0 8px;
   }
@@ -2550,44 +2837,44 @@ onUnmounted(() => {
   .main-container {
     padding: 12px;
   }
-  
+
   .control-panel {
     width: 280px !important;
   }
-  
+
   .dashboard-row {
     margin: 0 -8px;
   }
-  
+
   .dashboard-card {
     height: 90px;
   }
-  
+
   .dashboard-value {
     font-size: 20px;
   }
-  
+
   .system-title {
     font-size: 20px;
   }
-  
+
   .el-table {
     font-size: 11px;
   }
-  
+
   /* 平板设备表格容器优化 - 使用flex布局 */
   /* .table-wrapper 样式已移至全局定义，无需平板专用样式 */
-  
+
   .larger-table-font .el-table__header th {
     font-size: 16px !important;
     padding: 10px 4px !important;
   }
-  
+
   .larger-table-font .el-table__body td {
     font-size: 14px !important;
     padding: 10px 4px !important;
   }
-  
+
   .larger-table-font .el-tag {
     font-size: 12px !important;
     height: 24px !important;
@@ -2602,7 +2889,7 @@ onUnmounted(() => {
     padding: 8px;
     gap: 12px;
   }
-  
+
   .control-panel {
     width: 100% !important;
     position: fixed;
@@ -2615,150 +2902,150 @@ onUnmounted(() => {
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
     padding: 0 8px;
   }
-  
+
   .system-title {
     font-size: 16px;
   }
-  
+
   .title-icon {
     font-size: 20px;
     margin-right: 8px;
   }
-  
+
   .header-content {
     flex-direction: row;
     justify-content: space-between;
     padding: 0 12px;
   }
-  
+
   .header-buttons {
     gap: 8px;
   }
-  
+
   .header-button {
     height: 28px !important;
     padding: 0 10px !important;
     font-size: 11px !important;
   }
-  
+
   .header-button .el-icon {
     font-size: 12px;
   }
-  
+
   .connection-status {
     font-size: 12px;
   }
-  
+
   /* 数据看板响应式 */
   .dashboard-row {
     margin: 0 -6px;
   }
-  
+
   .dashboard-row .el-col {
     margin-bottom: 12px;
   }
-  
+
   .dashboard-card {
     height: 80px;
   }
-  
+
   .dashboard-item {
     padding: 6px;
   }
-  
+
   .dashboard-icon {
     margin-right: 8px;
     padding: 6px;
     transform: scale(0.6); /* 缩小图标 */
   }
-  
+
   .dashboard-label {
     font-size: 11px;
   }
-  
+
   .dashboard-value {
     font-size: 18px;
   }
-  
+
   .dashboard-desc {
     font-size: 10px;
   }
-  
+
   /* 表格响应式 */
   .el-table {
     font-size: 10px;
   }
-  
+
   .el-table .el-table__cell {
     padding: 6px 3px;
   }
-  
+
   .data-display {
     margin-top: 120px; /* 为固定控制面板留出空间 */
   }
-  
+
   /* 手机设备表格容器优化 - 使用flex布局 */
   .table-wrapper {
     border: none;
     border-radius: 6px;
   }
-  
+
   /* 在较小的手机屏幕上隐藏图标并优化布局 */
   @media (max-width: 900px) {
     .dashboard-icon {
       display: none; /* 完全隐藏图标 */
     }
-    
+
     .dashboard-content {
       text-align: center;
       align-items: center; /* 内容居中对齐 */
       padding: 0 4px; /* 减少内边距 */
     }
-    
+
     .dashboard-card {
       height: 75px; /* 减小卡片高度 */
     }
-    
+
     .dashboard-label {
       margin-bottom: 4px; /* 减少标签下方间距 */
     }
-    
+
     .dashboard-value {
       margin: 2px 0; /* 减少数值上下间距 */
     }
-    
+
     .dashboard-desc {
       margin-top: 2px; /* 减少描述上方间距 */
     }
   }
-  
+
   .larger-table-font .el-table__header th {
     font-size: 12px !important;
     padding: 8px 2px !important;
   }
-  
+
   .larger-table-font .el-table__body td {
     font-size: 11px !important;
     padding: 8px 2px !important;
   }
-  
+
   .larger-table-font .el-tag {
     font-size: 10px !important;
     height: 20px !important;
     line-height: 20px !important;
     padding: 0 4px !important;
   }
-  
+
   .larger-table-font .el-table__row {
     height: 40px !important;
   }
-  
+
   /* 手机端表格最小宽度调整 */
   .el-table .el-table__body table,
   .el-table .el-table__header table {
     min-width: 1200px; /* 在手机端减少最小宽度 */
   }
-  
+
   /* 手机端表格列宽度自适应优化 */
   .el-table .el-table__cell {
     padding: 6px 2px !important;
@@ -2772,83 +3059,82 @@ onUnmounted(() => {
   .system-title {
     font-size: 14px;
   }
-  
+
   .header-content {
     padding: 0 8px;
   }
-  
+
   .header-buttons {
     gap: 6px;
   }
-  
+
   .header-button {
     height: 24px !important;
     padding: 0 8px !important;
     font-size: 10px !important;
   }
-  
+
   .header-button .el-icon {
     font-size: 10px;
   }
-  
+
   .dashboard-row .el-col {
     padding: 0 4px;
   }
-  
+
   .dashboard-card {
     height: 70px;
   }
-  
+
   .dashboard-value {
     font-size: 16px;
   }
-  
+
   .dashboard-label {
     font-size: 10px;
   }
-  
+
   .el-table {
     font-size: 9px;
   }
-  
+
   .main-container {
     padding: 6px;
   }
-  
+
   /* 小屏设备表格容器优化 - 使用flex布局 */
   .table-wrapper {
     border: none;
     border-radius: 4px;
   }
-  
+
   .larger-table-font .el-table__header th {
     font-size: 10px !important;
     padding: 6px 1px !important;
   }
-  
+
   .larger-table-font .el-table__body td {
     font-size: 9px !important;
     padding: 6px 1px !important;
   }
-  
+
   .larger-table-font .el-tag {
     font-size: 8px !important;
     height: 18px !important;
     line-height: 18px !important;
     padding: 0 3px !important;
   }
-  
+
   .larger-table-font .el-table__row {
     height: 35px !important;
   }
-  
+
   /* 小屏设备表格最小宽度进一步调整 */
   .el-table .el-table__body table,
   .el-table .el-table__header table {
     min-width: 1000px; /* 在小屏设备上进一步减少最小宽度 */
   }
 }
-
 
 /* ==================== 统一滚动容器样式 ==================== */
 
@@ -2887,7 +3173,6 @@ onUnmounted(() => {
   padding: 0;
 }
 
-
 .areas-title {
   text-align: center;
   color: #303133;
@@ -2895,7 +3180,7 @@ onUnmounted(() => {
   font-weight: 600;
   margin-bottom: 12px; /* 减少底部边距 */
   padding: 10px 0; /* 减少内边距 */
-  border-bottom: 2px solid #409EFF;
+  border-bottom: 2px solid #409eff;
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -2914,59 +3199,59 @@ onUnmounted(() => {
 }
 
 /* 第一行：area0 居中 */
-.area0 { 
-  grid-column: 2; 
-  grid-row: 1; 
+.area0 {
+  grid-column: 2;
+  grid-row: 1;
   width: 100%;
   min-width: 0;
 }
 
 /* 第二行：area1, area2 */
-.area1 { 
-  grid-column: 1; 
-  grid-row: 2; 
+.area1 {
+  grid-column: 1;
+  grid-row: 2;
   width: 100%;
   min-width: 0;
 }
-.area2 { 
-  grid-column: 2; 
-  grid-row: 2; 
+.area2 {
+  grid-column: 2;
+  grid-row: 2;
   width: 100%;
   min-width: 0;
 }
 
 /* 第三行：area3 居中 */
-.area3 { 
-  grid-column: 2; 
-  grid-row: 3; 
+.area3 {
+  grid-column: 2;
+  grid-row: 3;
   width: 100%;
   min-width: 0;
 }
 
 /* 第四行：area4, area5, area6 */
-.area4 { 
-  grid-column: 1; 
-  grid-row: 4; 
+.area4 {
+  grid-column: 1;
+  grid-row: 4;
   width: 100%;
   min-width: 0;
 }
-.area5 { 
-  grid-column: 2; 
-  grid-row: 4; 
+.area5 {
+  grid-column: 2;
+  grid-row: 4;
   width: 100%;
   min-width: 0;
 }
-.area6 { 
-  grid-column: 3; 
-  grid-row: 4; 
+.area6 {
+  grid-column: 3;
+  grid-row: 4;
   width: 100%;
   min-width: 0;
 }
 
 /* 第五行：area7 居中 */
-.area7 { 
-  grid-column: 2; 
-  grid-row: 5; 
+.area7 {
+  grid-column: 2;
+  grid-row: 5;
   width: 100%;
   min-width: 0;
 }
@@ -2978,7 +3263,9 @@ onUnmounted(() => {
   padding: 12px;
   height: auto;
   width: 100%;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
   border: 1px solid #e4e7ed;
   display: flex;
   flex-direction: column;
@@ -3033,7 +3320,7 @@ onUnmounted(() => {
 }
 
 .normal-stats {
-  background: linear-gradient(135deg, #3B82F6, #2563EB) !important;
+  background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
   border: none !important;
   font-weight: 600;
   box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
@@ -3060,7 +3347,6 @@ onUnmounted(() => {
   min-width: 0; /* 重要：允许flex收缩 */
   overflow: hidden; /* 防止溢出 */
 }
-
 
 /* ==================== 正常模式表格容器样式 ==================== */
 
@@ -3109,7 +3395,7 @@ onUnmounted(() => {
 }
 
 .area-badge {
-  background: #409EFF;
+  background: #409eff;
   color: white;
   padding: 3px 7px;
   border-radius: 4px;
@@ -3354,14 +3640,31 @@ onUnmounted(() => {
 }
 
 /* 区域特色样式 */
-.area0 .area-badge { background: #6C5CE7; }
-.area1 .area-badge { background: #FF6B6B; }
-.area2 .area-badge { background: #4ECDC4; }
-.area3 .area-badge { background: #45B7D1; }
-.area4 .area-badge { background: #96CEB4; }
-.area5 .area-badge { background: #FFEAA7; color: #333; }
-.area6 .area-badge { background: #DDA0DD; }
-.area7 .area-badge { background: #98D8C8; }
+.area0 .area-badge {
+  background: #6c5ce7;
+}
+.area1 .area-badge {
+  background: #ff6b6b;
+}
+.area2 .area-badge {
+  background: #4ecdc4;
+}
+.area3 .area-badge {
+  background: #45b7d1;
+}
+.area4 .area-badge {
+  background: #96ceb4;
+}
+.area5 .area-badge {
+  background: #ffeaa7;
+  color: #333;
+}
+.area6 .area-badge {
+  background: #dda0dd;
+}
+.area7 .area-badge {
+  background: #98d8c8;
+}
 
 /* ==================== 缩略图点击定位高亮效果 ==================== */
 
@@ -3379,22 +3682,30 @@ onUnmounted(() => {
     background-color: inherit;
   }
   15% {
-    box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.4), 0 0 20px 5px rgba(139, 92, 246, 0.3);
+    box-shadow:
+      0 0 0 5px rgba(139, 92, 246, 0.4),
+      0 0 20px 5px rgba(139, 92, 246, 0.3);
     transform: scale(1.02);
     background-color: rgba(139, 92, 246, 0.05);
   }
   30% {
-    box-shadow: 0 0 0 8px rgba(139, 92, 246, 0.2), 0 0 30px 10px rgba(139, 92, 246, 0.2);
+    box-shadow:
+      0 0 0 8px rgba(139, 92, 246, 0.2),
+      0 0 30px 10px rgba(139, 92, 246, 0.2);
     transform: scale(1.01);
     background-color: rgba(139, 92, 246, 0.03);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(139, 92, 246, 0.1), 0 0 40px 15px rgba(139, 92, 246, 0.1);
+    box-shadow:
+      0 0 0 10px rgba(139, 92, 246, 0.1),
+      0 0 40px 15px rgba(139, 92, 246, 0.1);
     transform: scale(1);
     background-color: rgba(139, 92, 246, 0.02);
   }
   75% {
-    box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.05), 0 0 20px 8px rgba(139, 92, 246, 0.05);
+    box-shadow:
+      0 0 0 5px rgba(139, 92, 246, 0.05),
+      0 0 20px 8px rgba(139, 92, 246, 0.05);
     transform: scale(1);
     background-color: rgba(139, 92, 246, 0.01);
   }
@@ -3414,7 +3725,7 @@ onUnmounted(() => {
 .area-thumbnail-card:hover {
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  border-color: #8B5CF6;
+  border-color: #8b5cf6;
   background: linear-gradient(135deg, #f8f9fa 0%, #f3f0ff 100%);
 }
 
@@ -3424,7 +3735,7 @@ onUnmounted(() => {
   .area-highlight-flash {
     animation: area-flash-highlight-mobile 1.5s ease-in-out;
   }
-  
+
   @keyframes area-flash-highlight-mobile {
     0% {
       box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.8);
@@ -3432,17 +3743,23 @@ onUnmounted(() => {
       background-color: inherit;
     }
     20% {
-      box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.5), 0 0 15px 3px rgba(139, 92, 246, 0.4);
+      box-shadow:
+        0 0 0 5px rgba(139, 92, 246, 0.5),
+        0 0 15px 3px rgba(139, 92, 246, 0.4);
       transform: scale(1.01);
       background-color: rgba(139, 92, 246, 0.08);
     }
     40% {
-      box-shadow: 0 0 0 8px rgba(139, 92, 246, 0.3), 0 0 20px 5px rgba(139, 92, 246, 0.25);
+      box-shadow:
+        0 0 0 8px rgba(139, 92, 246, 0.3),
+        0 0 20px 5px rgba(139, 92, 246, 0.25);
       transform: scale(1.005);
       background-color: rgba(139, 92, 246, 0.05);
     }
     60% {
-      box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.2), 0 0 15px 4px rgba(139, 92, 246, 0.15);
+      box-shadow:
+        0 0 0 6px rgba(139, 92, 246, 0.2),
+        0 0 15px 4px rgba(139, 92, 246, 0.15);
       transform: scale(1);
       background-color: rgba(139, 92, 246, 0.03);
     }
@@ -3452,7 +3769,7 @@ onUnmounted(() => {
       background-color: inherit;
     }
   }
-  
+
   /* 移动端缩略图点击区域适配 */
   .area-thumbnail-card {
     min-height: 70px;
@@ -3460,7 +3777,7 @@ onUnmounted(() => {
     cursor: pointer;
     -webkit-tap-highlight-color: rgba(139, 92, 246, 0.1);
   }
-  
+
   .area-thumbnail-card:active {
     transform: translateY(0) scale(0.96);
     background-color: rgba(139, 92, 246, 0.1);
@@ -3475,11 +3792,15 @@ onUnmounted(() => {
       background-color: inherit;
     }
     25% {
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.6), 0 0 10px 2px rgba(139, 92, 246, 0.5);
+      box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.6),
+        0 0 10px 2px rgba(139, 92, 246, 0.5);
       background-color: rgba(139, 92, 246, 0.1);
     }
     50% {
-      box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.4), 0 0 15px 3px rgba(139, 92, 246, 0.3);
+      box-shadow:
+        0 0 0 5px rgba(139, 92, 246, 0.4),
+        0 0 15px 3px rgba(139, 92, 246, 0.3);
       background-color: rgba(139, 92, 246, 0.06);
     }
     100% {
@@ -3487,7 +3808,7 @@ onUnmounted(() => {
       background-color: inherit;
     }
   }
-  
+
   .area-thumbnail-card {
     min-height: 65px;
     padding: 10px;
@@ -3500,35 +3821,86 @@ onUnmounted(() => {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto auto auto auto auto;
   }
-  
+
   /* 平板布局：2列排列 */
-  .area0 { grid-column: 1 / 3; grid-row: 1; max-width: 50%; margin: 0 auto; }
-  .area1 { grid-column: 1; grid-row: 2; }
-  .area2 { grid-column: 2; grid-row: 2; }
-  .area3 { grid-column: 1; grid-row: 3; }
-  .area4 { grid-column: 2; grid-row: 3; }
-  .area5 { grid-column: 1; grid-row: 4; }
-  .area6 { grid-column: 2; grid-row: 4; }
-  .area7 { grid-column: 1 / 3; grid-row: 5; max-width: 50%; margin: 0 auto; }
+  .area0 {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    max-width: 50%;
+    margin: 0 auto;
+  }
+  .area1 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .area2 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .area3 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .area4 {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .area5 {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .area6 {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .area7 {
+    grid-column: 1 / 3;
+    grid-row: 5;
+    max-width: 50%;
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 768px) {
   .areas-grid {
     grid-template-columns: 1fr;
   }
-  
-  .area0, .area1, .area2, .area3, .area4, .area5, .area6, .area7 {
+
+  .area0,
+  .area1,
+  .area2,
+  .area3,
+  .area4,
+  .area5,
+  .area6,
+  .area7 {
     grid-column: 1;
   }
-  
-  .area0 { grid-row: 1; }
-  .area1 { grid-row: 2; }
-  .area2 { grid-row: 3; }
-  .area3 { grid-row: 4; }
-  .area4 { grid-row: 5; }
-  .area5 { grid-row: 6; }
-  .area6 { grid-row: 7; }
-  .area7 { grid-row: 8; }
+
+  .area0 {
+    grid-row: 1;
+  }
+  .area1 {
+    grid-row: 2;
+  }
+  .area2 {
+    grid-row: 3;
+  }
+  .area3 {
+    grid-row: 4;
+  }
+  .area4 {
+    grid-row: 5;
+  }
+  .area5 {
+    grid-row: 6;
+  }
+  .area6 {
+    grid-row: 7;
+  }
+  .area7 {
+    grid-row: 8;
+  }
 }
 
 @media (max-width: 768px) {
@@ -3537,115 +3909,114 @@ onUnmounted(() => {
     padding: 6px;
     margin: 8px 0; /* 减少外边距 */
   }
-  
+
   .areas-grid-layout {
     padding: 0 4px;
   }
-  
+
   .areas-grid {
     gap: 4px;
   }
-  
+
   .areas-title {
     font-size: 16px;
     margin-bottom: 16px;
   }
-  
+
   .area-card {
     padding: 12px;
     min-height: auto;
   }
-  
+
   .area-title {
     font-size: 14px;
   }
-  
+
   /* 响应式统计信息样式 */
   .area-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
-  
+
   .area-header-right {
     width: 100%;
     justify-content: flex-start;
   }
-  
+
   .area-stats {
     gap: 4px;
     flex-wrap: wrap;
   }
-  
+
   .stats-label {
     font-size: 10px;
   }
-  
+
   .area-stats .el-tag {
     font-size: 11px;
     padding: 2px 8px;
     min-width: 30px;
   }
-  
+
   .area-mini-table {
     font-size: 10px;
   }
-  
+
   .area-mini-table :deep(.el-table__header th.el-table__cell),
   .area-mini-table :deep(.el-table__body td.el-table__cell) {
     padding: 3px 2px;
     font-size: 10px;
   }
-  
+
   /* 8区域表格移动端自适应布局优化 - 4列弹性布局 */
   .area-mini-table {
     table-layout: auto !important;
   }
-  
-  
+
   /* 移动端表格优化：确保表格宽度充分利用容器空间 */
   .area-mini-table :deep(.el-table) {
     width: 100% !important;
   }
-  
+
   /* 移动端列宽自适应分配 */
   .area-mini-table :deep(.el-table__header th),
-  .area-mini-table :deep(.el-table__body td) { 
+  .area-mini-table :deep(.el-table__body td) {
     padding: 6px 3px !important;
     font-size: 10px !important;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  
+
   /* 移动端列宽比例分配 - 取消min-width限制，实现完全响应式 */
   .area-mini-table :deep(.el-table__header th:nth-child(1)),
-  .area-mini-table :deep(.el-table__body td:nth-child(1)) { 
-    width: 20% !important; 
-  }  /* PLC设备 */
-  
-  .area-mini-table :deep(.el-table__header th:nth-child(2)), 
-  .area-mini-table :deep(.el-table__body td:nth-child(2)) { 
+  .area-mini-table :deep(.el-table__body td:nth-child(1)) {
+    width: 20% !important;
+  } /* PLC设备 */
+
+  .area-mini-table :deep(.el-table__header th:nth-child(2)),
+  .area-mini-table :deep(.el-table__body td:nth-child(2)) {
     width: 30% !important;
-  }  /* 滚床编号 */
-  
+  } /* 滚床编号 */
+
   .area-mini-table :deep(.el-table__header th:nth-child(3)),
-  .area-mini-table :deep(.el-table__body td:nth-child(3)) { 
+  .area-mini-table :deep(.el-table__body td:nth-child(3)) {
     width: 30% !important;
-  }  /* 数据值 */
-  
+  } /* 数据值 */
+
   .area-mini-table :deep(.el-table__header th:nth-child(4)),
-  .area-mini-table :deep(.el-table__body td:nth-child(4)) { 
-    width: 20% !important; 
-  }  /* 雪橇数量 */
-  
+  .area-mini-table :deep(.el-table__body td:nth-child(4)) {
+    width: 20% !important;
+  } /* 雪橇数量 */
+
   .data-value-cell .el-tag,
   .skid-count-cell .el-tag,
   .update-time-cell .el-tag {
     font-size: 8px;
     padding: 1px 4px;
   }
-  
+
   .status-indicator {
     font-size: 8px;
     padding: 1px 4px;
@@ -3662,29 +4033,29 @@ onUnmounted(() => {
   .area-mini-table :deep(.el-table__body td:nth-child(1)) {
     display: none !important;
   }
-  
+
   /* 重新分配剩余3列宽度：滚床编号(35%) + 数据值(35%) + 雪橇数量(30%) */
-  .area-mini-table :deep(.el-table__header th:nth-child(2)), 
-  .area-mini-table :deep(.el-table__body td:nth-child(2)) { 
+  .area-mini-table :deep(.el-table__header th:nth-child(2)),
+  .area-mini-table :deep(.el-table__body td:nth-child(2)) {
     width: 35% !important;
-  }  /* 滚床编号 */
-  
+  } /* 滚床编号 */
+
   .area-mini-table :deep(.el-table__header th:nth-child(3)),
-  .area-mini-table :deep(.el-table__body td:nth-child(3)) { 
+  .area-mini-table :deep(.el-table__body td:nth-child(3)) {
     width: 35% !important;
-  }  /* 数据值 */
-  
+  } /* 数据值 */
+
   .area-mini-table :deep(.el-table__header th:nth-child(4)),
-  .area-mini-table :deep(.el-table__body td:nth-child(4)) { 
-    width: 30% !important; 
-  }  /* 雪橇数量 */
-  
+  .area-mini-table :deep(.el-table__body td:nth-child(4)) {
+    width: 30% !important;
+  } /* 雪橇数量 */
+
   /* 优化表格在小屏幕下的显示效果 */
   .area-mini-table :deep(.el-table__cell) {
     padding: 4px 2px !important;
     font-size: 10px !important;
   }
-  
+
   .area-mini-table :deep(.el-tag) {
     font-size: 9px !important;
     padding: 1px 3px !important;
@@ -3702,30 +4073,30 @@ onUnmounted(() => {
     font-size: 14px;
     padding: 8px 0;
   }
-  
+
   .area-card {
     padding: 8px;
     min-height: auto;
   }
-  
+
   .area-title {
     font-size: 12px;
   }
-  
+
   /* 手机端主表格优化 */
   .unified-scroll-container .main-data-table {
     margin-top: 15px;
   }
-  
+
   .area-badge {
     font-size: 10px;
     padding: 2px 6px;
   }
-  
+
   .area-mini-table {
     font-size: 10px;
   }
-  
+
   .area-mini-table :deep(.el-table__header th.el-table__cell),
   .area-mini-table :deep(.el-table__body td.el-table__cell) {
     padding: 3px;
@@ -3816,7 +4187,7 @@ onUnmounted(() => {
   padding: 12px;
   background: #f8f9fa;
   border-radius: 8px;
-  border-left: 4px solid #409EFF;
+  border-left: 4px solid #409eff;
 }
 
 .diagram-description p {
@@ -3965,7 +4336,12 @@ onUnmounted(() => {
 }
 
 /* 确保按钮在Element Plus卡片头部中可见 - 使用最高优先级 */
-.thumbnail-panel .thumbnail-card-container .el-card__header .thumbnail-header .thumbnail-header-right .thumbnail-hide-btn {
+.thumbnail-panel
+  .thumbnail-card-container
+  .el-card__header
+  .thumbnail-header
+  .thumbnail-header-right
+  .thumbnail-hide-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -3991,13 +4367,24 @@ onUnmounted(() => {
   transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 }
 
-.thumbnail-panel .thumbnail-card-container .el-card__header .thumbnail-header .thumbnail-header-right .thumbnail-hide-btn:hover {
+.thumbnail-panel
+  .thumbnail-card-container
+  .el-card__header
+  .thumbnail-header
+  .thumbnail-header-right
+  .thumbnail-hide-btn:hover {
   background: #66b1ff !important;
   border-color: #66b1ff !important;
   color: white !important;
 }
 
-.thumbnail-panel .thumbnail-card-container .el-card__header .thumbnail-header .thumbnail-header-right .thumbnail-hide-btn .el-icon {
+.thumbnail-panel
+  .thumbnail-card-container
+  .el-card__header
+  .thumbnail-header
+  .thumbnail-header-right
+  .thumbnail-hide-btn
+  .el-icon {
   font-size: 12px !important;
   margin-right: 4px !important;
   color: white !important;
@@ -4009,7 +4396,9 @@ onUnmounted(() => {
   flex-direction: column;
   gap: 12px;
   height: 100%;
-  max-height: calc(100vh - 200px); /* 充分利用空间，为头部、底部按钮、边距预留最小必要空间 */
+  max-height: calc(
+    100vh - 200px
+  ); /* 充分利用空间，为头部、底部按钮、边距预留最小必要空间 */
   overflow-y: auto; /* 启用垂直滚动条 */
   overflow-x: hidden; /* 禁用水平滚动条 */
   padding-right: 4px; /* 为滚动条预留空间 */
@@ -4093,7 +4482,7 @@ onUnmounted(() => {
 }
 
 .thumbnail-area-badge {
-  background: #409EFF;
+  background: #409eff;
   color: white;
   padding: 3px 6px;
   border-radius: 6px;
@@ -4150,7 +4539,7 @@ onUnmounted(() => {
 }
 
 .normal-stat {
-  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
   box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
 }
 
@@ -4160,14 +4549,31 @@ onUnmounted(() => {
 }
 
 /* 不同区域的特色颜色 */
-.area-thumbnail-0 .thumbnail-area-badge { background: #6C5CE7; }
-.area-thumbnail-1 .thumbnail-area-badge { background: #FF6B6B; }
-.area-thumbnail-2 .thumbnail-area-badge { background: #4ECDC4; }
-.area-thumbnail-3 .thumbnail-area-badge { background: #45B7D1; }
-.area-thumbnail-4 .thumbnail-area-badge { background: #96CEB4; }
-.area-thumbnail-5 .thumbnail-area-badge { background: #FFEAA7; color: #333; }
-.area-thumbnail-6 .thumbnail-area-badge { background: #DDA0DD; }
-.area-thumbnail-7 .thumbnail-area-badge { background: #98D8C8; }
+.area-thumbnail-0 .thumbnail-area-badge {
+  background: #6c5ce7;
+}
+.area-thumbnail-1 .thumbnail-area-badge {
+  background: #ff6b6b;
+}
+.area-thumbnail-2 .thumbnail-area-badge {
+  background: #4ecdc4;
+}
+.area-thumbnail-3 .thumbnail-area-badge {
+  background: #45b7d1;
+}
+.area-thumbnail-4 .thumbnail-area-badge {
+  background: #96ceb4;
+}
+.area-thumbnail-5 .thumbnail-area-badge {
+  background: #ffeaa7;
+  color: #333;
+}
+.area-thumbnail-6 .thumbnail-area-badge {
+  background: #dda0dd;
+}
+.area-thumbnail-7 .thumbnail-area-badge {
+  background: #98d8c8;
+}
 
 /* 缩略图面板滚动条样式 */
 .thumbnail-card-container .el-card__body::-webkit-scrollbar {
@@ -4218,31 +4624,31 @@ onUnmounted(() => {
     min-width: 150px !important;
     max-width: 180px !important;
   }
-  
+
   .area-thumbnail-card {
     padding: 8px;
     min-height: 60px;
   }
-  
+
   .thumbnail-area-badge {
     font-size: 10px;
     padding: 2px 5px;
     min-width: 35px;
   }
-  
+
   .thumbnail-device-count {
     font-size: 9px;
   }
-  
+
   .thumbnail-stat-item {
     padding: 3px 5px;
     min-width: 30px;
   }
-  
+
   .thumbnail-stat-item .stat-value {
     font-size: 11px;
   }
-  
+
   .thumbnail-stat-item .stat-label {
     font-size: 8px;
   }
@@ -4272,7 +4678,7 @@ onUnmounted(() => {
 /* 缩略图面板滑动动画 - 减少过渡时间一半 */
 .slide-thumbnail-enter-active,
 .slide-thumbnail-leave-active {
-  transition: all  ease;
+  transition: all ease;
 }
 
 .slide-thumbnail-enter-from,

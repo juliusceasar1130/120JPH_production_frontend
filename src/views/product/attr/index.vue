@@ -4,28 +4,62 @@
     <Category :scene="scene"></Category>
     <el-card style="margin: 10px 0px">
       <div v-show="scene == 0">
-        <el-button @click="addAttr" type="primary" size="default" icon="Plus" :disabled="!categoryStore.c3Id">
+        <el-button
+          @click="addAttr"
+          type="primary"
+          size="default"
+          icon="Plus"
+          :disabled="!categoryStore.c3Id"
+        >
           添加属性
         </el-button>
         <el-table border style="margin: 10px 0px" :data="attrArr">
-          <el-table-column label="序号" type="index" align="center" width="80px"></el-table-column>
-          <el-table-column label="属性名称" align="center" width="120px" prop="attrName"></el-table-column>
+          <el-table-column
+            label="序号"
+            type="index"
+            align="center"
+            width="80px"
+          ></el-table-column>
+          <el-table-column
+            label="属性名称"
+            align="center"
+            width="120px"
+            prop="attrName"
+          ></el-table-column>
           <el-table-column label="属性值名称" align="left">
             <template #="{ row, $index }">
-              <el-tag style="margin: 5px" v-for="(item, index) in row.attrValueList" :key="item.id">
+              <el-tag
+                style="margin: 5px"
+                v-for="(item, index) in row.attrValueList"
+                :key="item.id"
+              >
                 {{ item.valueName }}
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="操作" align="center" width="300px" prop="attrName">
+          <el-table-column
+            label="操作"
+            align="center"
+            width="300px"
+            prop="attrName"
+          >
             <!--row代表以后得属性对象-->
             <template #="{ row, $index }">
               <el-button type="primary" @click="updateAttr(row)">
                 编辑
               </el-button>
-              <el-popconfirm :title="`确定删除<${row.attrName}>吗`" width="200px" icon="delete" @confirm="removeAttr(row)">
+              <el-popconfirm
+                :title="`确定删除<${row.attrName}>吗`"
+                width="200px"
+                icon="delete"
+                @confirm="removeAttr(row)"
+              >
                 <template #reference>
-                  <el-button type="danger" size="small" icon="Delete"></el-button>
+                  <el-button
+                    type="danger"
+                    size="small"
+                    icon="Delete"
+                  ></el-button>
                 </template>
               </el-popconfirm>
             </template>
@@ -35,19 +69,42 @@
       <div v-show="scene == 1">
         <el-form :inline="true">
           <el-form-item label="属性名称">
-            <el-input placeholder="请输入" v-model="attrParams.attrName"></el-input>
+            <el-input
+              placeholder="请输入"
+              v-model="attrParams.attrName"
+            ></el-input>
           </el-form-item>
         </el-form>
-        <el-button :disabled="!attrParams.attrName" @click="addAttrValue" type="primary" size="default" icon="Plus">
+        <el-button
+          :disabled="!attrParams.attrName"
+          @click="addAttrValue"
+          type="primary"
+          size="default"
+          icon="Plus"
+        >
           添加属性值
         </el-button>
         <el-button @click="cancel" size="default">取消</el-button>
-        <el-table border style="margin: 10px;0px;" :data="attrParams.attrValueList">
-          <el-table-column label="序号" width="80px" align="center" type="index"></el-table-column>
+        <el-table
+          border
+          style="margin: 10px;0px;"
+          :data="attrParams.attrValueList"
+        >
+          <el-table-column
+            label="序号"
+            width="80px"
+            align="center"
+            type="index"
+          ></el-table-column>
           <el-table-column label="属性值名称" align="center">
             <template #="{ row, $index }">
-              <el-input :ref="(vc: any) => (inputArr[$index] = vc)" v-if="row.flag" @blur="toLook(row, $index)"
-                placeholder="请输入" v-model="row.valueName"></el-input>
+              <el-input
+                :ref="(vc: any) => (inputArr[$index] = vc)"
+                v-if="row.flag"
+                @blur="toLook(row, $index)"
+                placeholder="请输入"
+                v-model="row.valueName"
+              ></el-input>
               <div v-else @click="toEdit(row, $index)">{{ row.valueName }}</div>
             </template>
           </el-table-column>
@@ -59,7 +116,12 @@
             </template>
           </el-table-column>
         </el-table>
-        <el-button @click="save" type="primary" size="default" :disabled="attrParams.attrValueList.length == 0">
+        <el-button
+          @click="save"
+          type="primary"
+          size="default"
+          :disabled="attrParams.attrValueList.length == 0"
+        >
           保存
         </el-button>
         <el-button @click="cancel" size="default">取消</el-button>
@@ -69,7 +131,7 @@
 </template>
 <script setup lang="ts">
 //引入监听功能
-import { watch, ref, reactive, nextTick,onBeforeUnmount } from 'vue'
+import { watch, ref, reactive, nextTick, onBeforeUnmount } from 'vue'
 import useCatrgoryStore from '@/store/modules/category'
 import { reqAttr, reqAddOrUpdateAttr, reqRemoveAttr } from '@/api/product/attr'
 import type { AttrResponseData, Attr, AttrValue } from '@/api/product/attr/type'
@@ -230,8 +292,6 @@ const removeAttr = async (row: Attr) => {
   }
 }
 //路由组件销毁前，删除仓库数据
-onBeforeUnmount(()=>
-  categoryStore.$reset()
-)
+onBeforeUnmount(() => categoryStore.$reset())
 </script>
 <style></style>

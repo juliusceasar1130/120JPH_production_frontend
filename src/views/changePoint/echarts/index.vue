@@ -4,14 +4,27 @@
     <el-card class="box5-card">
       <!-- 筛选部分 -->
       <el-form class="el-form-inline">
-        <el-form-item style="margin-top:-15px;margin-left:-15px;">
+        <el-form-item style="margin-top: -15px; margin-left: -15px">
           <!-- <span class="demonstration"></span> -->
-          <el-date-picker v-model="dateTimepickUp" type="datetimerange" :shortcuts="shortcuts" range-separator="至"
-            start-placeholder="开始时间" end-placeholder="结束时间" @change="datepickup" value-format="YYYY-MM-DDTHH:mm:ss" />
+          <el-date-picker
+            v-model="dateTimepickUp"
+            type="datetimerange"
+            :shortcuts="shortcuts"
+            range-separator="至"
+            start-placeholder="开始时间"
+            end-placeholder="结束时间"
+            @change="datepickup"
+            value-format="YYYY-MM-DDTHH:mm:ss"
+          />
         </el-form-item>
         <!--  按钮 -->
-        <el-form-item style="margin-top:-15px">
-          <el-button type="primary" icon="Search" @click="search" style="position: absolute;  right: 20px"></el-button>
+        <el-form-item style="margin-top: -15px">
+          <el-button
+            type="primary"
+            icon="Search"
+            @click="search"
+            style="position: absolute; right: 20px"
+          ></el-button>
           <!-- <el-button type="primary" icon="Refresh" @click="reset"></el-button> -->
         </el-form-item>
       </el-form>
@@ -82,7 +95,6 @@ watch(
     reqDataAndChart()
     //
     dateTimepickUp.value = [props.startTime, props.endTime]
-
   },
 )
 //  computed(() => {
@@ -93,7 +105,7 @@ watch(
 
 onMounted(() => {
   dateTimepickUp.value = [props.startTime, props.endTime]
-  query.startTime, (query.endTime = props.startTime), props.endTime
+  ;(query.startTime, (query.endTime = props.startTime), props.endTime)
   //初始化图标数值
   timeList.value = props.timeList
   valueList.value = props.valueList
@@ -126,7 +138,11 @@ const updateChart = () => {
     //标题组件
     title: {
       text: [
-        '{nameParameter|' + props.nameParameter + '}\n\n{ioitem|' + props.ioitem + '}',
+        '{nameParameter|' +
+          props.nameParameter +
+          '}\n\n{ioitem|' +
+          props.ioitem +
+          '}',
       ],
       left: 'center',
       textStyle: {
@@ -367,15 +383,14 @@ const datepickup = (value: string[]) => {
 //
 const search = () => {
   reqDataAndChart()
-
 }
 
 const reqDataAndChart = async () => {
   const result = await reqIoitemHistoryList(props.ioitem, query)
   if (result.code === 200) {
     valueList.value = result.data.setPointList
-    nameList.value=result.data.nameList
-    console.log("------------------------------")
+    nameList.value = result.data.nameList
+    console.log('------------------------------')
     console.log(result.data.nameList)
     timeList.value = result.data.timeList
     maxValue.value = Math.max(...valueList.value) * 1.2
@@ -391,22 +406,18 @@ const reqDataAndChart = async () => {
 
   background-size: 100% 100%;
 
-
   .box5-card {
     width: 100%;
     background-color: #f4f4f5;
     margin-top: 10px;
     margin-bottom: 15px;
     height: 45px;
-
   }
 
   .el-form-inline {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-
-
   }
 
   .title {

@@ -14,13 +14,13 @@
   <!--统计部分-->
   <el-card>
     <el-row>
-    <el-col :span="12">
-      <el-statistic title="经过节点" :value="points" />
-    </el-col>
-    <el-col :span="12">
-      <el-statistic title="用时" :value="timeDetla" />
-    </el-col>
-  </el-row>
+      <el-col :span="12">
+        <el-statistic title="经过节点" :value="points" />
+      </el-col>
+      <el-col :span="12">
+        <el-statistic title="用时" :value="timeDetla" />
+      </el-col>
+    </el-row>
   </el-card>
 
   <!--显示部分-->
@@ -30,11 +30,11 @@
       <el-card>
         <P class="title">分色线</P>
         <!--分色1-->
-        <oneline_2position :line='1' :P_out="data13IS260"></oneline_2position>
+        <oneline_2position :line="1" :P_out="data13IS260"></oneline_2position>
         <!--分色2-->
-        <oneline_2position :line='2' :P_out="data14IS260"></oneline_2position>
+        <oneline_2position :line="2" :P_out="data14IS260"></oneline_2position>
         <!--分色3-->
-        <oneline_2position :line='3' :P_out="data15IS260"></oneline_2position>
+        <oneline_2position :line="3" :P_out="data15IS260"></oneline_2position>
       </el-card>
     </el-col>
     <!--面漆-->
@@ -42,11 +42,23 @@
       <el-card>
         <P class="title">面漆线</P>
         <!--面漆1-->
-        <oneline_2position :line='1' :P_out="dataL3ABC11IS02" :P_in="data22IS005"></oneline_2position>
+        <oneline_2position
+          :line="1"
+          :P_out="dataL3ABC11IS02"
+          :P_in="data22IS005"
+        ></oneline_2position>
         <!--面漆2-->
-        <oneline_2position :line='2' :P_out="dataL3ABC21IS02" :P_in="data23IS005"></oneline_2position>
+        <oneline_2position
+          :line="2"
+          :P_out="dataL3ABC21IS02"
+          :P_in="data23IS005"
+        ></oneline_2position>
         <!--面漆3-->
-        <oneline_2position :line='3' :P_out="dataL3ABC31IS02" :P_in="data21IS565"></oneline_2position>
+        <oneline_2position
+          :line="3"
+          :P_out="dataL3ABC31IS02"
+          :P_in="data21IS565"
+        ></oneline_2position>
       </el-card>
     </el-col>
   </el-row>
@@ -56,11 +68,23 @@
       <el-card>
         <P class="title">打磨线</P>
         <!--打磨1-->
-        <oneline_2position :line='1' :P_out="data13IS075" :P_in="data13IS015"></oneline_2position>
+        <oneline_2position
+          :line="1"
+          :P_out="data13IS075"
+          :P_in="data13IS015"
+        ></oneline_2position>
         <!--打磨2-->
-        <oneline_2position :line='2' :P_out="data14IS075" :P_in="data14IS015"></oneline_2position>
+        <oneline_2position
+          :line="2"
+          :P_out="data14IS075"
+          :P_in="data14IS015"
+        ></oneline_2position>
         <!--打磨3-->
-        <oneline_2position :line='3' :P_out="data15IS075" :P_in="data15IS015"></oneline_2position>
+        <oneline_2position
+          :line="3"
+          :P_out="data15IS075"
+          :P_in="data15IS015"
+        ></oneline_2position>
       </el-card>
     </el-col>
     <!--报交-->
@@ -68,21 +92,31 @@
       <el-card>
         <P class="title">报交线</P>
         <!--报交1-->
-        <oneline_4position :line='1' :P_out1="data22IS110" :P_out2="data22IS170" :P_in1="data22IS060"
-          :P_in2="data22IS120">
-        </oneline_4position>
+        <oneline_4position
+          :line="1"
+          :P_out1="data22IS110"
+          :P_out2="data22IS170"
+          :P_in1="data22IS060"
+          :P_in2="data22IS120"
+        ></oneline_4position>
         <!--报交2-->
-        <oneline_4position :line='2' :P_out1="data23IS110" :P_out2="data23IS170" :P_in1="data23IS060"
-          :P_in2="data23IS120">
-        </oneline_4position>
+        <oneline_4position
+          :line="2"
+          :P_out1="data23IS110"
+          :P_out2="data23IS170"
+          :P_in1="data23IS060"
+          :P_in2="data23IS120"
+        ></oneline_4position>
         <!--报交3-->
-        <oneline_4position :line='3' :P_out1="data24IS110" :P_out2="data24IS170" :P_in1="data24IS060"
-          :P_in2="data24IS120">
-        </oneline_4position>
-
+        <oneline_4position
+          :line="3"
+          :P_out1="data24IS110"
+          :P_out2="data24IS170"
+          :P_in1="data24IS060"
+          :P_in2="data24IS120"
+        ></oneline_4position>
       </el-card>
     </el-col>
-
   </el-row>
 </template>
 <script setup lang="ts">
@@ -178,7 +212,6 @@ const GetreqtraceSearchByFis = async (fis: any) => {
     points.value = result.data['points']
     timeDetla.value = result.data['timeDetla']
     loading1.value = false
-
   }
 }
 const search = () => {
@@ -187,7 +220,7 @@ const search = () => {
 const reset = () => {
   //重置搜索
   Object.assign(query, {
-    fis: ''
+    fis: '',
   })
   //刷新页面
   LayOutSettingStore.refsh = !LayOutSettingStore.refsh

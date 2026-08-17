@@ -1,17 +1,21 @@
 <template>
   <div class="box">
     <div class="chT_box">
-      <el-text class="mx-1" style="margin-left: 0.5vw;" v-if="title[1]>0">左{{ '\u0020' }} {{ title[1] }}</el-text>
+      <el-text class="mx-1" style="margin-left: 0.5vw" v-if="title[1] > 0">
+        左{{ '\u0020' }} {{ title[1] }}
+      </el-text>
       <img
         src="./carlayout/right.png"
         style="width: 70%; height: 100%; margin-left: 2vw"
         alt=""
       />
-      <el-text class="mx-1" style="margin-right: 0.5vw;" v-if="title[0]>0">右{{ title[0] }}</el-text>
+      <el-text class="mx-1" style="margin-right: 0.5vw" v-if="title[0] > 0">
+        右{{ title[0] }}
+      </el-text>
     </div>
     <div class="chB_box">
       <div class="ch2_box">
-        <el-text class="mx-1" v-if="title[4]>0">{{ title[4] }}</el-text>
+        <el-text class="mx-1" v-if="title[4] > 0">{{ title[4] }}</el-text>
         <img
           src="./carlayout/tailgate.png"
           style="width: 70%; height: 100%; margin-right: -3vw"
@@ -20,10 +24,16 @@
       </div>
 
       <div class="ch1_box">
-        <el-text class="mx-1" style='position:relative;top: 4.1vh' v-if="title[2]>0">{{ title[2] }}</el-text>
+        <el-text
+          class="mx-1"
+          style="position: relative; top: 4.1vh"
+          v-if="title[2] > 0"
+        >
+          {{ title[2] }}
+        </el-text>
         <img
           src="./carlayout/roof.png"
-          style="width: 100%; height: 76%;margin-left: 0.4vw;margin-top: -4vh"
+          style="width: 100%; height: 76%; margin-left: 0.4vw; margin-top: -4vh"
           alt=""
         />
       </div>
@@ -33,7 +43,7 @@
           style="width: 50%; height: 100%; margin-left: 0vw"
           alt=""
         />
-        <el-text class="mx-1" v-if="title[3]>0">{{ title[3] }}</el-text>
+        <el-text class="mx-1" v-if="title[3] > 0">{{ title[3] }}</el-text>
       </div>
     </div>
   </div>
@@ -94,7 +104,7 @@ const props = defineProps(['title'])
       height: 100%;
       display: flex;
       text-align: center;
-      background-color:rgb(164, 220, 241);//$base-defect-color;
+      background-color: rgb(164, 220, 241); //$base-defect-color;
       margin: 1px 1px;
       justify-content: center;
       border-radius: 5px;
@@ -120,7 +130,7 @@ const props = defineProps(['title'])
   line-height: 5vh;
   color: #079bf0;
   //border: 1px solid blue;
-  background-color: rgb(247, 250, 242,0.2);
+  background-color: rgb(247, 250, 242, 0.2);
   border-radius: 5px;
   font-weight: bold;
   text-align: center;

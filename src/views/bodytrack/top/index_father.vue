@@ -26,15 +26,18 @@ export default {
 import ChildComponent from './ChildComponent.vue'
 import { ref, onMounted, reactive } from 'vue'
 // 子组件实例
-const childComponent = ref<InstanceType<typeof ChildComponent> | null>(null);
+const childComponent = ref<InstanceType<typeof ChildComponent> | null>(null)
 //子组件的回调函数
-const handlePositions=(positions: Record<string, { top: number; left: number; width: number; height: number }>)=>{
-  console.log('Positions from child:', positions);
+const handlePositions = (
+  positions: Record<
+    string,
+    { top: number; left: number; width: number; height: number }
+  >,
+) => {
+  console.log('Positions from child:', positions)
 }
 //父组件调用子组件的回调函数
-const getParentComponentPosition=()=>{
+const getParentComponentPosition = () => {
   childComponent.value.getPositions()
 }
 </script>
-
-

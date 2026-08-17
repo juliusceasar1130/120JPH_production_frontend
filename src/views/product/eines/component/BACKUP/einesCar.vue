@@ -1,5 +1,5 @@
-<template >
-  <el-card style="margin: 0px 0px; ">
+<template>
+  <el-card style="margin: 0px 0px">
     <el-row style="width: 100%">
       <div
         style="margin-top: 0px; display: flex; justify-content: space-between"
@@ -15,13 +15,15 @@
             {{ line.label }}
           </el-radio>
         </el-radio-group>
-        <div class="time" style="font-family: Arial, sans-serif;">当前时间：{{ time }}</div>
+        <div class="time" style="font-family: Arial, sans-serif">
+          当前时间：{{ time }}
+        </div>
       </div>
     </el-row>
     <!-- ************************ -->
     <hr />
     <!-- *****n****** -->
-    <el-row >
+    <el-row>
       <el-col :span="8">
         <div class="grid-content">
           <p class="LatestUnit">最新第1台</p>
@@ -36,9 +38,9 @@
           </el-tag>
           <!-- <el-tag size="large" class='CarTimesColor'>
             雪橇号：{{'1234' }}
-          </el-tag> -->        
+          </el-tag> -->
           <p class="CarTimesColor">{{ positionLast1?.dateTime }}</p>
-          <p class="TextStyle">总缺陷:     {{ positionLast1?.defectCount }}</p>
+          <p class="TextStyle">总缺陷: {{ positionLast1?.defectCount }}</p>
         </div>
       </el-col>
       <el-col :span="8">
@@ -56,8 +58,8 @@
           <!-- <el-tag size="large" class='CarTimesColor'>
             雪橇号：{{'1234' }}
           </el-tag> -->
-          <p class="CarTimesColor">{{ positionLast2?.dateTime }}</p>          
-          <p class="TextStyle">总缺陷:     {{ positionLast2?.defectCount }}</p>
+          <p class="CarTimesColor">{{ positionLast2?.dateTime }}</p>
+          <p class="TextStyle">总缺陷: {{ positionLast2?.defectCount }}</p>
         </div>
       </el-col>
       <el-col :span="8">
@@ -69,14 +71,14 @@
           <el-tag size="large" class="CarTimesColor">
             颜色： {{ positionLast3?.colorCode }}
           </el-tag>
-          <el-tag size="large" class="CarTimesColor" >
+          <el-tag size="large" class="CarTimesColor">
             车身号：{{ positionLast3?.serialNumber }}
           </el-tag>
           <!-- <el-tag size="large" class='CarTimesColor'>
             雪橇号：{{'1234' }}
-          </el-tag> -->         
-          <p class="CarTimesColor">{{ positionLast3?.dateTime }}</p>         
-          <p class="TextStyle">总缺陷:     {{ positionLast3?.defectCount }}</p>
+          </el-tag> -->
+          <p class="CarTimesColor">{{ positionLast3?.dateTime }}</p>
+          <p class="TextStyle">总缺陷: {{ positionLast3?.defectCount }}</p>
         </div>
       </el-col>
     </el-row>
@@ -382,9 +384,15 @@ const lastRecord = async (num: number, line: number) => {
       'YYYY-MM-DD HH:mm:ss',
     )
     //计算前4台车5个区域的缺陷
-    propsname1.value = calDefectNumforStation(positionLast1.value.historyDetailList)
-    propsname2.value = calDefectNumforStation(positionLast2.value.historyDetailList)
-    propsname3.value = calDefectNumforStation(positionLast3.value.historyDetailList)
+    propsname1.value = calDefectNumforStation(
+      positionLast1.value.historyDetailList,
+    )
+    propsname2.value = calDefectNumforStation(
+      positionLast2.value.historyDetailList,
+    )
+    propsname3.value = calDefectNumforStation(
+      positionLast3.value.historyDetailList,
+    )
   }
 }
 //计算part的缺陷数量
@@ -411,7 +419,7 @@ const calDefectNumforStation = (list: any) => {
 
   //转List
   let allValues = Array.from(partMap.values())
-   return allValues
+  return allValues
 }
 
 //配置线

@@ -9,7 +9,6 @@ export interface UserState {
   avatar: string
   buttons: string[]
   uid: number
-  
 }
 //对应分类仓库state对象的TS类型
 export interface CategoryState {

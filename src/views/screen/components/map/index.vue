@@ -75,11 +75,8 @@ onMounted(() => {
       bottom: 0,
     },
     //添加新的系列
-   
   })
 })
 </script>
 
 <style scoped lang="scss"></style>
-
-

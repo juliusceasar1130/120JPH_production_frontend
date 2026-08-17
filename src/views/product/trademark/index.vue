@@ -1,11 +1,22 @@
 <template>
   <el-card class="box-card">
     <!--卡片Button-->
-    <el-button type="primary" sieze="small" icon="Plus" @click="addTrademark" v-has='`btn.Trademark.add`'>
+    <el-button
+      type="primary"
+      sieze="small"
+      icon="Plus"
+      @click="addTrademark"
+      v-has="`btn.Trademark.add`"
+    >
       添加品牌
     </el-button>
     <el-table style="margin: 10px" border :data="trademarkArr">
-      <el-table-column label="序号" width="80px" align="center" type="index"></el-table-column>
+      <el-table-column
+        label="序号"
+        width="80px"
+        align="center"
+        type="index"
+      ></el-table-column>
       <!--Ttable-column默认展示数据用得是DIV 可以自定义作用域插槽（图片需要）-->
       <el-table-column label="名称" align="center" prop="tmName">
         <!--<template #="{ row, $index }">
@@ -14,14 +25,28 @@
       </el-table-column>
       <el-table-column label="Logo" align="center" prop="tmName">
         <template #="{ row }">
-          <img :src="row.logoUrl" alt="图片没有" style="width: 100px; height: 100px" />
+          <img
+            :src="row.logoUrl"
+            alt="图片没有"
+            style="width: 100px; height: 100px"
+          />
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" prop="tmName">
         <template #="{ row, $index }">
-          <el-button type="primary" size="small" icon="Edit" @click="() => updateTrademark(row)"></el-button>
+          <el-button
+            type="primary"
+            size="small"
+            icon="Edit"
+            @click="() => updateTrademark(row)"
+          ></el-button>
 
-          <el-popconfirm :title="`确定删除<${row.tmName}>吗`" width="200px" icon="delete" @confirm="removeTrademark(row.id)">
+          <el-popconfirm
+            :title="`确定删除<${row.tmName}>吗`"
+            width="200px"
+            icon="delete"
+            @confirm="removeTrademark(row.id)"
+          >
             <template #reference>
               <el-button type="danger" size="small" icon="Delete"></el-button>
             </template>
@@ -34,25 +59,55 @@
         v-model:page-size 每页的数据条数
         layout:6个子组件 可以调整布局
         -->
-    <el-pagination @size-change="sizeChange" @current-change="getHasTrademark" pager-count="4"
-      v-model:current-page="pageNo" v-model:page-size="limit" :page-sizes="[3, 5, 7, 9]" :small="small"
-      :background="true" layout="prev, pager, next, jumper,->, sizes,total " :total="total" />
+    <el-pagination
+      @size-change="sizeChange"
+      @current-change="getHasTrademark"
+      pager-count="4"
+      v-model:current-page="pageNo"
+      v-model:page-size="limit"
+      :page-sizes="[3, 5, 7, 9]"
+      :small="small"
+      :background="true"
+      layout="prev, pager, next, jumper,->, sizes,total "
+      :total="total"
+    />
     <!--卡片表格-->
   </el-card>
   <!--对话框组件，在添加修改时
   v-model:用于控制对话框的显示隐藏
   title：设置左上角主题-->
-  <el-dialog v-model="dialogFormVisible" :title="trademarkParams.id ? '修改品牌' : '添加品牌'" width="500">
-    <el-form style="width: 80%" :model="trademarkParams" :rules="rules" ref="formRef">
+  <el-dialog
+    v-model="dialogFormVisible"
+    :title="trademarkParams.id ? '修改品牌' : '添加品牌'"
+    width="500"
+  >
+    <el-form
+      style="width: 80%"
+      :model="trademarkParams"
+      :rules="rules"
+      ref="formRef"
+    >
       <el-form-item label="品牌名称" label-width="80px" prop="tmName">
-        <el-input placeholder="请您输入" v-model="trademarkParams.tmName"></el-input>
+        <el-input
+          placeholder="请您输入"
+          v-model="trademarkParams.tmName"
+        ></el-input>
       </el-form-item>
       <el-form-item label="品牌Logo" label-width="80px" prop="logoUrl">
         <!--Action上传图片，需要增加/api,否则代理服务器不发送-->
-        <el-upload class="avatar-uploader" action="/api/admin/product/fileUpload" :show-file-list="true"
-          :on-success="handleAvatarSuccess" :before-upload="beforeAvatarUpload">
-          <img v-if="trademarkParams.logoUrl" :src="trademarkParams.logoUrl" class="avatar"
-            style="width: 100px; height: 100px" />
+        <el-upload
+          class="avatar-uploader"
+          action="/api/admin/product/fileUpload"
+          :show-file-list="true"
+          :on-success="handleAvatarSuccess"
+          :before-upload="beforeAvatarUpload"
+        >
+          <img
+            v-if="trademarkParams.logoUrl"
+            :src="trademarkParams.logoUrl"
+            class="avatar"
+            style="width: 100px; height: 100px"
+          />
           <el-icon v-else class="avatar-uploader-icon">
             <Plus />
           </el-icon>

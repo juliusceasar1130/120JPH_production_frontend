@@ -59,20 +59,29 @@
               <el-tag type="primary" style="margin-right:20px ;"> {{ activity.cars }}</el-tag>
               <el-button icon="ArrowRightBold" type="small" @click="ff(scope)"></el-button>
               </template>           
-                             
                 
               </el-timeline-item>
             </el-timeline> -->
-            <el-table v-loading="loadingTabelLine2" :data="carsDefectsAndCars2" @row-click="handleCurrentChange">
-              <el-table-column label="序" type="index"  >              
-              </el-table-column>
-              <el-table-column label="时刻" prop="index" width="180px">              
-              </el-table-column>
-              <el-table-column label="缺陷数" prop="Defect_Count">              
-              </el-table-column>
-              <el-table-column label="过车数" prop="cars">              
-              </el-table-column> 
-              <el-table-column label="返工车数" prop="second_flag"></el-table-column>          
+            <el-table
+              v-loading="loadingTabelLine2"
+              :data="carsDefectsAndCars2"
+              @row-click="handleCurrentChange"
+            >
+              <el-table-column label="序" type="index"></el-table-column>
+              <el-table-column
+                label="时刻"
+                prop="index"
+                width="180px"
+              ></el-table-column>
+              <el-table-column
+                label="缺陷数"
+                prop="Defect_Count"
+              ></el-table-column>
+              <el-table-column label="过车数" prop="cars"></el-table-column>
+              <el-table-column
+                label="返工车数"
+                prop="second_flag"
+              ></el-table-column>
             </el-table>
           </el-card>
         </el-aside>
@@ -93,7 +102,8 @@
             ></barCharts>
           </el-card>
           <!---图表-->
-          <el-card>  <barCharts
+          <el-card>
+            <barCharts
               style="height: 35vh"
               v-loading="loadingLineRework2"
               :timeList="timeListLineRework2"
@@ -104,7 +114,8 @@
               startTime="2023/01/01"
               endTime="2028/01/01"
               :nameParameter="'2线' + '生产返工'"
-            ></barCharts></el-card>
+            ></barCharts>
+          </el-card>
         </el-main>
       </el-container>
     </el-container>
@@ -115,7 +126,7 @@ import {
   reqcleanSchedule,
   reqcarsDefectsAndLabel,
   reqcarsDefectsAndCounts,
-  reqcarsDefectsAndLabelRework
+  reqcarsDefectsAndLabelRework,
 } from '@/api/dataAna'
 import { ref, onMounted, reactive, watch } from 'vue'
 import moment from 'moment'
@@ -137,10 +148,9 @@ let valueList2Line2 = ref<number[]>([])
 let valueList3Line2 = ref<string[]>([]) //carvin
 let valueList4Line2 = ref<string[]>([]) //skid
 let loadingLine2 = ref(true)
-let loadingTabelLine2 = ref<boolean>(true)//表格
+let loadingTabelLine2 = ref<boolean>(true) //表格
 let carsDefectsAndCars2 = ref()
 let loadingLineRework2 = ref(true)
-
 
 let timeListLineRework2 = ref<string[]>([])
 let valueList1LineRework2 = ref<number[]>([])
@@ -195,12 +205,12 @@ const GetreqcarsDefectsAndLabel2 = async (
   if (result.code == 200) {
     //必须定义对象
     //carsDefectsAndLabel.value = result.data
-    ;(timeListLine2.value = result.data.index),
+    ;((timeListLine2.value = result.data.index),
       (valueList1Line2.value = result.data.defects),
       (valueList2Line2.value = result.data.schedule),
       (valueList3Line2.value = result.data.car),
       (valueList4Line2.value = result.data.skid),
-      (loadingLine2.value = false)
+      (loadingLine2.value = false))
   }
 }
 const GetreqcarsDefectsAndCounts2 = async (
@@ -224,12 +234,12 @@ const GetreqcarsDefectsAndLabelRework2 = async (
   loadingLineRework2.value = true
   let result = await reqcarsDefectsAndLabelRework(line, time_begin, time_end)
   if (result.code == 200) {
-    (timeListLineRework2.value = result.data.index),
+    ;((timeListLineRework2.value = result.data.index),
       (valueList1LineRework2.value = result.data.defects),
       (valueList2LineRework2.value = result.data.schedule),
       (valueList3LineRework2.value = result.data.car),
       (valueList4LineRework2.value = result.data.skid),
-      (loadingLineRework2.value = false)
+      (loadingLineRework2.value = false))
   }
 }
 //时间选择器
@@ -273,7 +283,7 @@ const shortcuts = [
 ]
 //点击时间选择器确定后传送参数至Query
 const datepickup = (value: any) => {
-  ;(query.startTime = value[0]), (query.endTime = value[1])
+  ;((query.startTime = value[0]), (query.endTime = value[1]))
 }
 
 const search = () => {
@@ -285,7 +295,7 @@ const search = () => {
   GetreqcarsDefectsAndCounts2(2, query.startTime, query.endTime)
   GetreqcarsDefectsAndLabelRework2(2, query.startTime, query.endTime)
 }
-const reset = () => { 
+const reset = () => {
   //清空Query
   Object.assign(query, {
     //line: '',
@@ -349,7 +359,6 @@ const handleCurrentChange = (val: any) => {
 //     GetreqcarsDefectsAndLabel2(2, query.startTime, query.endTime)
 //   }
 // }
-
 </script>
 <style scoped>
 .base-background {

@@ -13,8 +13,6 @@
 -->
 <template>
   <div class="skid-container">
-
-
     <!-- 筛选条件 -->
     <el-card class="mb-4 filter-card">
       <div class="filter-container">
@@ -23,29 +21,35 @@
           <!-- 雪橇编号筛选器 - 占2份 -->
           <div class="filter-item filter-skid">
             <div class="filter-label">雪橇编号：</div>
-            <el-input 
-              placeholder="请输入雪橇编号" 
-              v-model="filters.skidId" 
+            <el-input
+              placeholder="请输入雪橇编号"
+              v-model="filters.skidId"
               class="filter-input"
-              clearable>
-            </el-input>
+              clearable
+            ></el-input>
           </div>
-          
+
           <!-- 清洁度状态筛选器 - 占3份 -->
           <div class="filter-item filter-clean">
             <div class="filter-label">清洁度状态：</div>
-            <el-radio-group v-model="filters.cleanStatus" class="filter-radio-group">
+            <el-radio-group
+              v-model="filters.cleanStatus"
+              class="filter-radio-group"
+            >
               <el-radio label="">全部</el-radio>
               <el-radio label="C">干净 (C)</el-radio>
               <el-radio label="M">中度 (M)</el-radio>
               <el-radio label="S">严重 (S)</el-radio>
             </el-radio-group>
           </div>
-          
+
           <!-- 上下线状态筛选器 - 占3份 -->
           <div class="filter-item filter-online">
             <div class="filter-label">上下线状态：</div>
-            <el-radio-group v-model="filters.onlineStatus" class="filter-radio-group">
+            <el-radio-group
+              v-model="filters.onlineStatus"
+              class="filter-radio-group"
+            >
               <el-radio label="">全部</el-radio>
               <el-radio label="online">在线</el-radio>
               <el-radio label="offline">离线</el-radio>
@@ -56,7 +60,10 @@
           <!-- 综合评分排序筛选器 - 占2份 -->
           <div class="filter-item filter-score">
             <div class="filter-label">排序方式：</div>
-            <el-radio-group v-model="filters.scoreOrder" class="filter-radio-group">
+            <el-radio-group
+              v-model="filters.scoreOrder"
+              class="filter-radio-group"
+            >
               <el-radio label="desc">综合评分 ↓</el-radio>
               <el-radio label="asc">综合评分 ↑</el-radio>
               <el-radio label="time_desc">按检测时间 ↓</el-radio>
@@ -64,7 +71,7 @@
             </el-radio-group>
           </div>
         </div>
-        
+
         <!-- 时间筛选器区域 -->
         <div class="filter-section filter-time">
           <div class="time-filters-row">
@@ -79,11 +86,11 @@
                   start-placeholder="开始时间"
                   end-placeholder="结束时间"
                   class="filter-date-picker"
-                  clearable>
-                </el-date-picker>
+                  clearable
+                ></el-date-picker>
               </div>
             </div>
-            
+
             <!-- 状态变更时间筛选器 -->
             <div class="time-filter-item">
               <div class="filter-label">上下线时间：</div>
@@ -95,13 +102,13 @@
                   start-placeholder="开始时间"
                   end-placeholder="结束时间"
                   class="filter-date-picker"
-                  clearable>
-                </el-date-picker>
+                  clearable
+                ></el-date-picker>
               </div>
             </div>
           </div>
         </div>
-        
+
         <!-- 按钮组 -->
         <div class="filter-buttons">
           <el-button type="primary" @click="searchData">搜索</el-button>
@@ -114,62 +121,139 @@
     <el-card>
       <div class="table-header-buttons">
         <el-button type="success" @click="goToDashboard" plain>
-          <el-icon><DataBoard /></el-icon> 返回数据看板
+          <el-icon><DataBoard /></el-icon>
+          返回数据看板
         </el-button>
-        
-        <el-button type="primary" @click="openAddSkidDialog" v-if="showAddButton">
-          <el-icon><Plus /></el-icon> 新增雪橇
+
+        <el-button
+          type="primary"
+          @click="openAddSkidDialog"
+          v-if="showAddButton"
+        >
+          <el-icon><Plus /></el-icon>
+          新增雪橇
         </el-button>
       </div>
-      
-      <el-table
-        :data="skidList"
-        border
-        stripe
-        style="width: 100%">
-        <el-table-column prop="skidId" label="雪橇编号" sortable width="120" align="center" header-align="center"></el-table-column>
-        <el-table-column prop="comprehensiveScore" label="综合评分" sortable width="120" align="center" header-align="center">
+
+      <el-table :data="skidList" border stripe style="width: 100%">
+        <el-table-column
+          prop="skidId"
+          label="雪橇编号"
+          sortable
+          width="120"
+          align="center"
+          header-align="center"
+        ></el-table-column>
+        <el-table-column
+          prop="comprehensiveScore"
+          label="综合评分"
+          sortable
+          width="120"
+          align="center"
+          header-align="center"
+        >
           <template #default="scope">
             <span class="score-value">
-              {{ scope.row.comprehensiveScore ? scope.row.comprehensiveScore.toFixed(3) : '-' }}
+              {{
+                scope.row.comprehensiveScore
+                  ? scope.row.comprehensiveScore.toFixed(3)
+                  : '-'
+              }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column prop="cleanStatus" label="清洁度状态" sortable width="120" align="center" header-align="center">
+        <el-table-column
+          prop="cleanStatus"
+          label="清洁度状态"
+          sortable
+          width="120"
+          align="center"
+          header-align="center"
+        >
           <template #default="scope">
-            <div class="status-badge" :class="{
-              'status-clean': scope.row.cleanStatus === 'C',
-              'status-medium': scope.row.cleanStatus === 'M',
-              'status-severe': scope.row.cleanStatus === 'S'
-            }">
-              {{ scope.row.cleanStatus === 'C' ? '干净 (C)' : 
-                scope.row.cleanStatus === 'M' ? '中度 (M)' : 
-                scope.row.cleanStatus === 'S' ? '严重 (S)' : '未知' }}
+            <div
+              class="status-badge"
+              :class="{
+                'status-clean': scope.row.cleanStatus === 'C',
+                'status-medium': scope.row.cleanStatus === 'M',
+                'status-severe': scope.row.cleanStatus === 'S',
+              }"
+            >
+              {{
+                scope.row.cleanStatus === 'C'
+                  ? '干净 (C)'
+                  : scope.row.cleanStatus === 'M'
+                    ? '中度 (M)'
+                    : scope.row.cleanStatus === 'S'
+                      ? '严重 (S)'
+                      : '未知'
+              }}
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="pixelArea" label="污染面积" sortable width="120" align="center" header-align="center">
+        <el-table-column
+          prop="pixelArea"
+          label="污染面积"
+          sortable
+          width="120"
+          align="center"
+          header-align="center"
+        >
           <template #default="scope">
             <span class="score-value">
               {{ scope.row.pixelArea ? scope.row.pixelArea : '-' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column prop="inspectionTime" label="检测时间" sortable width="180" align="center" header-align="center"></el-table-column>
-        <el-table-column prop="onlineStatus" label="上下线状态" sortable width="120" align="center" header-align="center">
+        <el-table-column
+          prop="inspectionTime"
+          label="检测时间"
+          sortable
+          width="180"
+          align="center"
+          header-align="center"
+        ></el-table-column>
+        <el-table-column
+          prop="onlineStatus"
+          label="上下线状态"
+          sortable
+          width="120"
+          align="center"
+          header-align="center"
+        >
           <template #default="scope">
-            <div class="status-badge" :class="{
-              'status-online': scope.row.onlineStatus === 'online',
-              'status-cleaning': scope.row.onlineStatus === 'cleaning',
-              'status-offline': scope.row.onlineStatus === 'offline'
-            }">
-              {{ scope.row.onlineStatus === 'online' ? '在线' : 
-                 scope.row.onlineStatus === 'cleaning' ? '清洁中' : '离线' }}
+            <div
+              class="status-badge"
+              :class="{
+                'status-online': scope.row.onlineStatus === 'online',
+                'status-cleaning': scope.row.onlineStatus === 'cleaning',
+                'status-offline': scope.row.onlineStatus === 'offline',
+              }"
+            >
+              {{
+                scope.row.onlineStatus === 'online'
+                  ? '在线'
+                  : scope.row.onlineStatus === 'cleaning'
+                    ? '清洁中'
+                    : '离线'
+              }}
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="statusChangeTime" label="上下线时间" sortable width="180" align="center" header-align="center"></el-table-column>
-        <el-table-column label="最新检测照片" width="120" align="center" header-align="center">
+        <el-table-column
+          prop="statusChangeTime"
+          label="上下线时间"
+          sortable
+          width="180"
+          align="center"
+          header-align="center"
+        ></el-table-column>
+        <el-table-column
+          label="最新检测照片"
+          width="120"
+          align="center"
+          header-align="center"
+        >
           <template #default="scope">
             <el-image
               v-if="scope.row.lastPhoto"
@@ -177,7 +261,8 @@
               :src="scope.row.lastPhoto"
               :preview-src-list="[scope.row.lastPhoto]"
               preview-teleported
-              fit="cover">
+              fit="cover"
+            >
               <template #error>
                 <div class="image-error">
                   <el-icon><Picture /></el-icon>
@@ -188,7 +273,12 @@
           </template>
         </el-table-column>
 
-        <el-table-column label="最新分割照片" width="120" align="center" header-align="center">
+        <el-table-column
+          label="最新分割照片"
+          width="120"
+          align="center"
+          header-align="center"
+        >
           <template #default="scope">
             <el-image
               v-if="scope.row.lastPhotoSeg"
@@ -196,7 +286,8 @@
               :src="scope.row.lastPhotoSeg"
               :preview-src-list="[scope.row.lastPhotoSeg]"
               preview-teleported
-              fit="cover">
+              fit="cover"
+            >
               <template #error>
                 <div class="image-error">
                   <el-icon><Picture /></el-icon>
@@ -206,26 +297,41 @@
             <span v-else class="text-gray-400">无照片</span>
           </template>
         </el-table-column>
-        <el-table-column prop="remarks" label="备注" min-width="120" align="center" header-align="center"></el-table-column>
-        <el-table-column label="操作" fixed="right" width="280" align="center" header-align="center">
+        <el-table-column
+          prop="remarks"
+          label="备注"
+          min-width="120"
+          align="center"
+          header-align="center"
+        ></el-table-column>
+        <el-table-column
+          label="操作"
+          fixed="right"
+          width="280"
+          align="center"
+          header-align="center"
+        >
           <template #default="scope">
             <div class="button-group">
-              <el-button 
-                type="primary" 
-                size="small" 
-                @click="viewCleanHistory(scope.row.skidId)">
+              <el-button
+                type="primary"
+                size="small"
+                @click="viewCleanHistory(scope.row.skidId)"
+              >
                 检测历史
               </el-button>
-              <el-button 
-                type="info" 
-                size="small" 
-                @click="viewStatusHistory(scope.row.skidId)">
+              <el-button
+                type="info"
+                size="small"
+                @click="viewStatusHistory(scope.row.skidId)"
+              >
                 上下线
               </el-button>
-              <el-button 
-                type="warning" 
-                size="small" 
-                @click="openEditSkidDialog(scope.row)">
+              <el-button
+                type="warning"
+                size="small"
+                @click="openEditSkidDialog(scope.row)"
+              >
                 编辑
               </el-button>
             </div>
@@ -243,8 +349,8 @@
           :page-size="pageSize"
           :current-page="currentPage"
           @size-change="handleSizeChange"
-          @current-change="handleCurrentChange">
-        </el-pagination>
+          @current-change="handleCurrentChange"
+        ></el-pagination>
       </div>
     </el-card>
 
@@ -255,36 +361,48 @@
       width="600px"
       destroy-on-close
     >
-      <el-form :model="editingSkid" label-width="120px" :rules="skidRules" ref="skidFormRef">
+      <el-form
+        :model="editingSkid"
+        label-width="120px"
+        :rules="skidRules"
+        ref="skidFormRef"
+      >
         <el-form-item label="雪橇编号" prop="skidId">
-          <el-input v-model="editingSkid.skidId" :disabled="!isAddingSkid"></el-input>
+          <el-input
+            v-model="editingSkid.skidId"
+            :disabled="!isAddingSkid"
+          ></el-input>
         </el-form-item>
         <el-form-item label="清洁度状态" prop="cleanStatus">
-          <el-select v-model="editingSkid.cleanStatus" style="width: 100%" disabled>
+          <el-select
+            v-model="editingSkid.cleanStatus"
+            style="width: 100%"
+            disabled
+          >
             <el-option label="干净 (C)" value="C"></el-option>
             <el-option label="中度 (M)" value="M"></el-option>
             <el-option label="严重 (S)" value="S"></el-option>
           </el-select>
         </el-form-item>
-        
+
         <!-- v3.1 双模型优化新增字段（只读显示） -->
         <template v-if="!isAddingSkid">
           <el-form-item label="综合评分">
-            <el-input 
-              v-model="formattedComprehensiveScore" 
-              :disabled="!isAddingSkid" 
-              placeholder="暂无评分数据">
-            </el-input>
+            <el-input
+              v-model="formattedComprehensiveScore"
+              :disabled="!isAddingSkid"
+              placeholder="暂无评分数据"
+            ></el-input>
           </el-form-item>
-          
+
           <el-form-item label="污染面积">
-            <el-input 
-              v-model="formattedPixelArea" 
-              :disabled="!isAddingSkid" 
-              placeholder="暂无污染面积数据">
-            </el-input>
+            <el-input
+              v-model="formattedPixelArea"
+              :disabled="!isAddingSkid"
+              placeholder="暂无污染面积数据"
+            ></el-input>
           </el-form-item>
-          
+
           <!-- 检测照片和最新分割照片 - 一行两列布局 -->
           <el-form-item label="检测照片">
             <div class="photo-row">
@@ -296,12 +414,14 @@
                     :src="editingSkid.lastPhoto"
                     fit="cover"
                     preview-teleported
-                    :preview-src-list="[editingSkid.lastPhoto]">
-                  </el-image>
+                    :preview-src-list="[editingSkid.lastPhoto]"
+                  ></el-image>
                 </div>
-                <div v-else class="text-gray-400 photo-placeholder">暂无照片</div>
+                <div v-else class="text-gray-400 photo-placeholder">
+                  暂无照片
+                </div>
               </div>
-              
+
               <div class="photo-col">
                 <div class="photo-label">分割模型</div>
                 <div v-if="editingSkid.lastPhotoSeg">
@@ -310,26 +430,39 @@
                     :src="editingSkid.lastPhotoSeg"
                     fit="cover"
                     preview-teleported
-                    :preview-src-list="[editingSkid.lastPhotoSeg]">
-                  </el-image>
+                    :preview-src-list="[editingSkid.lastPhotoSeg]"
+                  ></el-image>
                 </div>
-                <div v-else class="text-gray-400 photo-placeholder">暂无分割照片</div>
+                <div v-else class="text-gray-400 photo-placeholder">
+                  暂无分割照片
+                </div>
               </div>
             </div>
           </el-form-item>
         </template>
-        
+
         <!-- 检测照片（仅新增时显示） -->
         <el-form-item label="检测照片" v-if="isAddingSkid">
           <div class="text-gray-400">保存后将显示检测照片</div>
         </el-form-item>
-        
+
         <el-form-item label="备注" prop="remarks">
-          <el-input v-model="editingSkid.remarks" type="textarea" rows="3"></el-input>
+          <el-input
+            v-model="editingSkid.remarks"
+            type="textarea"
+            rows="3"
+          ></el-input>
         </el-form-item>
-        
-        <el-form-item label="上下线状态" prop="onlineStatus" class="status-highlight">
-          <el-radio-group v-model="editingSkid.onlineStatus" class="online-status-radio">
+
+        <el-form-item
+          label="上下线状态"
+          prop="onlineStatus"
+          class="status-highlight"
+        >
+          <el-radio-group
+            v-model="editingSkid.onlineStatus"
+            class="online-status-radio"
+          >
             <el-radio label="online" class="online-radio">
               <span class="status-text status-online">在线</span>
             </el-radio>
@@ -358,7 +491,11 @@ import { useRouter, useRoute } from 'vue-router'
 import { Picture, Plus, DataBoard } from '@element-plus/icons-vue'
 import { ElMessage, type FormInstance } from 'element-plus'
 import { getSkidList, addSkid, updateSkid } from '@/api/skid_api'
-import type { SkidInfo, AddSkidParams, UpdateSkidParams } from '@/api/skid_api/types'
+import type {
+  SkidInfo,
+  AddSkidParams,
+  UpdateSkidParams,
+} from '@/api/skid_api/types'
 import { useSkidFilterStore } from '@/store/modules/skidFilter'
 
 // 定义雪橇数据类型接口
@@ -371,9 +508,9 @@ interface SkidRecord {
   remarks?: string
   lastPhoto?: string
   // v3.1 双模型优化新增字段
-  pixelArea?: number              // 像素面积（去重后）
-  lastPhotoSeg?: string           // 最新分割检测照片URL
-  comprehensiveScore?: number     // 综合评分
+  pixelArea?: number // 像素面积（去重后）
+  lastPhotoSeg?: string // 最新分割检测照片URL
+  comprehensiveScore?: number // 综合评分
 }
 
 const router = useRouter()
@@ -393,7 +530,7 @@ const filters = reactive({
   inspectionTimeRange: [],
   statusChangeTimeRange: [],
   // v3.1 双模型优化新增排序参数
-  scoreOrder: 'desc' // 默认降序排序
+  scoreOrder: 'desc', // 默认降序排序
 })
 
 // 雪橇列表数据
@@ -402,26 +539,42 @@ const skidList = ref<SkidRecord[]>([])
 // 加载雪橇列表数据
 const loadSkidList = async () => {
   loading.value = true
-  
+
   try {
     const queryParams: any = {
       page: currentPage.value,
       size: pageSize.value,
       skidId: filters.skidId || undefined,
       cleanStatus: filters.cleanStatus as 'C' | 'M' | 'S' | undefined,
-      onlineStatus: filters.onlineStatus as 'online' | 'offline' | 'cleaning' | undefined,
-      inspectionTimeStart: filters.inspectionTimeRange && filters.inspectionTimeRange[0] ? formatDate(filters.inspectionTimeRange[0]) : undefined,
-      inspectionTimeEnd: filters.inspectionTimeRange && filters.inspectionTimeRange[1] ? formatDate(filters.inspectionTimeRange[1]) : undefined,
-      statusChangeTimeStart: filters.statusChangeTimeRange && filters.statusChangeTimeRange[0] ? formatDate(filters.statusChangeTimeRange[0]) : undefined,
-      statusChangeTimeEnd: filters.statusChangeTimeRange && filters.statusChangeTimeRange[1] ? formatDate(filters.statusChangeTimeRange[1]) : undefined,
+      onlineStatus: filters.onlineStatus as
+        | 'online'
+        | 'offline'
+        | 'cleaning'
+        | undefined,
+      inspectionTimeStart:
+        filters.inspectionTimeRange && filters.inspectionTimeRange[0]
+          ? formatDate(filters.inspectionTimeRange[0])
+          : undefined,
+      inspectionTimeEnd:
+        filters.inspectionTimeRange && filters.inspectionTimeRange[1]
+          ? formatDate(filters.inspectionTimeRange[1])
+          : undefined,
+      statusChangeTimeStart:
+        filters.statusChangeTimeRange && filters.statusChangeTimeRange[0]
+          ? formatDate(filters.statusChangeTimeRange[0])
+          : undefined,
+      statusChangeTimeEnd:
+        filters.statusChangeTimeRange && filters.statusChangeTimeRange[1]
+          ? formatDate(filters.statusChangeTimeRange[1])
+          : undefined,
       // v3.1 双模型优化新增排序参数
-      scoreOrder: filters.scoreOrder || undefined
+      scoreOrder: filters.scoreOrder || undefined,
     }
-    
+
     const res = await getSkidList(queryParams)
-    
+
     if (res.ok) {
-      skidList.value = res.data?.records as SkidRecord[] || []
+      skidList.value = (res.data?.records as SkidRecord[]) || []
       total.value = res.data?.total || 0
     } else {
       ElMessage.error(res.message || '获取雪橇列表失败')
@@ -429,8 +582,7 @@ const loadSkidList = async () => {
   } catch (error) {
     console.error('加载雪橇列表出错:', error)
     ElMessage.error('获取雪橇列表时出现错误')
-    
-   
+
     total.value = skidList.value.length
   } finally {
     loading.value = false
@@ -450,7 +602,7 @@ const editingSkid = ref<SkidRecord>({
   // v3.1 双模型优化新增字段
   pixelArea: undefined,
   lastPhotoSeg: undefined,
-  comprehensiveScore: undefined
+  comprehensiveScore: undefined,
 })
 const photoFile = ref<File | null>(null)
 const skidFormRef = ref<FormInstance>()
@@ -459,14 +611,14 @@ const skidFormRef = ref<FormInstance>()
 const skidRules = {
   skidId: [
     { required: true, message: '请输入雪橇编号', trigger: 'blur' },
-    { min: 2, max: 10, message: '长度在 2 到 10 个字符', trigger: 'blur' }
+    { min: 2, max: 10, message: '长度在 2 到 10 个字符', trigger: 'blur' },
   ],
   cleanStatus: [
-    { required: true, message: '请选择清洁度状态', trigger: 'change' }
+    { required: true, message: '请选择清洁度状态', trigger: 'change' },
   ],
   onlineStatus: [
-    { required: true, message: '请选择上下线状态', trigger: 'change' }
-  ]
+    { required: true, message: '请选择上下线状态', trigger: 'change' },
+  ],
 }
 
 // 打开编辑对话框
@@ -484,47 +636,45 @@ const openAddSkidDialog = () => {
     cleanStatus: 'C',
     inspectionTime: '',
     onlineStatus: 'online',
-    statusChangeTime:'',
+    statusChangeTime: '',
     remarks: '',
     // v3.1 双模型优化新增字段（新增时为空）
     pixelArea: undefined,
     lastPhotoSeg: undefined,
-    comprehensiveScore: undefined
+    comprehensiveScore: undefined,
   }
   editDialogVisible.value = true
 }
 
-
-
 // 提交表单
 const submitSkidForm = async () => {
   if (!skidFormRef.value) return
-  
+
   await skidFormRef.value.validate(async (valid) => {
     if (valid) {
       // 设置当前时间
       const now = formatDate(new Date())
-      
+
       // if (editingSkid.value.cleanStatus !== (isAddingSkid.value ? 'C' : getOriginalSkid(editingSkid.value.skidId)?.cleanStatus)) {
       //   editingSkid.value.inspectionTime = now
       // }
-      
+
       // if (editingSkid.value.onlineStatus !== (isAddingSkid.value ? 'online' : getOriginalSkid(editingSkid.value.skidId)?.onlineStatus)) {
       //   editingSkid.value.statusChangeTime = now
       // }
-      
+
       // 处理照片（在实际应用中，这里会上传照片到服务器）
       if (photoFile.value) {
         // 模拟上传成功后的URL（实际中这里会用服务器返回的URL）
         const randomPhoto = [
           'https://img1.baidu.com/it/u=3571041241,4255270&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500',
           'https://img1.baidu.com/it/u=3746746777,868920430&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=333',
-          'https://img0.baidu.com/it/u=3655449823,424301349&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=333'
+          'https://img0.baidu.com/it/u=3655449823,424301349&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=333',
         ]
         const randomIndex = Math.floor(Math.random() * randomPhoto.length)
         editingSkid.value.lastPhoto = randomPhoto[randomIndex]
       }
-      
+
       if (isAddingSkid.value) {
         // 添加新雪橇
         const params: AddSkidParams = {
@@ -532,14 +682,14 @@ const submitSkidForm = async () => {
           cleanStatus: editingSkid.value.cleanStatus,
           onlineStatus: editingSkid.value.onlineStatus,
           remarks: editingSkid.value.remarks || '',
-          inspectionTime:'',
-          statusChangeTime:'',
-          lastPhoto:'',
-          createdAt:'',
-          updatedAt:'',
-          photo: photoFile.value || undefined
+          inspectionTime: '',
+          statusChangeTime: '',
+          lastPhoto: '',
+          createdAt: '',
+          updatedAt: '',
+          photo: photoFile.value || undefined,
         }
-        
+
         try {
           loading.value = true
           const res = await addSkid(params)
@@ -553,7 +703,7 @@ const submitSkidForm = async () => {
           }
         } catch (error) {
           console.error('添加雪橇出错:', error)
-          ElMessage.error('添加雪橇时出现错误')      
+          ElMessage.error('添加雪橇时出现错误')
           editDialogVisible.value = false
         } finally {
           loading.value = false
@@ -565,16 +715,18 @@ const submitSkidForm = async () => {
           cleanStatus: editingSkid.value.cleanStatus,
           onlineStatus: editingSkid.value.onlineStatus,
           remarks: editingSkid.value.remarks,
-          photo: photoFile.value || undefined
+          photo: photoFile.value || undefined,
         }
-        
+
         // 只有当onlineStatus发生变化时，才传递statusChangeTime参数
-        const originalSkid = getOriginalSkid(editingSkid.value.skidId)     
-        if (originalSkid && editingSkid.value.onlineStatus !== originalSkid?.onlineStatus) {
-         
+        const originalSkid = getOriginalSkid(editingSkid.value.skidId)
+        if (
+          originalSkid &&
+          editingSkid.value.onlineStatus !== originalSkid?.onlineStatus
+        ) {
           params.statusChangeTime = now
         }
-        
+
         try {
           loading.value = true
           const res = await updateSkid(params)
@@ -588,7 +740,7 @@ const submitSkidForm = async () => {
           }
         } catch (error) {
           console.error('更新雪橇信息出错:', error)
-          ElMessage.error('更新雪橇信息时出现错误')         
+          ElMessage.error('更新雪橇信息时出现错误')
           editDialogVisible.value = false
         } finally {
           loading.value = false
@@ -602,7 +754,7 @@ const submitSkidForm = async () => {
 
 // 获取原始雪橇数据
 const getOriginalSkid = (skidId: string): SkidRecord | undefined => {
-  return skidList.value.find(item => item.skidId === skidId)
+  return skidList.value.find((item) => item.skidId === skidId)
 }
 
 // 格式化日期
@@ -613,20 +765,26 @@ const formatDate = (date: Date): string => {
   const hours = String(date.getHours()).padStart(2, '0')
   const minutes = String(date.getMinutes()).padStart(2, '0')
   const seconds = String(date.getSeconds()).padStart(2, '0')
-  
+
   return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`
 }
 
 // v3.1 双模型优化：格式化新字段显示
 const formattedComprehensiveScore = computed(() => {
-  if (editingSkid.value.comprehensiveScore !== undefined && editingSkid.value.comprehensiveScore !== null) {
+  if (
+    editingSkid.value.comprehensiveScore !== undefined &&
+    editingSkid.value.comprehensiveScore !== null
+  ) {
     return editingSkid.value.comprehensiveScore.toFixed(3)
   }
   return ''
 })
 
 const formattedPixelArea = computed(() => {
-  if (editingSkid.value.pixelArea !== undefined && editingSkid.value.pixelArea !== null) {
+  if (
+    editingSkid.value.pixelArea !== undefined &&
+    editingSkid.value.pixelArea !== null
+  ) {
     return `${editingSkid.value.pixelArea} px²`
   }
   return ''
@@ -646,7 +804,7 @@ const resetFilters = () => {
   filters.inspectionTimeRange = []
   filters.statusChangeTimeRange = []
   filters.scoreOrder = 'desc' // 重置为默认降序
-  
+
   // 重置后自动查询
   searchData()
 }
@@ -657,11 +815,15 @@ const saveCurrentFilters = () => {
     skidId: filters.skidId,
     cleanStatus: filters.cleanStatus,
     onlineStatus: filters.onlineStatus,
-    inspectionTimeRange: filters.inspectionTimeRange ? [...filters.inspectionTimeRange] : [],
-    statusChangeTimeRange: filters.statusChangeTimeRange ? [...filters.statusChangeTimeRange] : [],
+    inspectionTimeRange: filters.inspectionTimeRange
+      ? [...filters.inspectionTimeRange]
+      : [],
+    statusChangeTimeRange: filters.statusChangeTimeRange
+      ? [...filters.statusChangeTimeRange]
+      : [],
     scoreOrder: filters.scoreOrder,
     currentPage: currentPage.value,
-    pageSize: pageSize.value
+    pageSize: pageSize.value,
   }
   filterStore.saveFilters(currentFilters)
 }
@@ -670,10 +832,10 @@ const saveCurrentFilters = () => {
 const viewCleanHistory = (skidId: string) => {
   // 保存当前筛选条件
   saveCurrentFilters()
-  
+
   router.push({
     path: '/skid/history-clean',
-    query: { skidId }
+    query: { skidId },
   })
 }
 
@@ -681,10 +843,10 @@ const viewCleanHistory = (skidId: string) => {
 const viewStatusHistory = (skidId: string) => {
   // 保存当前筛选条件
   saveCurrentFilters()
-  
+
   router.push({
     path: '/skid/history-status',
-    query: { skidId }
+    query: { skidId },
   })
 }
 
@@ -719,7 +881,7 @@ const handleKeydown = (event: KeyboardEvent) => {
 const restoreSavedFilters = () => {
   if (filterStore.hasSavedFilters) {
     const savedFilters = filterStore.restoreFilters()
-    
+
     // 恢复筛选条件
     filters.skidId = savedFilters.skidId
     filters.cleanStatus = savedFilters.cleanStatus
@@ -727,14 +889,14 @@ const restoreSavedFilters = () => {
     filters.inspectionTimeRange = savedFilters.inspectionTimeRange
     filters.statusChangeTimeRange = savedFilters.statusChangeTimeRange
     filters.scoreOrder = savedFilters.scoreOrder
-    
+
     // 恢复分页信息
     currentPage.value = savedFilters.currentPage
     pageSize.value = savedFilters.pageSize
-    
+
     // 清除保存的筛选条件，避免重复恢复
     filterStore.clearSavedFilters()
-    
+
     return true
   }
   return false
@@ -744,70 +906,76 @@ const restoreSavedFilters = () => {
 onMounted(() => {
   // 检查是否需要恢复筛选条件（从历史页面返回）
   const shouldRestore = route.query.restore === 'true'
-  
+
   // 检查是否从Dashboard页面跳转过来，需要应用自动筛选
   const isAutoFilter = route.query.autoFilter === 'true'
   const urlOnlineStatus = route.query.onlineStatus as string
   const urlCleanStatus = route.query.cleanStatus as string
-  
+
   if (shouldRestore) {
     // 从历史页面返回，尝试恢复保存的筛选条件
     const isRestored = restoreSavedFilters()
     if (isRestored) {
       ElMessage.success('已恢复之前的筛选条件')
     }
-    
+
     // 清除URL中的restore参数，避免刷新时重复恢复
     router.replace({ path: '/skid/home' })
-  } else if (isAutoFilter && (urlOnlineStatus !== undefined || urlCleanStatus !== undefined)) {
+  } else if (
+    isAutoFilter &&
+    (urlOnlineStatus !== undefined || urlCleanStatus !== undefined)
+  ) {
     // 从Dashboard跳转过来，应用自动筛选
-    
+
     // 重置其他筛选条件，专注于单一筛选
     filters.skidId = ''
     filters.inspectionTimeRange = []
     filters.statusChangeTimeRange = []
     filters.scoreOrder = 'desc'
     currentPage.value = 1
-    
+
     let filterMessage = '已自动筛选 '
-    
+
     if (urlOnlineStatus !== undefined) {
       // 从KPI卡片跳转过来，应用上下线状态筛选
       filters.onlineStatus = urlOnlineStatus
       filters.cleanStatus = '' // 重置清洁度状态筛选
-      
+
       const statusMap = {
-        'online': '在线',
-        'offline': '离线', 
-        'cleaning': '清洁中',
-        '': '全部'
+        online: '在线',
+        offline: '离线',
+        cleaning: '清洁中',
+        '': '全部',
       }
-      const statusText = statusMap[urlOnlineStatus as keyof typeof statusMap] || '未知状态'
+      const statusText =
+        statusMap[urlOnlineStatus as keyof typeof statusMap] || '未知状态'
       filterMessage += `${statusText} 状态的雪橇`
     } else if (urlCleanStatus !== undefined) {
       // 从清洁度状态分布饼图跳转过来，应用清洁度状态筛选
       filters.cleanStatus = urlCleanStatus
       filters.onlineStatus = '' // 重置上下线状态筛选
-      
+
       const cleanStatusMap = {
-        'C': '干净 (C)',
-        'M': '中度 (M)',
-        'S': '严重 (S)',
-        '': '全部'
+        C: '干净 (C)',
+        M: '中度 (M)',
+        S: '严重 (S)',
+        '': '全部',
       }
-      const statusText = cleanStatusMap[urlCleanStatus as keyof typeof cleanStatusMap] || '未知状态'
+      const statusText =
+        cleanStatusMap[urlCleanStatus as keyof typeof cleanStatusMap] ||
+        '未知状态'
       filterMessage += `${statusText} 清洁度的雪橇`
     }
-    
+
     ElMessage.success(filterMessage)
-    
+
     // 清除URL中的自动筛选参数，避免刷新时重复应用
     router.replace({ path: '/skid/home' })
   }
-  
+
   // 加载数据（如果恢复了筛选条件，会使用恢复的条件加载）
   loadSkidList()
-  
+
   // 添加键盘事件监听
   window.addEventListener('keydown', handleKeydown)
 })
@@ -984,7 +1152,7 @@ onUnmounted(() => {
     flex-direction: column;
     gap: 12px;
   }
-  
+
   .time-filter-item {
     max-width: 100%;
   }
@@ -995,7 +1163,7 @@ onUnmounted(() => {
     flex-wrap: wrap;
     gap: 8px;
   }
-  
+
   .filter-clean,
   .filter-online,
   .filter-score {
@@ -1008,23 +1176,23 @@ onUnmounted(() => {
     flex-direction: column;
     gap: 8px;
   }
-  
+
   .filter-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .time-filter-item {
     flex-direction: column;
     align-items: flex-start;
   }
-  
+
   .time-filter-item .filter-label {
     width: 100%;
     text-align: left;
     padding-right: 0;
     margin-bottom: 6px;
   }
-  
+
   .time-filter-item .date-picker-wrapper {
     width: 100%;
   }
@@ -1033,41 +1201,41 @@ onUnmounted(() => {
   .filter-skid {
     width: 100%;
   }
-  
+
   .filter-clean,
   .filter-online,
   .filter-score {
     min-width: 100%;
   }
-  
+
   /* 照片布局响应式 */
   .photo-row {
     flex-direction: column;
     gap: 15px;
   }
-  
+
   .photo-col {
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  
+
   .photo-placeholder {
     margin: 0 auto;
   }
 }
 
 .text-success {
-  color: #67C23A;
+  color: #67c23a;
 }
 
 .text-warning {
-  color: #E6A23C;
+  color: #e6a23c;
 }
 
 .text-danger {
-  color: #F56C6C;
+  color: #f56c6c;
 }
 
 .image-error {
@@ -1083,7 +1251,7 @@ onUnmounted(() => {
 /* 综合评分显示样式 */
 .score-value {
   font-weight: 600;
-  color: #409EFF;
+  color: #409eff;
   font-size: 12px;
 }
 
@@ -1185,39 +1353,39 @@ onUnmounted(() => {
 
 /* 清洁度状态样式 */
 .status-clean {
-  background-color: #13CE66;
+  background-color: #13ce66;
   border-color: #0ca757;
 }
 
 .status-medium {
-  background-color: #FFBA00;
+  background-color: #ffba00;
   border-color: #e6a700;
 }
 
 .status-severe {
-  background-color: #FF4949;
+  background-color: #ff4949;
   border-color: #f03737;
 }
 
 /* 上下线状态样式 */
 .status-online {
-  background-color: #13CE66;
+  background-color: #13ce66;
   border-color: #0ca757;
 }
 
 .status-offline {
-  background-color: #8492A6;
+  background-color: #8492a6;
   border-color: #758195;
 }
 
 .status-cleaning {
-  background-color: #FFBA00;
+  background-color: #ffba00;
   border-color: #e6a700;
 }
 
 .status-online {
   color: white;
-  background-color: #67C23A;
+  background-color: #67c23a;
 }
 
 .status-offline {
@@ -1227,6 +1395,6 @@ onUnmounted(() => {
 
 .status-cleaning {
   color: white;
-  background-color: #E6A23C;
+  background-color: #e6a23c;
 }
-</style> 
+</style>

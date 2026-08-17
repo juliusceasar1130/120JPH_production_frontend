@@ -26,7 +26,7 @@ defineProps({
   height: {
     type: String,
     default: '16px',
-  }
+  },
 })
 </script>
 

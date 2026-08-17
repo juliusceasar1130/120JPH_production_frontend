@@ -1,4 +1,4 @@
-import { number } from "echarts";
+import { number } from 'echarts'
 
 //定义eines筛选DTO
 // export interface einesDto {
@@ -16,12 +16,12 @@ import { number } from "echarts";
 // }
 //返回数据类型
 export interface ResponseData {
-    "code": number,
-    "message": string,
-    "ok": boolean//没有用
+  code: number
+  message: string
+  ok: boolean //没有用
 }
 export interface changePointResponseData extends ResponseData {
-    data: []
+  data: []
 }
 // export interface historyDetail {
 //     part: number,
@@ -36,56 +36,56 @@ export interface changePointResponseData extends ResponseData {
 // }
 
 export interface AreaAndLine {
-    areaCh: string,
-    lines: string[]
+  areaCh: string
+  lines: string[]
 }
 export interface AreaAndLineList {
-    AreaAndLineList: AreaAndLine[]
+  AreaAndLineList: AreaAndLine[]
 }
 export interface AreaAndLineListResponseData extends ResponseData {
-    data: AreaAndLineList
+  data: AreaAndLineList
 }
 export interface query {
-    "areaCh": string,
-    "line": string,
-    "startTime": string,
-    "endTime": string,
-    "priority":number
+  areaCh: string
+  line: string
+  startTime: string
+  endTime: string
+  priority: number
 }
 export interface cpResult {
-    areaCh:string,
-    iddata:string,
-    idserver:string,
-    ioitem:string,
-    line:string,
-    localDts:string,
-    nameserver:string,
-    newValue:number,
-    oldValue:number,
-    userId:string,
-    equipmentCh:string,
-    lineCh:string,
-    nameParameter:string
+  areaCh: string
+  iddata: string
+  idserver: string
+  ioitem: string
+  line: string
+  localDts: string
+  nameserver: string
+  newValue: number
+  oldValue: number
+  userId: string
+  equipmentCh: string
+  lineCh: string
+  nameParameter: string
 }
 
 export interface cpMapResult {
-    id:string,
-    ioitem:string,
-    areaEn:string,
-    areaCh:string,
-    lineEn:string,
-    lineCh:string,
-    equipmentEn:string,
-    equipmentCh:number,
-    nameParameter:number,
-    line:string,
-    spare2:string,
-    spare3:string,    
+  id: string
+  ioitem: string
+  areaEn: string
+  areaCh: string
+  lineEn: string
+  lineCh: string
+  equipmentEn: string
+  equipmentCh: number
+  nameParameter: number
+  line: string
+  spare2: string
+  spare3: string
 }
 
-export type cpResultList= cpResult[]; 
-export interface mapQuery{
-    areaCh:string,
-    line:string,
-    keyWord:string
+export type cpResultList = cpResult[]
+export interface mapQuery {
+  areaCh: string
+  line: string
+  keyWord: string
 }

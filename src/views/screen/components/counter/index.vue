@@ -18,16 +18,15 @@ onMounted(() => {
   //初始化echarts实例
   let mycharts = echarts.init(charts.value)
   let option = {
-   title: {
+    title: {
       text: '车辆统计',
-      textStyle:{
-        color:'white'
+      textStyle: {
+        color: 'white',
+      },
+    },
+    tooltip: {},
 
-      }
-   },
-   tooltip: {},
-
-  /*  legend: {
+    /*  legend: {
 
       data: ['第一标准', '第二标准', '第三标准'],
       x: "center",
@@ -36,62 +35,61 @@ onMounted(() => {
          color: "#333"
       }
    }, */
-   color: ['#4c95d9', '#f6731b', '#8cd43f'],
-   radar: {
+    color: ['#4c95d9', '#f6731b', '#8cd43f'],
+    radar: {
       name: {
-         textStyle: {
-            //设置颜色
-            color: '#fff'
-         }
+        textStyle: {
+          //设置颜色
+          color: '#fff',
+        },
       },
       indicator: [
-         { name: 'A7l', max: 6500 },
-         { name: 'Tiguan-L', max: 16000 },
-         { name: 'ID3', max: 30000 },
-         { name: 'ID4', max: 38000 },
-         { name: 'ID6', max: 52000 },
-         { name: 'Q5', max: 25000 },
-         { name: 'TiguanX', max: 12345 }
+        { name: 'A7l', max: 6500 },
+        { name: 'Tiguan-L', max: 16000 },
+        { name: 'ID3', max: 30000 },
+        { name: 'ID4', max: 38000 },
+        { name: 'ID6', max: 52000 },
+        { name: 'Q5', max: 25000 },
+        { name: 'TiguanX', max: 12345 },
       ],
       center: ['50%', '50%'],
-      radius: "58%"
-   },
-   series: [{
-      name: '',
-      type: 'radar',
-      itemStyle: {
-         normal: {
+      radius: '58%',
+    },
+    series: [
+      {
+        name: '',
+        type: 'radar',
+        itemStyle: {
+          normal: {
             splitLine: {
-               lineStyle: {
-
-               }
+              lineStyle: {},
             },
             label: {
-               show: false,
-               textStyle: {
-               },
-               formatter: function (params) {
-                  return params.value;
-               }
+              show: false,
+              textStyle: {},
+              formatter: function (params) {
+                return params.value
+              },
             },
-         }
-      },
-      data: [
-         {
+          },
+        },
+        data: [
+          {
             value: [2400, 10000, 28000, 35000, 50000, 19000],
-            name: '第一标准'
-         },
-         {
+            name: '第一标准',
+          },
+          {
             value: [5000, 14000, 28000, 31000, 42000, 21000],
-            name: '第二标准'
-         },
-         {
+            name: '第二标准',
+          },
+          {
             value: [6000, 14000, 18000, 21000, 32000, 11000],
-            name: '第三标准'
-         }
-      ]
-   }]
-};
+            name: '第三标准',
+          },
+        ],
+      },
+    ],
+  }
   //设置配置项
   mycharts.setOption(option)
 })
@@ -103,7 +101,7 @@ onMounted(() => {
   height: 100%;
   background: url(../../images/dataScreen-main-cb.png) no-repeat;
   background-size: 100% 100%;
-  margin-top: 20px ;
+  margin-top: 20px;
   .title {
     p {
       color: white;

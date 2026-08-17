@@ -16,45 +16,51 @@
         <div class="login-form-container">
           <h2 class="welcome-title">欢迎登录</h2>
           <p class="welcome-subtitle">请使用您的账号密码登录系统</p>
-          
-          <el-form class="login-form" :model="loginForm" :rules="rules" ref="loginForms">
+
+          <el-form
+            class="login-form"
+            :model="loginForm"
+            :rules="rules"
+            ref="loginForms"
+          >
             <el-form-item prop="username">
-              <el-input 
-                :prefix-icon="User" 
-                v-model="loginForm.username" 
+              <el-input
+                :prefix-icon="User"
+                v-model="loginForm.username"
                 placeholder="请输入用户名"
-                size="large">
-              </el-input>
+                size="large"
+              ></el-input>
             </el-form-item>
-            
+
             <el-form-item prop="password">
-              <el-input 
-                type="password" 
-                :prefix-icon="Lock" 
-                show-password 
-                v-model="loginForm.password" 
+              <el-input
+                type="password"
+                :prefix-icon="Lock"
+                show-password
+                v-model="loginForm.password"
                 placeholder="请输入密码"
-                size="large">
-              </el-input>
+                size="large"
+              ></el-input>
             </el-form-item>
-            
+
             <div class="login-options">
               <el-checkbox v-model="rememberMe">记住我</el-checkbox>
               <a href="javascript:void(0)" class="forgot-password">忘记密码?</a>
             </div>
-            
+
             <el-form-item>
-              <el-button 
-                :loading="loading" 
-                class="login-btn" 
-                type="primary" 
-                size="large" 
-                @click="login">
+              <el-button
+                :loading="loading"
+                class="login-btn"
+                type="primary"
+                size="large"
+                @click="login"
+              >
                 登录系统
               </el-button>
             </el-form-item>
           </el-form>
-          
+
           <div class="login-footer">
             <p>智能车间管理系统 &copy; 2025</p>
           </div>
@@ -176,7 +182,7 @@ const rules = {
   display: flex;
   justify-content: center;
   align-items: center;
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -201,7 +207,7 @@ const rules = {
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  
+
   @media screen and (max-width: 992px) {
     width: 90%;
     flex-direction: column;
@@ -216,12 +222,12 @@ const rules = {
   align-items: center;
   justify-content: center;
   padding: 40px;
-  
+
   @media screen and (max-width: 992px) {
     width: 100%;
     padding: 40px 20px;
   }
-  
+
   @media screen and (max-width: 768px) {
     padding: 30px 20px;
   }
@@ -230,35 +236,35 @@ const rules = {
 .brand-info {
   text-align: center;
   color: white;
-  
+
   .logo-container {
     margin-bottom: 20px;
-    
+
     i {
       font-size: 60px;
-      
+
       @media screen and (max-width: 992px) {
         font-size: 50px;
       }
     }
   }
-  
+
   .system-name {
     font-size: 32px;
     font-weight: 600;
     margin-bottom: 20px;
-    
+
     @media screen and (max-width: 992px) {
       font-size: 28px;
     }
   }
-  
+
   .slogan {
     p {
       font-size: 16px;
       opacity: 0.9;
       line-height: 1.6;
-      
+
       @media screen and (max-width: 992px) {
         font-size: 14px;
       }
@@ -272,7 +278,7 @@ const rules = {
   align-items: center;
   justify-content: center;
   padding: 40px;
-  
+
   @media screen and (max-width: 992px) {
     width: 100%;
     padding: 40px 20px;
@@ -282,7 +288,7 @@ const rules = {
 .login-form-container {
   width: 100%;
   max-width: 400px;
-  
+
   .welcome-title {
     font-size: 28px;
     color: #333;
@@ -290,7 +296,7 @@ const rules = {
     font-weight: 600;
     text-align: center;
   }
-  
+
   .welcome-subtitle {
     font-size: 16px;
     color: #666;
@@ -303,31 +309,31 @@ const rules = {
   .el-form-item {
     margin-bottom: 25px;
   }
-  
+
   .login-options {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
-    
+
     .forgot-password {
       color: #1976d2;
       text-decoration: none;
       font-size: 14px;
-      
+
       &:hover {
         text-decoration: underline;
       }
     }
   }
-  
+
   .login-btn {
     width: 100%;
     height: 50px;
     font-size: 16px;
     background: linear-gradient(to right, #1976d2, #0d47a1);
     border: none;
-    
+
     &:hover {
       background: linear-gradient(to right, #1565c0, #0a3d8f);
     }
@@ -337,7 +343,7 @@ const rules = {
 .login-footer {
   margin-top: 40px;
   text-align: center;
-  
+
   p {
     color: #999;
     font-size: 14px;

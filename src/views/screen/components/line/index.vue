@@ -29,7 +29,7 @@ onMounted(() => {
         //是否显示分隔线。默认数值轴显示，类目轴不显示。
         show: false,
       },
-      data:['周一','周二','周三','周四','周五','周六','周日']
+      data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
     },
     yAxis: {
       splitLine: {
@@ -37,14 +37,13 @@ onMounted(() => {
         show: false,
       },
       //轴的设置
-      axisLine:{
-        show:true,
+      axisLine: {
+        show: true,
       },
       //刻度
-      axisTick:{
-        show:true,
-
-      }
+      axisTick: {
+        show: true,
+      },
     },
     //布局
     grid: {
@@ -105,7 +104,6 @@ onMounted(() => {
   }
   .charts {
     height: calc(100% - 40px);
-    
   }
 }
 </style>

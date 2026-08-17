@@ -23,13 +23,23 @@
             <el-icon class="title-icon"><Connection /></el-icon>
             面漆雪橇返回线监控
           </h1>
-          <div class="config-info-container" @click="showSkidConfigInfo" title="点击查看详细配置信息">
-            <p class="config-info-item">配置说明</p>        
+          <div
+            class="config-info-container"
+            @click="showSkidConfigInfo"
+            title="点击查看详细配置信息"
+          >
+            <p class="config-info-item">配置说明</p>
           </div>
         </div>
         <div class="connection-status">
-          <el-tag 
-            :type="connectionStatus === 'connected' ? 'success' : connectionStatus === 'connecting' ? 'warning' : 'danger'"
+          <el-tag
+            :type="
+              connectionStatus === 'connected'
+                ? 'success'
+                : connectionStatus === 'connecting'
+                  ? 'warning'
+                  : 'danger'
+            "
             effect="dark"
           >
             <el-icon>
@@ -48,71 +58,82 @@
       <!-- 控制面板 -->
       <transition name="slide-panel">
         <el-aside v-if="showControlPanel" width="300px" class="control-panel">
-        <el-card class="control-card" shadow="hover">
-          <template #header>
-            <div class="card-header">
-              <el-icon><Setting /></el-icon>
-              <span>连接控制</span>
-            </div>
-          </template>
-          
-          <!-- WebSocket连接配置 -->
-          <div class="connection-config">
-            <el-form label-position="top" size="small">
-              <el-form-item label="WebSocket服务器地址">
-                <el-input 
-                  v-model="wsUrl" 
-                  placeholder="ws://172.21.12.73/ws/emosweb"
-                  :disabled="connectionStatus === 'connected'"
-                >
-                  <template #prepend>ws://</template>
-                </el-input>
-              </el-form-item>
-              
-              <el-form-item>
-                <el-button 
-                  type="primary" 
-                  @click="connectWebSocket"
-                  :disabled="connectionStatus === 'connected' || connectionStatus === 'connecting'"
-                  style="width: 100%"
-                >
-                  <el-icon><VideoPlay /></el-icon>
-                  连接服务器
-                </el-button>
-              </el-form-item>
-              
-              <el-form-item>
-                <el-button 
-                  type="danger" 
-                  @click="disconnectWebSocket"
-                  :disabled="connectionStatus === 'disconnected'"
-                  style="width: 100%"
-                >
-                  <el-icon><VideoPause /></el-icon>
-                  断开连接
-                </el-button>
-              </el-form-item>
-            </el-form>
-          </div>
+          <el-card class="control-card" shadow="hover">
+            <template #header>
+              <div class="card-header">
+                <el-icon><Setting /></el-icon>
+                <span>连接控制</span>
+              </div>
+            </template>
 
-          <!-- 统计信息 -->
-          <div class="statistics">
-            <el-descriptions title="连接统计" :column="1" size="small" border>
-              <el-descriptions-item label="心跳次数">{{ heartbeatCount }}</el-descriptions-item>
-              <el-descriptions-item label="收到消息">{{ messageCount }}</el-descriptions-item>
-              <el-descriptions-item label="监控点位">{{ deviceData.length }}</el-descriptions-item>
-              <el-descriptions-item label="连接时长">{{ connectionDuration }}</el-descriptions-item>
-            </el-descriptions>
-          </div>
-        </el-card>
+            <!-- WebSocket连接配置 -->
+            <div class="connection-config">
+              <el-form label-position="top" size="small">
+                <el-form-item label="WebSocket服务器地址">
+                  <el-input
+                    v-model="wsUrl"
+                    placeholder="ws://172.21.12.73/ws/emosweb"
+                    :disabled="connectionStatus === 'connected'"
+                  >
+                    <template #prepend>ws://</template>
+                  </el-input>
+                </el-form-item>
+
+                <el-form-item>
+                  <el-button
+                    type="primary"
+                    @click="connectWebSocket"
+                    :disabled="
+                      connectionStatus === 'connected' ||
+                      connectionStatus === 'connecting'
+                    "
+                    style="width: 100%"
+                  >
+                    <el-icon><VideoPlay /></el-icon>
+                    连接服务器
+                  </el-button>
+                </el-form-item>
+
+                <el-form-item>
+                  <el-button
+                    type="danger"
+                    @click="disconnectWebSocket"
+                    :disabled="connectionStatus === 'disconnected'"
+                    style="width: 100%"
+                  >
+                    <el-icon><VideoPause /></el-icon>
+                    断开连接
+                  </el-button>
+                </el-form-item>
+              </el-form>
+            </div>
+
+            <!-- 统计信息 -->
+            <div class="statistics">
+              <el-descriptions title="连接统计" :column="1" size="small" border>
+                <el-descriptions-item label="心跳次数">
+                  {{ heartbeatCount }}
+                </el-descriptions-item>
+                <el-descriptions-item label="收到消息">
+                  {{ messageCount }}
+                </el-descriptions-item>
+                <el-descriptions-item label="监控点位">
+                  {{ deviceData.length }}
+                </el-descriptions-item>
+                <el-descriptions-item label="连接时长">
+                  {{ connectionDuration }}
+                </el-descriptions-item>
+              </el-descriptions>
+            </div>
+          </el-card>
         </el-aside>
       </transition>
 
-          <!-- 数据展示区域 -->
+      <!-- 数据展示区域 -->
       <el-main class="data-display">
         <el-card class="data-card" shadow="hover">
           <template #header v-if="showControlPanel">
-            <div class="card-header">                         
+            <div class="card-header">
               <div class="header-actions">
                 <el-button size="small" @click="clearData">
                   <el-icon><Delete /></el-icon>
@@ -137,13 +158,15 @@
                     </div>
                     <div class="dashboard-content">
                       <div class="dashboard-label">Purple雪橇数量</div>
-                      <div class="dashboard-value purple-value">{{ purpleSkidCount }}</div>
+                      <div class="dashboard-value purple-value">
+                        {{ purpleSkidCount }}
+                      </div>
                       <div class="dashboard-desc">数据值 > 5999</div>
                     </div>
                   </div>
                 </el-card>
               </el-col>
-              
+
               <el-col :span="6">
                 <el-card class="dashboard-card normal-card" shadow="hover">
                   <div class="dashboard-item">
@@ -152,13 +175,15 @@
                     </div>
                     <div class="dashboard-content">
                       <div class="dashboard-label">常规雪橇数量</div>
-                      <div class="dashboard-value normal-value">{{ normalSkidCount }}</div>
+                      <div class="dashboard-value normal-value">
+                        {{ normalSkidCount }}
+                      </div>
                       <div class="dashboard-desc">数据值 ≤ 5999</div>
                     </div>
                   </div>
                 </el-card>
               </el-col>
-              
+
               <el-col :span="6">
                 <el-card class="dashboard-card total-card" shadow="hover">
                   <div class="dashboard-item">
@@ -167,13 +192,15 @@
                     </div>
                     <div class="dashboard-content">
                       <div class="dashboard-label">总雪橇数量</div>
-                      <div class="dashboard-value total-value">{{ totalSkidCount }}</div>
+                      <div class="dashboard-value total-value">
+                        {{ totalSkidCount }}
+                      </div>
                       <div class="dashboard-desc">全部统计</div>
                     </div>
                   </div>
                 </el-card>
               </el-col>
-              
+
               <el-col :span="6">
                 <el-card class="dashboard-card info-card" shadow="hover">
                   <div class="dashboard-item">
@@ -182,7 +209,13 @@
                     </div>
                     <div class="dashboard-content">
                       <div class="dashboard-label">在线设备</div>
-                      <div class="dashboard-value info-value">{{ deviceData.filter(row => row.connectionStatus === 'online').length }}</div>
+                      <div class="dashboard-value info-value">
+                        {{
+                          deviceData.filter(
+                            (row) => row.connectionStatus === 'online',
+                          ).length
+                        }}
+                      </div>
                       <div class="dashboard-desc">实时统计</div>
                     </div>
                   </div>
@@ -192,23 +225,31 @@
           </div>
 
           <!-- 数据表格 -->
-          <el-table 
-            :data="deviceData" 
-            stripe 
+          <el-table
+            :data="deviceData"
+            stripe
             highlight-current-row
-            style="width: 100%;"
+            style="width: 100%"
             max-height="calc(100vh - 300px)"
             size="default"
             v-loading="tableLoading"
             element-loading-text="正在接收数据..."
             :fit="true"
             :table-layout="showAdvancedColumns ? 'fixed' : 'auto'"
-            :class="{'table-simplified': !showAdvancedColumns, 'larger-table-font': true}"
+            :class="{
+              'table-simplified': !showAdvancedColumns,
+              'larger-table-font': true,
+            }"
           >
-            <el-table-column type="index" label="序号" width="60" align="center" />
-            <el-table-column 
-              prop="plc" 
-              label="PLC设备" 
+            <el-table-column
+              type="index"
+              label="序号"
+              width="60"
+              align="center"
+            />
+            <el-table-column
+              prop="plc"
+              label="PLC设备"
               :width="showAdvancedColumns ? '100' : null"
               :min-width="showAdvancedColumns ? '100' : '150'"
               align="center"
@@ -217,9 +258,9 @@
                 <el-tag size="small" type="primary">{{ scope.row.plc }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column 
-              prop="RBindex" 
-              label="滚床编号" 
+            <el-table-column
+              prop="RBindex"
+              label="滚床编号"
               :width="showAdvancedColumns ? '120' : null"
               :min-width="showAdvancedColumns ? '120' : '150'"
               align="center"
@@ -231,24 +272,28 @@
                 <span v-else class="text-gray-400">-</span>
               </template>
             </el-table-column>
-            
-            <el-table-column 
-              prop="value" 
-              label="数据值" 
+
+            <el-table-column
+              prop="value"
+              label="数据值"
               :width="showAdvancedColumns ? '300' : null"
               :min-width="showAdvancedColumns ? '300' : '400'"
-              align="center" 
+              align="center"
               show-overflow-tooltip
             >
               <template #default="scope">
-                <el-tooltip 
+                <el-tooltip
                   :content="`服务器时间: ${scope.row.serverTimestamp || '未知'}\n数据源: ${scope.row.source || '未知'}`"
                   placement="top"
                   :disabled="!scope.row.hasData"
                 >
-                  <el-tag 
-                    size="small" 
-                    :type="scope.row.hasData ? getValueColorType(scope.row.value) : 'info'"
+                  <el-tag
+                    size="small"
+                    :type="
+                      scope.row.hasData
+                        ? getValueColorType(scope.row.value)
+                        : 'info'
+                    "
                     :effect="scope.row.updateCount > 0 ? 'dark' : 'plain'"
                   >
                     {{ scope.row.value || '等待数据' }}
@@ -256,73 +301,107 @@
                 </el-tooltip>
               </template>
             </el-table-column>
-            
-            <el-table-column 
-              prop="skidCount" 
-              label="雪橇数量" 
+
+            <el-table-column
+              prop="skidCount"
+              label="雪橇数量"
               :width="showAdvancedColumns ? '100' : null"
               :min-width="showAdvancedColumns ? '100' : '120'"
               align="center"
             >
               <template #default="scope">
-                <el-tag 
-                  size="small" 
-                  :type="scope.row.hasData ? getValueColorType(scope.row.value) : 'info'"
-                  v-if="scope.row.factor && scope.row.value && parseFloat(scope.row.value) > 0"
+                <el-tag
+                  size="small"
+                  :type="
+                    scope.row.hasData
+                      ? getValueColorType(scope.row.value)
+                      : 'info'
+                  "
+                  v-if="
+                    scope.row.factor &&
+                    scope.row.value &&
+                    parseFloat(scope.row.value) > 0
+                  "
                 >
-                  {{ calculateSkidCount(scope.row.factor, scope.row.value, scope.row.weight) }}
+                  {{
+                    calculateSkidCount(
+                      scope.row.factor,
+                      scope.row.value,
+                      scope.row.weight,
+                    )
+                  }}
                 </el-tag>
                 <span v-else class="text-gray-400">-</span>
               </template>
             </el-table-column>
-            
-            <el-table-column 
-              prop="connectionStatus" 
-              label="连接状态" 
+
+            <el-table-column
+              prop="connectionStatus"
+              label="连接状态"
               :width="showAdvancedColumns ? '60' : null"
               :min-width="showAdvancedColumns ? '60' : '100'"
               align="center"
             >
               <template #default="scope">
-                <el-tag 
-                  size="small" 
+                <el-tag
+                  size="small"
                   :type="getStatusType(scope.row.connectionStatus)"
                 >
                   <el-icon>
-                    <CircleCheck v-if="scope.row.connectionStatus === 'online'" />
-                    <Loading v-else-if="scope.row.connectionStatus === 'waiting'" />
+                    <CircleCheck
+                      v-if="scope.row.connectionStatus === 'online'"
+                    />
+                    <Loading
+                      v-else-if="scope.row.connectionStatus === 'waiting'"
+                    />
                     <CircleClose v-else />
                   </el-icon>
                   {{ getStatusText(scope.row.connectionStatus) }}
                 </el-tag>
               </template>
             </el-table-column>
-            
-            <el-table-column 
-              prop="lastUpdateTime" 
-              label="最后更新" 
+
+            <el-table-column
+              prop="lastUpdateTime"
+              label="最后更新"
               :width="showAdvancedColumns ? '140' : null"
               :min-width="showAdvancedColumns ? '140' : '180'"
               align="center"
             >
               <template #default="scope">
-                <el-tag 
-                  size="small" 
+                <el-tag
+                  size="small"
                   :type="scope.row.lastUpdateTime ? 'success' : 'info'"
                 >
-                  {{ scope.row.lastUpdateTime ? formatTime(scope.row.lastUpdateTime) : '等待数据' }}
+                  {{
+                    scope.row.lastUpdateTime
+                      ? formatTime(scope.row.lastUpdateTime)
+                      : '等待数据'
+                  }}
                 </el-tag>
               </template>
-            </el-table-column>           
+            </el-table-column>
 
-            
             <!-- 高级列 - 默认隐藏，通过Ctrl+M切换 -->
-            <el-table-column v-if="showAdvancedColumns" prop="tag" label="数据点位标签" align="center" min-width="300" show-overflow-tooltip />
-            
-            <el-table-column v-if="showAdvancedColumns" prop="quality" label="数据质量" width="80" align="center">
+            <el-table-column
+              v-if="showAdvancedColumns"
+              prop="tag"
+              label="数据点位标签"
+              align="center"
+              min-width="300"
+              show-overflow-tooltip
+            />
+
+            <el-table-column
+              v-if="showAdvancedColumns"
+              prop="quality"
+              label="数据质量"
+              width="80"
+              align="center"
+            >
               <template #default="scope">
-                <el-tag 
-                  size="small" 
+                <el-tag
+                  size="small"
                   :type="getQualityType(scope.row.quality)"
                   v-if="scope.row.quality !== null"
                 >
@@ -331,26 +410,48 @@
                 <span v-else class="text-gray-400">-</span>
               </template>
             </el-table-column>
-            
-            <el-table-column v-if="showAdvancedColumns" prop="updateCount" label="更新次数" width="80" align="center">
+
+            <el-table-column
+              v-if="showAdvancedColumns"
+              prop="updateCount"
+              label="更新次数"
+              width="80"
+              align="center"
+            >
               <template #default="scope">
-                <el-tag size="small" type="info">{{ scope.row.updateCount }}</el-tag>
+                <el-tag size="small" type="info">
+                  {{ scope.row.updateCount }}
+                </el-tag>
               </template>
             </el-table-column>
-            
-            <el-table-column v-if="showAdvancedColumns" prop="factor" label="Factor" width="120" align="center">
+
+            <el-table-column
+              v-if="showAdvancedColumns"
+              prop="factor"
+              label="Factor"
+              width="120"
+              align="center"
+            >
               <template #default="scope">
                 <el-tag size="small" type="info" v-if="scope.row.factor">
                   <span v-if="typeof scope.row.factor === 'object'">
-                    norm:{{ scope.row.factor.norm || 0 }}, e5:{{ scope.row.factor.e5 || 0 }}
+                    norm:{{ scope.row.factor.norm || 0 }}, e5:{{
+                      scope.row.factor.e5 || 0
+                    }}
                   </span>
                   <span v-else>{{ scope.row.factor }}</span>
                 </el-tag>
                 <span v-else class="text-gray-400">-</span>
               </template>
             </el-table-column>
-            
-            <el-table-column v-if="showAdvancedColumns" prop="weight" label="Weight" width="80" align="center">
+
+            <el-table-column
+              v-if="showAdvancedColumns"
+              prop="weight"
+              label="Weight"
+              width="80"
+              align="center"
+            >
               <template #default="scope">
                 <el-tag size="small" type="info" v-if="scope.row.weight">
                   {{ scope.row.weight }}
@@ -358,10 +459,18 @@
                 <span v-else class="text-gray-400">-</span>
               </template>
             </el-table-column>
-            
-            <el-table-column v-if="showAdvancedColumns" prop="type" label="消息类型" width="100" align="center">
+
+            <el-table-column
+              v-if="showAdvancedColumns"
+              prop="type"
+              label="消息类型"
+              width="100"
+              align="center"
+            >
               <template #default="scope">
-                <el-tag size="small" type="warning">{{ scope.row.type }}</el-tag>
+                <el-tag size="small" type="warning">
+                  {{ scope.row.type }}
+                </el-tag>
               </template>
             </el-table-column>
           </el-table>
@@ -374,21 +483,21 @@
 <script setup>
 import { ref, reactive, onMounted, onUnmounted, computed } from 'vue'
 import { ElMessage, ElNotification, ElMessageBox } from 'element-plus'
-import { 
-  Connection, 
-  CircleCheck, 
-  Loading, 
-  CircleClose, 
-  Setting, 
-  VideoPlay, 
-  VideoPause, 
-  Monitor, 
-  Delete, 
+import {
+  Connection,
+  CircleCheck,
+  Loading,
+  CircleClose,
+  Setting,
+  VideoPlay,
+  VideoPause,
+  Monitor,
+  Delete,
   Refresh,
   TrendCharts,
   DataAnalysis,
   PieChart,
-  DataBoard
+  DataBoard,
 } from '@element-plus/icons-vue'
 import deviceConfig from '../config/deviceConfig.json'
 
@@ -414,7 +523,7 @@ const deviceRowMap = ref(new Map())
 const deviceParams = ref([
   // 动态展开 deviceConfig.config 中所有键的内容
   // Object.values() 获取 config 对象中所有值（数组），然后使用 flat() 将嵌套数组扁平化为单一数组
-  ...Object.values(deviceConfig.config).flat()
+  ...Object.values(deviceConfig.config).flat(),
 ])
 // 引入配置参数用于说明
 const e5factor = ref(deviceConfig.factor.e5)
@@ -441,43 +550,43 @@ const connectionStatusText = computed(() => {
  */
 const initializeDeviceTable = () => {
   console.log('正在初始化设备数据表格...')
-  
+
   // 清空现有数据
   deviceData.value = []
   deviceRowMap.value.clear()
-  
+
   // 根据配置文件生成表格行
   deviceParams.value.forEach((param, index) => {
     // 创建设备行标识符 (plc + tag 的组合)
     const deviceKey = `${param.plc}_${param.tag}`
-    
+
     // 创建设备数据行对象
     const deviceRow = {
       id: deviceKey,
       plc: param.plc,
       tag: param.tag,
-      value: null,                           // 当前数据值
-      type: param.type,                      // 消息类型
-      connectionStatus: 'waiting',           // 连接状态: waiting/online/offline
-      lastUpdateTime: null,                  // 最后更新时间（客户端时间）
-      hasData: false,                        // 是否已收到数据
-      updateCount: 0,                        // 数据更新次数
-      timestamp: null,                       // 首次接收时间
-      quality: null,                         // 数据质量（来自服务器）
-      source: null,                          // 数据源（来自服务器）
-      serverTimestamp: null,                 // 服务器时间戳
-      RBindex: param.RBindex || null,        // 滚床编号
-      factor: param.factor || null,          // 系数
-      weight: param.weight || null           // 权重
+      value: null, // 当前数据值
+      type: param.type, // 消息类型
+      connectionStatus: 'waiting', // 连接状态: waiting/online/offline
+      lastUpdateTime: null, // 最后更新时间（客户端时间）
+      hasData: false, // 是否已收到数据
+      updateCount: 0, // 数据更新次数
+      timestamp: null, // 首次接收时间
+      quality: null, // 数据质量（来自服务器）
+      source: null, // 数据源（来自服务器）
+      serverTimestamp: null, // 服务器时间戳
+      RBindex: param.RBindex || null, // 滚床编号
+      factor: param.factor || null, // 系数
+      weight: param.weight || null, // 权重
     }
-    
+
     // 添加到表格数据数组
     deviceData.value.push(deviceRow)
-    
+
     // 建立设备标识与行索引的映射关系，便于快速查找
     deviceRowMap.value.set(deviceKey, index)
   })
-  
+
   console.log(`表格初始化完成，共创建 ${deviceData.value.length} 个设备监控行`)
 }
 
@@ -487,14 +596,14 @@ const initializeDeviceTable = () => {
 const findDeviceRow = (plc, tag) => {
   const deviceKey = `${plc}_${tag}`
   const rowIndex = deviceRowMap.value.get(deviceKey)
-  
+
   if (rowIndex !== undefined && rowIndex < deviceData.value.length) {
     return {
       row: deviceData.value[rowIndex],
-      index: rowIndex
+      index: rowIndex,
     }
   }
-  
+
   return null
 }
 
@@ -515,15 +624,14 @@ const connectWebSocket = () => {
   try {
     const wsUrl_full = `ws://${wsUrl.value}`
     console.log('正在连接WebSocket服务器:', wsUrl_full)
-    
+
     socket.value = new WebSocket(wsUrl_full)
-    
+
     // WebSocket事件处理
     socket.value.onopen = onSocketOpen
     socket.value.onmessage = onSocketMessage
     socket.value.onclose = onSocketClose
     socket.value.onerror = onSocketError
-    
   } catch (error) {
     console.error('WebSocket连接失败:', error)
     ElMessage.error('WebSocket连接失败: ' + error.message)
@@ -554,11 +662,11 @@ const onSocketOpen = () => {
   connectionStartTime.value = new Date()
   tableLoading.value = false
   startDurationTimer()
-  
+
   ElNotification({
     title: '连接成功',
     message: 'WebSocket连接已建立，开始订阅设备数据',
-    type: 'success'
+    type: 'success',
   })
 
   // 发送设备点位订阅请求（优化版）
@@ -586,7 +694,7 @@ const onSocketOpen = () => {
 const onSocketMessage = (event) => {
   messageCount.value++
   console.log('收到WebSocket数据:', event.data)
-  
+
   try {
     // 服务器返回的实际数据格式：
     // {
@@ -600,25 +708,25 @@ const onSocketMessage = (event) => {
     //   "userRights": 0
     // }
     const data = JSON.parse(event.data)
-    
+
     // 解析服务器返回的tag字段，提取PLC名称和标签路径
     if (data.tag && data.tag.includes('.')) {
       // 从 "L3FUB2.L3FUB2_1D_1D130RB_1D130RB.ILO.SD.M1003_BodyID" 中提取：
-      // plc: "L3FUB2" 
+      // plc: "L3FUB2"
       // tagPath: ".L3FUB2_1D_1D130RB_1D130RB.ILO.SD.M1003_BodyID"
       const tagParts = data.tag.split('.')
-      const extractedPlc = tagParts[0]  // PLC名称是第一个点号前的部分
-      const extractedTag = '.' + tagParts.slice(1).join('.')  // 标签路径是第一个点号后的部分，前面加上点号
-      
+      const extractedPlc = tagParts[0] // PLC名称是第一个点号前的部分
+      const extractedTag = '.' + tagParts.slice(1).join('.') // 标签路径是第一个点号后的部分，前面加上点号
+
       console.log(`解析服务器数据 - PLC: ${extractedPlc}, Tag: ${extractedTag}`)
-      
+
       // 查找对应的设备行
       const deviceResult = findDeviceRow(extractedPlc, extractedTag)
-      
+
       if (deviceResult) {
         const { row } = deviceResult
         const currentTime = new Date()
-        
+
         // 更新设备行数据
         row.value = data.value || 'N/A'
         row.lastUpdateTime = currentTime
@@ -627,23 +735,27 @@ const onSocketMessage = (event) => {
         row.quality = data.quality || null
         row.source = data.source || null
         row.serverTimestamp = data.ts || null
-        
+
         // 如果是首次收到数据，记录首次接收时间
         if (!row.hasData) {
           row.hasData = true
           row.timestamp = currentTime
         }
-        
+
         console.log(`✅ 已更新设备 ${row.plc}${row.tag} 的数据: ${row.value}`)
       } else {
         // 如果找不到对应的设备行，输出警告（可能是配置文件中没有该设备）
-        console.warn(`⚠️  收到未配置的设备数据 - PLC: ${extractedPlc}, Tag: ${extractedTag}`)
+        console.warn(
+          `⚠️  收到未配置的设备数据 - PLC: ${extractedPlc}, Tag: ${extractedTag}`,
+        )
         console.warn(`完整服务器tag: ${data.tag}`)
       }
     } else {
-      console.error('❌ 服务器返回的数据格式异常，缺少tag字段或格式不正确:', data)
+      console.error(
+        '❌ 服务器返回的数据格式异常，缺少tag字段或格式不正确:',
+        data,
+      )
     }
-    
   } catch (error) {
     console.error('❌ 数据解析失败:', error)
     console.error('原始数据:', event.data)
@@ -658,11 +770,11 @@ const onSocketClose = (event) => {
   connectionStatus.value = 'disconnected'
   stopDurationTimer()
   tableLoading.value = false
-  
+
   ElNotification({
     title: '连接断开',
     message: 'WebSocket连接已断开',
-    type: 'warning'
+    type: 'warning',
   })
 }
 
@@ -673,7 +785,7 @@ const onSocketError = (error) => {
   console.error('WebSocket发生错误:', error)
   connectionStatus.value = 'disconnected'
   tableLoading.value = false
-  
+
   ElMessage.error('WebSocket连接发生错误')
 }
 
@@ -685,12 +797,12 @@ const sendDeviceSubscription = (param) => {
   if (socket.value && socket.value.readyState === WebSocket.OPEN) {
     // 只提取服务器需要的字段进行订阅
     const subscriptionRequest = {
-      id: param.id || "",
-      type: param.type || "advise", 
+      id: param.id || '',
+      type: param.type || 'advise',
       plc: param.plc,
-      tag: param.tag
+      tag: param.tag,
     }
-    
+
     const message = JSON.stringify(subscriptionRequest)
     socket.value.send(message)
     console.log('发送设备订阅(优化版):', message)
@@ -704,12 +816,12 @@ const startHeartbeat = () => {
   if (heartbeatTimer) {
     clearInterval(heartbeatTimer)
   }
-  
+
   heartbeatTimer = setInterval(() => {
     if (socket.value && socket.value.readyState === WebSocket.OPEN) {
       const heartbeatMsg = JSON.stringify({
-        type: "info",
-        info: "alive"
+        type: 'info',
+        info: 'alive',
       })
       socket.value.send(heartbeatMsg)
       heartbeatCount.value++
@@ -727,7 +839,7 @@ const startDurationTimer = () => {
   if (durationTimer) {
     clearInterval(durationTimer)
   }
-  
+
   durationTimer = setInterval(() => {
     if (connectionStartTime.value) {
       const duration = new Date() - connectionStartTime.value
@@ -755,19 +867,19 @@ const purpleSkidCount = computed(() => {
     // 只计算有数据且数据值>5999的记录
     if (row.hasData && row.value && row.factor) {
       const numValue = parseFloat(row.value)
-      
+
       if (!isNaN(numValue) && numValue > 5999) {
         // 处理factor对象格式，使用factor.e5
         if (typeof row.factor === 'object' && row.factor.e5) {
           const factorE5 = parseFloat(row.factor.e5)
           if (!isNaN(factorE5)) {
-            return total + (1 * factorE5)
+            return total + 1 * factorE5
           }
         } else {
           // 兼容旧格式：factor为数值
           const factorNum = parseFloat(row.factor)
           if (!isNaN(factorNum)) {
-            return total + (1 * factorNum)
+            return total + 1 * factorNum
           }
         }
       }
@@ -785,7 +897,7 @@ const normalSkidCount = computed(() => {
     // 只计算有数据且数据值<=5999的记录
     if (row.hasData && row.value) {
       const numValue = parseFloat(row.value)
-      
+
       if (!isNaN(numValue) && numValue <= 5999 && numValue > 0) {
         // 优先级最高：当'数据值'<5999 且"weight"=1时，雪橇数量=1
         if (row.weight && parseFloat(row.weight) === 1) {
@@ -795,13 +907,13 @@ const normalSkidCount = computed(() => {
           if (typeof row.factor === 'object' && row.factor.norm) {
             const factorNorm = parseFloat(row.factor.norm)
             if (!isNaN(factorNorm)) {
-              return total + (1 * factorNorm)
+              return total + 1 * factorNorm
             }
           } else {
             // 兼容旧格式：factor为数值
             const factorNum = parseFloat(row.factor)
             if (!isNaN(factorNum)) {
-              return total + (1 * factorNum)
+              return total + 1 * factorNum
             }
           }
         }
@@ -830,17 +942,17 @@ const totalSkidCount = computed(() => {
 const calculateSkidCount = (factor, value, weight) => {
   const numValue = parseFloat(value)
   const weightNum = parseFloat(weight || 0)
-  
+
   // 数据值无效时返回0
   if (isNaN(numValue) || numValue <= 0) {
     return 0
   }
-  
+
   // 优先级最高：当'数据值'<5999 且"weight"=1时，雪橇数量=1
   if (numValue < 5999 && weightNum === 1) {
     return 1
   }
-  
+
   // 处理factor对象格式
   if (factor && typeof factor === 'object') {
     if (numValue > 5999) {
@@ -853,7 +965,7 @@ const calculateSkidCount = (factor, value, weight) => {
       return isNaN(factorNorm) ? 0 : 1 * factorNorm
     }
   }
-  
+
   // 兼容旧格式：factor为数值的情况
   const factorNum = parseFloat(factor)
   return isNaN(factorNum) ? 0 : 1 * factorNum
@@ -866,23 +978,29 @@ const calculateSkidCount = (factor, value, weight) => {
  */
 const getValueColorType = (value) => {
   // 如果数据值为空、null、undefined 或 0，返回灰色
-  if (!value || value === null || value === undefined || value === 0 || value === '0') {
-    return 'info'  // 灰色
+  if (
+    !value ||
+    value === null ||
+    value === undefined ||
+    value === 0 ||
+    value === '0'
+  ) {
+    return 'info' // 灰色
   }
-  
+
   // 尝试将数据值转换为数字进行比较
   const numValue = parseFloat(value)
-  
+
   // 如果不能转换为数字，返回灰色
   if (isNaN(numValue)) {
-    return 'info'  // 灰色
+    return 'info' // 灰色
   }
-  
+
   // 根据数值大小判断颜色
   if (numValue > 5999) {
-    return 'warning'  // 黄色
+    return 'warning' // 黄色
   } else {
-    return 'primary'  // 蓝色
+    return 'primary' // 蓝色
   }
 }
 
@@ -899,9 +1017,9 @@ const showSkidConfigInfo = () => {
       confirmButtonText: '确定',
       type: 'info',
       customStyle: {
-        width: '400px'
-      }
-    }
+        width: '400px',
+      },
+    },
   )
 }
 
@@ -915,7 +1033,7 @@ const formatTime = (timestamp) => {
     day: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit'
+    second: '2-digit',
   })
 }
 
@@ -958,20 +1076,20 @@ const getQualityType = (quality) => {
   if (quality === null || quality === undefined) {
     return 'info'
   }
-  
+
   // 根据OPC质量值判断：192通常表示好质量，其他值可能表示问题
   switch (quality) {
     case 192:
-      return 'success'  // 好质量
+      return 'success' // 好质量
     case 0:
-      return 'danger'   // 坏质量
+      return 'danger' // 坏质量
     default:
       if (quality >= 128) {
-        return 'success'  // 好质量范围
+        return 'success' // 好质量范围
       } else if (quality >= 64) {
-        return 'warning'  // 不确定质量
+        return 'warning' // 不确定质量
       } else {
-        return 'danger'   // 坏质量
+        return 'danger' // 坏质量
       }
   }
 }
@@ -984,7 +1102,7 @@ const formatDuration = (milliseconds) => {
   const hours = Math.floor(seconds / 3600)
   const minutes = Math.floor((seconds % 3600) / 60)
   const secs = seconds % 60
-  
+
   return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
 }
 
@@ -993,7 +1111,7 @@ const formatDuration = (milliseconds) => {
  * 重置所有设备行的数据状态，但保持表格结构
  */
 const clearData = () => {
-  deviceData.value.forEach(row => {
+  deviceData.value.forEach((row) => {
     row.value = null
     row.connectionStatus = 'waiting'
     row.lastUpdateTime = null
@@ -1044,14 +1162,18 @@ const handleKeydown = (event) => {
 const toggleUIVisibility = () => {
   const prevPanel = showControlPanel.value
   const prevColumns = showAdvancedColumns.value
-  
+
   showControlPanel.value = !showControlPanel.value
   showAdvancedColumns.value = !showAdvancedColumns.value
-  
+
   console.log(`🔄 UI切换完成:`)
-  console.log(`  控制面板: ${prevPanel ? '显示' : '隐藏'} → ${showControlPanel.value ? '显示' : '隐藏'}`)
-  console.log(`  高级列: ${prevColumns ? '显示' : '隐藏'} → ${showAdvancedColumns.value ? '显示' : '隐藏'}`)
-  
+  console.log(
+    `  控制面板: ${prevPanel ? '显示' : '隐藏'} → ${showControlPanel.value ? '显示' : '隐藏'}`,
+  )
+  console.log(
+    `  高级列: ${prevColumns ? '显示' : '隐藏'} → ${showAdvancedColumns.value ? '显示' : '隐藏'}`,
+  )
+
   ElMessage.info(`UI切换: ${showControlPanel.value ? '显示' : '隐藏'}详细面板`)
 }
 
@@ -1061,10 +1183,10 @@ onMounted(() => {
   console.log('WebSocket数据采集演示系统已加载')
   // 初始化设备数据表格
   initializeDeviceTable()
-  
+
   // 添加全局快捷键监听
   document.addEventListener('keydown', handleKeydown)
-  
+
   // 自动连接WebSocket服务器
   setTimeout(() => {
     console.log('正在自动连接WebSocket服务器...')
@@ -1083,7 +1205,7 @@ onUnmounted(() => {
   if (durationTimer) {
     clearInterval(durationTimer)
   }
-  
+
   // 移除快捷键监听
   document.removeEventListener('keydown', handleKeydown)
 })
@@ -1166,7 +1288,9 @@ onUnmounted(() => {
 
 .control-panel {
   background: transparent;
-  transition: width 0.3s ease, opacity 0.3s ease;
+  transition:
+    width 0.3s ease,
+    opacity 0.3s ease;
   overflow: hidden;
 }
 
@@ -1206,7 +1330,7 @@ onUnmounted(() => {
 
 .card-header .el-icon {
   margin-right: 8px;
-  color: #409EFF;
+  color: #409eff;
 }
 
 .header-actions {
@@ -1394,8 +1518,12 @@ onUnmounted(() => {
 }
 
 @keyframes highlight-fade {
-  0% { background-color: #c8e6c9; }
-  100% { background-color: transparent; }
+  0% {
+    background-color: #c8e6c9;
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 /* ==================== 表格字体增大样式 ==================== */
@@ -1467,7 +1595,7 @@ onUnmounted(() => {
 
 /* 在表格体内部添加空白行的效果 */
 .larger-table-font .el-table__body tbody::after {
-  content: "";
+  content: '';
   display: table-row;
   height: 80px; /* 添加一个虚拟的空白行高度 */
 }
@@ -1568,7 +1696,7 @@ onUnmounted(() => {
   .dashboard-row .el-col {
     margin-bottom: 0;
   }
-  
+
   .data-dashboard {
     padding: 0 8px;
   }
@@ -1579,27 +1707,27 @@ onUnmounted(() => {
   .main-container {
     padding: 12px;
   }
-  
+
   .control-panel {
     width: 280px !important;
   }
-  
+
   .dashboard-row {
     margin: 0 -8px;
   }
-  
+
   .dashboard-card {
     height: 90px;
   }
-  
+
   .dashboard-value {
     font-size: 20px;
   }
-  
+
   .system-title {
     font-size: 20px;
   }
-  
+
   .el-table {
     font-size: 11px;
   }
@@ -1612,7 +1740,7 @@ onUnmounted(() => {
     padding: 8px;
     gap: 12px;
   }
-  
+
   .control-panel {
     width: 100% !important;
     position: fixed;
@@ -1625,83 +1753,83 @@ onUnmounted(() => {
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
     padding: 0 8px;
   }
-  
+
   .system-title {
     font-size: 16px;
   }
-  
+
   .title-icon {
     font-size: 20px;
     margin-right: 8px;
   }
-  
+
   .header-content {
     flex-direction: row;
     justify-content: space-between;
     padding: 0 12px;
   }
-  
+
   .connection-status {
     font-size: 12px;
   }
-  
+
   /* 数据看板响应式 */
   .dashboard-row {
     margin: 0 -6px;
   }
-  
+
   .dashboard-row .el-col {
     margin-bottom: 12px;
   }
-  
+
   .dashboard-card {
     height: 80px;
   }
-  
+
   .dashboard-item {
     padding: 6px;
   }
-  
+
   .dashboard-icon {
     margin-right: 8px;
     padding: 6px;
   }
-  
+
   .dashboard-label {
     font-size: 11px;
   }
-  
+
   .dashboard-value {
     font-size: 18px;
   }
-  
+
   .dashboard-desc {
     font-size: 10px;
   }
-  
+
   /* 表格响应式 */
   .el-table {
     font-size: 10px;
   }
-  
+
   .el-table .el-table__cell {
     padding: 8px 4px;
   }
-  
+
   .data-display {
     margin-top: 120px; /* 为固定控制面板留出空间 */
   }
-  
+
   /* 调整主要列的宽度分配 - 隐藏高级列时的优化 */
   .el-table-column--type-index {
     width: 40px !important;
   }
-  
+
   /* 手机端表格列宽度自适应优化 */
   .el-table .el-table__cell {
     padding: 6px 3px !important;
   }
-  
+
   /* 隐藏高级列时，主要列更好地填满空间 */
   .el-table th,
   .el-table td {
@@ -1715,31 +1843,31 @@ onUnmounted(() => {
   .system-title {
     font-size: 14px;
   }
-  
+
   .header-content {
     padding: 0 8px;
   }
-  
+
   .dashboard-row .el-col {
     padding: 0 4px;
   }
-  
+
   .dashboard-card {
     height: 70px;
   }
-  
+
   .dashboard-value {
     font-size: 16px;
   }
-  
+
   .dashboard-label {
     font-size: 10px;
   }
-  
+
   .el-table {
     font-size: 9px;
   }
-  
+
   .main-container {
     padding: 6px;
   }

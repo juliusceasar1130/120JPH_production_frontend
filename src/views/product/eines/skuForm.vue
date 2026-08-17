@@ -4,44 +4,75 @@
       <el-input placeholder="Sku名称" v-model="skuParams.skuName"></el-input>
     </el-form-item>
     <el-form-item label="价格（元）">
-      <el-input placeholder="价格（元）" type="number" v-model="skuParams.price"></el-input>
+      <el-input
+        placeholder="价格（元）"
+        type="number"
+        v-model="skuParams.price"
+      ></el-input>
     </el-form-item>
     <el-form-item label="重量(克)">
       <el-input placeholder="重量(克)" v-model="skuParams.weight"></el-input>
     </el-form-item>
     <el-form-item label="描述">
-      <el-input type="textarea" placeholder="sku描述" v-model="skuParams.skuDesc"></el-input>
+      <el-input
+        type="textarea"
+        placeholder="sku描述"
+        v-model="skuParams.skuDesc"
+      ></el-input>
     </el-form-item>
     <el-form-item label="平台属性">
       <el-form inline label-width="100px">
-        <el-form-item v-for="(item, index) in attrArr" :key="item.id" :label="item.attrName">
-          <el-select v-model="item.attrIdAndValueId" style="width:150px;">
-            <el-option :value="`${item.id}:${attrValue.id}`" v-for="(attrValue, index) in item.attrValueList"
-              :key="attrValue.id" :label="attrValue.valueName"></el-option>
+        <el-form-item
+          v-for="(item, index) in attrArr"
+          :key="item.id"
+          :label="item.attrName"
+        >
+          <el-select v-model="item.attrIdAndValueId" style="width: 150px">
+            <el-option
+              :value="`${item.id}:${attrValue.id}`"
+              v-for="(attrValue, index) in item.attrValueList"
+              :key="attrValue.id"
+              :label="attrValue.valueName"
+            ></el-option>
           </el-select>
         </el-form-item>
       </el-form>
     </el-form-item>
     <el-form-item label="销售属性">
       <el-form inline>
-        <el-form-item v-for="(item, index) in saleArr" :key="item.id" :label="item.saleAttrName">
-          <el-select v-model="item.saleIdAndValueId" style="width:200px;">
-            <el-option :value="`${item.id}:${saleAttrValue.id}`"
-              v-for="(saleAttrValue, index) in item.spuSaleAttrValueList" :key="saleAttrValue.id"
-              :label="saleAttrValue.saleAttrValueName"></el-option>
+        <el-form-item
+          v-for="(item, index) in saleArr"
+          :key="item.id"
+          :label="item.saleAttrName"
+        >
+          <el-select v-model="item.saleIdAndValueId" style="width: 200px">
+            <el-option
+              :value="`${item.id}:${saleAttrValue.id}`"
+              v-for="(saleAttrValue, index) in item.spuSaleAttrValueList"
+              :key="saleAttrValue.id"
+              :label="saleAttrValue.saleAttrValueName"
+            ></el-option>
           </el-select>
         </el-form-item>
       </el-form>
     </el-form-item>
     <el-form-item label="图片名称">
       <el-table border :data="imgArr" ref="table">
-        <el-table-column type="selection" width="80px" align="center"></el-table-column>
+        <el-table-column
+          type="selection"
+          width="80px"
+          align="center"
+        ></el-table-column>
         <el-table-column label="图片" align="center">
           <template #="{ row, $index }">
             <img :src="row.imgUrl" alt="" style="width: 100px; height: 100px" />
           </template>
         </el-table-column>
-        <el-table-column label="名称" align="center" prop="imgName"></el-table-column>
+        <el-table-column
+          label="名称"
+          align="center"
+          prop="imgName"
+        ></el-table-column>
         <el-table-column label="操作" align="center">
           <template #="{ row, $index }">
             <el-button type="primary" @click="handler(row)">设置默认</el-button>
@@ -64,7 +95,7 @@ import type { SkuData } from '@/api/product/spu/type'
 import { ElMessage } from 'element-plus'
 let $emit = defineEmits(['changeScene'])
 //平台属性
-let attrArr = ref([]);
+let attrArr = ref([])
 //销售属性
 let saleArr = ref([])
 //照片数据
@@ -74,25 +105,28 @@ let table = ref()
 //收集SKU的参数
 let skuParams = reactive<SkuData>({
   //父组件传递
-  category3Id: "",
-  spuId: "",
-  tmId: "",
+  category3Id: '',
+  spuId: '',
+  tmId: '',
   //v-model收集
-  skuName: "",
-  price: "",
-  weight: "",
-  skuDesc: "",
-  skuAttrValueList: [{
-    attrId: "",
-    valueId: "",
-  }],
-  skuSaleAttrValueList: [{
-    saleAttrId: "",
-    saleAttrValueId: "",
-  }],
-  skuDefaultImg: "",
+  skuName: '',
+  price: '',
+  weight: '',
+  skuDesc: '',
+  skuAttrValueList: [
+    {
+      attrId: '',
+      valueId: '',
+    },
+  ],
+  skuSaleAttrValueList: [
+    {
+      saleAttrId: '',
+      saleAttrValueId: '',
+    },
+  ],
+  skuDefaultImg: '',
 })
-
 
 const cancel = () => {
   $emit('changeScene', { flag: 0, params: '' })
@@ -136,31 +170,36 @@ const save = async () => {
   //1平台属性
   skuParams.skuAttrValueList = attrArr.value.reduce((prev: any, next: any) => {
     if (next.attrIdAndValueId) {
-      let [attrId, valueId] = next.attrIdAndValueId.split(':');
+      let [attrId, valueId] = next.attrIdAndValueId.split(':')
       prev.push({ attrId, valueId })
-    } return prev;
-  }, []);
+    }
+    return prev
+  }, [])
   //2销售属性
-  skuParams.skuSaleAttrValueList = saleArr.value.reduce((prev: any, next: any) => {
-    if (next.saleIdAndValueId) {
-      let [saleAttrId, saleAttrValueId] = next.saleIdAndValueId.split(':');
-      prev.push({ saleAttrId, saleAttrValueId })
-    } return prev;
-  }, []);
+  skuParams.skuSaleAttrValueList = saleArr.value.reduce(
+    (prev: any, next: any) => {
+      if (next.saleIdAndValueId) {
+        let [saleAttrId, saleAttrValueId] = next.saleIdAndValueId.split(':')
+        prev.push({ saleAttrId, saleAttrValueId })
+      }
+      return prev
+    },
+    [],
+  )
   //3 添加请求
   let result = await reqAddSku(skuParams)
   console.log(result)
   if (result.code == 200) {
     ElMessage({
       type: 'success',
-      message: '添加SKu成功'
+      message: '添加SKu成功',
     })
     //返回父子件
     $emit('changeScene', { flag: 0, params: '' })
   } else {
     ElMessage({
       type: 'error',
-      message: '添加失败'
+      message: '添加失败',
     })
   }
 }

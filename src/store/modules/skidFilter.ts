@@ -26,7 +26,7 @@ const defaultFilters: SkidFilterState = {
   statusChangeTimeRange: [],
   scoreOrder: 'desc',
   currentPage: 1,
-  pageSize: 10
+  pageSize: 10,
 }
 
 // 创建雪橇筛选条件store
@@ -39,21 +39,21 @@ export const useSkidFilterStore = defineStore('SkidFilter', {
       // 保存的筛选条件
       savedFilters: null,
       // 是否正在恢复状态
-      isRestoring: false
+      isRestoring: false,
     }
   },
-  
+
   getters: {
     // 获取保存的筛选条件
     getSavedFilters: (state) => state.savedFilters,
-    
+
     // 检查是否有保存的筛选条件
     hasSavedFilters: (state) => state.savedFilters !== null,
-    
+
     // 获取恢复状态
-    getRestoreStatus: (state) => state.isRestoring
+    getRestoreStatus: (state) => state.isRestoring,
   },
-  
+
   actions: {
     /**
      * 保存筛选条件
@@ -61,7 +61,7 @@ export const useSkidFilterStore = defineStore('SkidFilter', {
      */
     saveFilters(filters: SkidFilterState) {
       this.savedFilters = JSON.parse(JSON.stringify(filters))
-      
+
       // 可选：持久化到sessionStorage，防止页面刷新丢失
       try {
         sessionStorage.setItem('skid_filter_state', JSON.stringify(filters))
@@ -69,7 +69,7 @@ export const useSkidFilterStore = defineStore('SkidFilter', {
         console.warn('保存筛选条件到sessionStorage失败:', error)
       }
     },
-    
+
     /**
      * 恢复筛选条件
      * @returns 保存的筛选条件或默认筛选条件
@@ -78,42 +78,54 @@ export const useSkidFilterStore = defineStore('SkidFilter', {
       if (this.savedFilters) {
         this.isRestoring = true
         const filters = JSON.parse(JSON.stringify(this.savedFilters))
-        
+
         // 转换日期字符串为Date对象
-        if (filters.inspectionTimeRange && Array.isArray(filters.inspectionTimeRange)) {
-          filters.inspectionTimeRange = filters.inspectionTimeRange.map((date: any) => 
-            date ? new Date(date) : null
-          ).filter(Boolean)
+        if (
+          filters.inspectionTimeRange &&
+          Array.isArray(filters.inspectionTimeRange)
+        ) {
+          filters.inspectionTimeRange = filters.inspectionTimeRange
+            .map((date: any) => (date ? new Date(date) : null))
+            .filter(Boolean)
         }
-        
-        if (filters.statusChangeTimeRange && Array.isArray(filters.statusChangeTimeRange)) {
-          filters.statusChangeTimeRange = filters.statusChangeTimeRange.map((date: any) => 
-            date ? new Date(date) : null
-          ).filter(Boolean)
+
+        if (
+          filters.statusChangeTimeRange &&
+          Array.isArray(filters.statusChangeTimeRange)
+        ) {
+          filters.statusChangeTimeRange = filters.statusChangeTimeRange
+            .map((date: any) => (date ? new Date(date) : null))
+            .filter(Boolean)
         }
-        
+
         return filters
       }
-      
+
       // 尝试从sessionStorage恢复
       try {
         const saved = sessionStorage.getItem('skid_filter_state')
         if (saved) {
           const filters = JSON.parse(saved)
-          
+
           // 转换日期字符串为Date对象
-          if (filters.inspectionTimeRange && Array.isArray(filters.inspectionTimeRange)) {
-            filters.inspectionTimeRange = filters.inspectionTimeRange.map((date: any) => 
-              date ? new Date(date) : null
-            ).filter(Boolean)
+          if (
+            filters.inspectionTimeRange &&
+            Array.isArray(filters.inspectionTimeRange)
+          ) {
+            filters.inspectionTimeRange = filters.inspectionTimeRange
+              .map((date: any) => (date ? new Date(date) : null))
+              .filter(Boolean)
           }
-          
-          if (filters.statusChangeTimeRange && Array.isArray(filters.statusChangeTimeRange)) {
-            filters.statusChangeTimeRange = filters.statusChangeTimeRange.map((date: any) => 
-              date ? new Date(date) : null
-            ).filter(Boolean)
+
+          if (
+            filters.statusChangeTimeRange &&
+            Array.isArray(filters.statusChangeTimeRange)
+          ) {
+            filters.statusChangeTimeRange = filters.statusChangeTimeRange
+              .map((date: any) => (date ? new Date(date) : null))
+              .filter(Boolean)
           }
-          
+
           this.savedFilters = filters
           this.isRestoring = true
           return filters
@@ -121,17 +133,17 @@ export const useSkidFilterStore = defineStore('SkidFilter', {
       } catch (error) {
         console.warn('从sessionStorage恢复筛选条件失败:', error)
       }
-      
+
       return { ...defaultFilters }
     },
-    
+
     /**
      * 清除保存的筛选条件
      */
     clearSavedFilters() {
       this.savedFilters = null
       this.isRestoring = false
-      
+
       // 清除sessionStorage中的数据
       try {
         sessionStorage.removeItem('skid_filter_state')
@@ -139,7 +151,7 @@ export const useSkidFilterStore = defineStore('SkidFilter', {
         console.warn('清除sessionStorage中的筛选条件失败:', error)
       }
     },
-    
+
     /**
      * 设置恢复状态
      * @param isRestoring 是否正在恢复
@@ -147,13 +159,13 @@ export const useSkidFilterStore = defineStore('SkidFilter', {
     setRestoreStatus(isRestoring: boolean) {
       this.isRestoring = isRestoring
     },
-    
+
     /**
      * 获取默认筛选条件
      * @returns 默认筛选条件
      */
     getDefaultFilters(): SkidFilterState {
       return { ...defaultFilters }
-    }
-  }
+    },
+  },
 })

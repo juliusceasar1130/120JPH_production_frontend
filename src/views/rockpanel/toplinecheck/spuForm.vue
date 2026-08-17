@@ -5,17 +5,32 @@
     </el-form-item>
     <el-form-item label="spu品牌">
       <el-select placeholder="请你选择" v-model="SpuParams.tmId">
-        <el-option v-for="(item, index) in AllTradeMark" :key="item.id" :label="item.tmName" :value="item.id"></el-option>
+        <el-option
+          v-for="(item, index) in AllTradeMark"
+          :key="item.id"
+          :label="item.tmName"
+          :value="item.id"
+        ></el-option>
       </el-select>
     </el-form-item>
     <el-form-item label="spu描述">
-      <el-input v-model="SpuParams.description" type="textarea" placeholder="请你输入"></el-input>
+      <el-input
+        v-model="SpuParams.description"
+        type="textarea"
+        placeholder="请你输入"
+      ></el-input>
     </el-form-item>
     <el-form-item label="spu图片">
       <!--v-model:file-list用于展示图片 需要name和URL
         action: 上传图片的接口地址-->
-      <el-upload v-model:file-list="imgList" action="/api/admin/product/fileUpload" list-type="picture-card"
-        :on-preview="handlePictureCardPreview" :on-remove="handleRemove" :before-upload="handlerUpload">
+      <el-upload
+        v-model:file-list="imgList"
+        action="/api/admin/product/fileUpload"
+        list-type="picture-card"
+        :on-preview="handlePictureCardPreview"
+        :on-remove="handleRemove"
+        :before-upload="handlerUpload"
+      >
         <el-icon>
           <Plus />
         </el-icon>
@@ -25,33 +40,79 @@
       </el-dialog>
     </el-form-item>
     <el-form-item label="spu销售属性">
-      <el-select :placeholder="`还剩${unSelectSaleAttr.length}属性`" style="width: 200px" v-model="saleAttrIdAndValueName">
-        <el-option v-for="(item, index) in unSelectSaleAttr" :key="item.id" :label="item.name"
-          :value="`${item.id}:${item.name}`"></el-option>
+      <el-select
+        :placeholder="`还剩${unSelectSaleAttr.length}属性`"
+        style="width: 200px"
+        v-model="saleAttrIdAndValueName"
+      >
+        <el-option
+          v-for="(item, index) in unSelectSaleAttr"
+          :key="item.id"
+          :label="item.name"
+          :value="`${item.id}:${item.name}`"
+        ></el-option>
       </el-select>
-      <el-button :disabled="!saleAttrIdAndValueName" icon="Plus" type="primary" style="margin: 10px 10px"
-        @click="addSaleAttr">
+      <el-button
+        :disabled="!saleAttrIdAndValueName"
+        icon="Plus"
+        type="primary"
+        style="margin: 10px 10px"
+        @click="addSaleAttr"
+      >
         添加属性
       </el-button>
       <el-table border style="margin: 10px 0px" :data="saleAttr">
-        <el-table-column label="序号" type="index" align="center" width="80px"></el-table-column>
-        <el-table-column label="属性名" align="center" width="80px" prop="saleAttrName"></el-table-column>
+        <el-table-column
+          label="序号"
+          type="index"
+          align="center"
+          width="80px"
+        ></el-table-column>
+        <el-table-column
+          label="属性名"
+          align="center"
+          width="80px"
+          prop="saleAttrName"
+        ></el-table-column>
         <el-table-column label="属性值" align="center">
           <template #="{ row, $index }">
-            <el-tag v-for="(item, index) in row.spuSaleAttrValueList" @close="row.spuSaleAttrValueList.splice($index, 1)"
-              :key="row.id" class="mx-1" closable>
+            <el-tag
+              v-for="(item, index) in row.spuSaleAttrValueList"
+              @close="row.spuSaleAttrValueList.splice($index, 1)"
+              :key="row.id"
+              class="mx-1"
+              closable
+            >
               {{ item.saleAttrValueName }}
             </el-tag>
-            <el-input @blur="toLook(row)" :ref="(vc: any) => (inputArr[$index] = vc)" v-model="row.saleAttrValue"
-              v-if="row.flag == true" placeholder="请输入属性值" style="width: 100px; margin: 0px 5px" size="small"></el-input>
-            <el-button v-else @click="toEdit(row, $index)" size="small" icon="Plus" type="primary"
-              style="margin: 0px 10px"></el-button>
+            <el-input
+              @blur="toLook(row)"
+              :ref="(vc: any) => (inputArr[$index] = vc)"
+              v-model="row.saleAttrValue"
+              v-if="row.flag == true"
+              placeholder="请输入属性值"
+              style="width: 100px; margin: 0px 5px"
+              size="small"
+            ></el-input>
+            <el-button
+              v-else
+              @click="toEdit(row, $index)"
+              size="small"
+              icon="Plus"
+              type="primary"
+              style="margin: 0px 10px"
+            ></el-button>
           </template>
         </el-table-column>
         <el-table-column label="操作" align="center" width="80px">
           <template #="{ row, $index }">
-            <el-button size="small" icon="Delete" type="danger" style="margin: 0px 10px"
-              @click="saleAttr.splice($index, 1)"></el-button>
+            <el-button
+              size="small"
+              icon="Delete"
+              type="danger"
+              style="margin: 0px 10px"
+              @click="saleAttr.splice($index, 1)"
+            ></el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -90,7 +151,10 @@ import { ElMessage } from 'element-plus'
 
 let $emit = defineEmits(['changeScene'])
 const cancel = () => {
-  $emit('changeScene',{'flag':0,'params':SpuParams.value.id?'update':'add'} )
+  $emit('changeScene', {
+    flag: 0,
+    params: SpuParams.value.id ? 'update' : 'add',
+  })
   console.log(SpuParams.value.id)
 }
 ////存储数据到SPU
@@ -256,13 +320,16 @@ const save = async () => {
       message: '修改成功',
     })
   }
-  $emit('changeScene',{'flag':0,'params':SpuParams.value.id?'update':'add'} )
+  $emit('changeScene', {
+    flag: 0,
+    params: SpuParams.value.id ? 'update' : 'add',
+  })
 }
 //添加一个新的SPU初始化请求方法
 const initAddSpu = async (c3Id: number | string) => {
   //清空数据
   Object.assign(SpuParams.value, {
-    id:'',
+    id: '',
     category3Id: '',
     spuName: '',
     description: '',
@@ -275,7 +342,7 @@ const initAddSpu = async (c3Id: number | string) => {
   //清空销售属性
   saleAttr.value = []
   //清空收集
-  saleAttrIdAndValueName.value=''
+  saleAttrIdAndValueName.value = ''
   //获取全部品牌数据
   let result: AllTradeMark = await reqAllTradeMark()
   //获取所用属性值

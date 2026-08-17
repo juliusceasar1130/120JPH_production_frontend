@@ -15,7 +15,7 @@ import * as echarts from 'echarts'
 
 let charts = ref()
 
-var colors = [
+let colors = [
   {
     type: 'linear',
     x: 0,
@@ -94,19 +94,19 @@ var colors = [
     ],
   },
 ]
-var renderItem = function (params, api) {
-  var yValue = api.value(1)
-  var start = api.coord([api.value(0), yValue])
-  var size = api.size([api.value(1) - api.value(0), yValue])
-  var style = api.style()
+let renderItem = function (params, api) {
+  let yValue = api.value(1)
+  let start = api.coord([api.value(0), yValue])
+  let size = api.size([api.value(1) - api.value(0), yValue])
+  let style = api.style()
 
-  var width = size[0] * 0.8
-  var x = start[0] - width / 2
-  var y = start[1]
+  let width = size[0] * 0.8
+  let x = start[0] - width / 2
+  let y = start[1]
 
-  var bottomHeight = 20
+  let bottomHeight = 20
 
-  var points = [[x + width / 2, y]]
+  let points = [[x + width / 2, y]]
 
   points.push([x, size[1] + y])
 
@@ -114,7 +114,7 @@ var renderItem = function (params, api) {
 
   points.push([x + width, size[1] + y])
 
-  var group = {
+  let group = {
     type: 'group',
     children: [
       {

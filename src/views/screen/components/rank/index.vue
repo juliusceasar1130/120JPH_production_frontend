@@ -55,7 +55,7 @@ onMounted(() => {
     series: [
       {
         type: 'bar',
-       
+
         data: [10, 20, 50, 30, 10, 90, 50],
         //柱状图的：图形上的文本标签
         label: {
@@ -88,30 +88,37 @@ onMounted(() => {
             global: false, // 缺省为 false
           },
           //柱条的样式
-         
         },
-        itemStyle:{
-            borderRadius: [10, 10, 0, 0],
-            //柱条颜色
-            //color:'cyan',
-            color:function(data:any){
-              //给每一个柱条设置背景颜色
-              let arr=['red','orange','yellowgreen','green','cyan','blue','purple',]
-              //返回颜色
-              return arr[data.dataIndex]
-            }
-          }
+        itemStyle: {
+          borderRadius: [10, 10, 0, 0],
+          //柱条颜色
+          //color:'cyan',
+          color: function (data: any) {
+            //给每一个柱条设置背景颜色
+            let arr = [
+              'red',
+              'orange',
+              'yellowgreen',
+              'green',
+              'cyan',
+              'blue',
+              'purple',
+            ]
+            //返回颜色
+            return arr[data.dataIndex]
+          },
+        },
       },
       {
-        type:'line',
-        data:[10,30,40,24,78,89,90],
-        smooth:true,//平滑曲线
-      }
+        type: 'line',
+        data: [10, 30, 40, 24, 78, 89, 90],
+        smooth: true, //平滑曲线
+      },
     ],
-    tooltip:{            //提示框
-      backgroundColor:'rgba(50,50,50,0.9)'
-
-    }
+    tooltip: {
+      //提示框
+      backgroundColor: 'rgba(50,50,50,0.9)',
+    },
   })
 })
 </script>
